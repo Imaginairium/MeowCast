@@ -1,5 +1,2 @@
-Small text changes
-Materials are logged as materials, not Epic
-Copper Bolts and Frost Cores in your history are corrected
-The game overlay and live bar match your coat
-Warmer dark banner that fits every coat
+- test
+# 1798230222
