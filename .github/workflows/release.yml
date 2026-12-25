@@ -1,0 +1,54 @@
+name: Release
+on:
+  push:
+    branches: [main, trial]
+    paths: ['publish/**']
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    if: github.event.created == false || github.ref_name == 'trial'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the update on Windows
+        id: test
+        shell: powershell
+        run: |
+          $old = Get-Item trial\MeowCast_Setup_v*.msi -EA 0 | Select-Object -First 1 -Expand FullName
+          if (-not $old) {
+            New-Item -ItemType Directory previous | Out-Null
+            cmd /c "gh release download --pattern *.msi --dir previous 2>nul"
+            $old = Get-Item previous\*.msi -EA 0 | Select-Object -First 1 -Expand FullName
+            $global:LASTEXITCODE = 0
+          }
+          ./publish.ps1 -Old $old -Trial:($env:GITHUB_REF_NAME -eq 'trial')
+      - uses: actions/upload-artifact@v4
+        if: always() && github.ref_name == 'trial'
+        with:
+          name: screen
+          path: screen.png
+          if-no-files-found: ignore
+      - name: Publish
+        if: github.ref_name == 'main'
+        shell: bash
+        run: gh release create "v${{ steps.test.outputs.label }}" publish/*.msi publish/*.zip publish/*.exe publish/update.txt --title "MeowCast ${{ steps.test.outputs.label }}" --notes-file notes.md --target "$GITHUB_SHA"
+  # Runs only after a release is out, so nothing here can hold one back.
+  announce:
+    needs: release
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I discord/announce.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}

@@ -1,0 +1,20 @@
+name: Post to Discord
+# Posts the newest release again. Press "Run workflow", or change discord/post-again.txt on main.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['discord/post-again.txt']
+permissions:
+  contents: read
+jobs:
+  announce:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I discord/announce.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}

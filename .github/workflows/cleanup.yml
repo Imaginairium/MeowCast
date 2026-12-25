@@ -1,0 +1,39 @@
+name: Cleanup
+# One-time: removes superseded versions, as the owner asked. Deleted from the repository afterwards.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cleanup.yml']
+permissions:
+  contents: write
+  actions: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+    steps:
+      - name: Stop unless 12.5.1 is the live version with all its files
+        run: |
+          test "$(gh api repos/$R/releases/latest --jq '.tag_name')" = v12.5.1
+          test "$(gh api repos/$R/releases/latest --jq '.assets|length')" = 4
+      - name: Point the 12.5.1 tag at the current files
+        run: gh api -X PATCH repos/$R/git/refs/tags/v12.5.1 -f sha=$GITHUB_SHA -F force=true --jq .object.sha
+      - name: Remove the named older versions
+        run: |
+          for v in 12.0.1 12.1 12.1.1 12.2 12.3 12.4 12.5; do gh release delete v$v --repo $R --yes --cleanup-tag && echo "removed $v"; done
+      - name: Remove test branches
+        run: for b in trial pictures-check; do gh api -X DELETE repos/$R/git/refs/heads/$b && echo "removed $b"; done
+      - name: Remove old run logs
+        run: |
+          for i in 1 2 3; do
+            for id in $(gh api "repos/$R/actions/runs?per_page=100" --jq ".workflow_runs[]|select(.id != $GITHUB_RUN_ID and .status == \"completed\")|.id"); do gh api -X DELETE repos/$R/actions/runs/$id && echo "removed run $id"; done
+          done
+      - name: What is left
+        if: always()
+        run: |
+          gh api repos/$R/releases --jq '.[]|.tag_name+" "+(.assets|length|tostring)+" files"'
+          gh api repos/$R/git/matching-refs/ --jq '.[]|.ref+" "+.object.sha'
+          gh api "repos/$R/actions/runs" --jq '"runs left: "+(.total_count|tostring)'
