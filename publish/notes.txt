@@ -1,2 +1,6 @@
-- test
-# 1798230222
+Spots the real "Something huge took the bait" message
+New choice in Catch book, Filter: only reel in something huge
+Sends pictures about every hour, with a maximum you pick
+Fixed a freeze during the reel on slow PCs
+Reads more fish sizes
+# 1798231183
