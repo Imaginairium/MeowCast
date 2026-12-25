@@ -1,3 +1,4 @@
-Lighter: checks the screen about half as often while waiting for a bite
-Each check is quicker, and finds the same things as before
-Retired the old "Something huge" reader, the new one stays
+Wonder catches are recognized and get their own tier, and no longer stop a run
+Only "Something huge": choose which rarities are always kept
+Reads names and sizes on many more cards
+No longer mistakes an orange cat for a bite
