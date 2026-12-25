@@ -1,5 +1,5 @@
 name: Cleanup
-# One-time: removes superseded versions, as the owner asked. Deleted from the repository afterwards.
+# Runs once: removes superseded versions, as the owner asked. Deleted from the repository afterwards.
 on:
   push:
     branches: [main]
