@@ -1,6 +1,5 @@
-Hooks faster when the game ignores the first click
-Knows the Mythic meter on every PC
-Follows dark green Event meters better on other screens
-Tries again when the rod doesn't come out
-Ignores false bites while a fish is in hand
-# 1798235019
+A cleaner, more professional look on every page
+Your rarity mix as one colored bar
+Real switches, and a marker that slides between choices
+The Catch book matches the new look
+Can update during a fishing run, then carries on
