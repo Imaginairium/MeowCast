@@ -6,6 +6,17 @@ on:
 permissions:
   contents: read
 jobs:
+  resume:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [installed, portable, nofish, crash, nostart, f6, early, other]
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: ./trial/resume.ps1 -Case ${{ matrix.case }}
   pages:
     runs-on: windows-latest
     timeout-minutes: 12
@@ -29,3 +40,14 @@ jobs:
           New-Item -ItemType Directory previous | Out-Null
           gh release download --pattern *.msi --dir previous
           ./publish.ps1 -Old (Get-Item previous\*.msi).FullName -Trial
+  cpu:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        round: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: ./trial/cpu.ps1 -Round ${{ matrix.round }}

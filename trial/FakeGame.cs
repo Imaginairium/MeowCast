@@ -3,7 +3,7 @@ using System; using System.Drawing; using System.Drawing.Drawing2D; using System
 public class FakeGame : Form
 {
 	string flag = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "meter.on");
-	bool on;
+	bool on, rough;
 	public static void Paint(Graphics g, int w, int h, bool meter)
 	{
 		g.Clear(Color.FromArgb(52, 96, 140));
@@ -22,11 +22,17 @@ public class FakeGame : Form
 			g.FillRectangle(Brushes.WhiteSmoke, x + u / 4, t + tall / 3 + u / 4 + u / 2, u / 2, Math.Max(2, u / 4));
 		}
 	}
-	FakeGame()
+	// Soft shapes, so the picture is as much work to read as a real one.
+	static void Rough(Graphics g, int w, int h)
 	{
-		Text = "Fake game"; FormBorderStyle = FormBorderStyle.None; StartPosition = FormStartPosition.Manual; Bounds = new Rectangle(0, 0, 570, 700); DoubleBuffered = true; ShowInTaskbar = true;
+		var r = new Random(7);
+		for (int i = 0; i < 260; i++) using (var b = new SolidBrush(Color.FromArgb(60 + r.Next(60), 40 + r.Next(50), 80 + r.Next(60), 110 + r.Next(80)))) g.FillEllipse(b, r.Next(w), r.Next(h), 40 + r.Next(260), 20 + r.Next(90));
+	}
+	FakeGame(string[] a)
+	{
+		Text = "Fake game"; FormBorderStyle = FormBorderStyle.None; StartPosition = FormStartPosition.Manual; Bounds = a.Length > 1 ? new Rectangle(0, 0, int.Parse(a[0]), int.Parse(a[1])) : new Rectangle(0, 0, 570, 700); rough = a.Length > 1; DoubleBuffered = true; ShowInTaskbar = true;
 		var t = new Timer { Interval = 100 }; t.Tick += delegate { bool now = File.Exists(flag); if (now != on) { on = now; Invalidate(); } }; t.Start();
 	}
-	protected override void OnPaint(PaintEventArgs e) { Paint(e.Graphics, ClientSize.Width, ClientSize.Height, on); }
-	[STAThread] static void Main() { Application.Run(new FakeGame()); }
+	protected override void OnPaint(PaintEventArgs e) { Paint(e.Graphics, ClientSize.Width, ClientSize.Height, on); if (rough) Rough(e.Graphics, ClientSize.Width, ClientSize.Height); }
+	[STAThread] static void Main(string[] a) { Application.Run(new FakeGame(a)); }
 }
