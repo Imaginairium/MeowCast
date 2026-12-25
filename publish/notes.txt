@@ -1,5 +1,3 @@
-A cleaner, more professional look on every page
-Your rarity mix as one colored bar
-Real switches, and a marker that slides between choices
-The Catch book matches the new look
-Can update during a fishing run, then carries on
+Lighter: checks the screen about half as often while waiting for a bite
+Each check is quicker, and finds the same things as before
+Retired the old "Something huge" reader, the new one stays
