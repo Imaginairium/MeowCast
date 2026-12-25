@@ -1,5 +1,5 @@
-Spots the real "Something huge took the bait" message
-New choice in Catch book, Filter: only reel in something huge
-Sends pictures about every hour, with a maximum you pick
-Fixed a freeze during the reel on slow PCs
-Reads more fish sizes
+Hooks faster when the game ignores the first click
+Knows the Mythic meter on every PC
+Follows dark green Event meters better on other screens
+Tries again when the rod doesn't come out
+Ignores false bites while a fish is in hand
