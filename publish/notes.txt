@@ -1,5 +1,5 @@
-Small text changes
-Materials are logged as materials, not Epic
-Copper Bolts and Frost Cores in your history are corrected
-The game overlay and live bar match your coat
-Warmer dark banner that fits every coat
+Spots the real "Something huge took the bait" message
+New choice in Catch book, Filter: only reel in something huge
+Sends pictures about every hour, with a maximum you pick
+Fixed a freeze during the reel on slow PCs
+Reads more fish sizes
