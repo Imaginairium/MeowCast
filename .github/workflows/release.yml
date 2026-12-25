@@ -36,7 +36,7 @@ jobs:
       - name: Publish
         if: github.ref_name == 'main'
         shell: bash
-        run: gh release create "v${{ steps.test.outputs.label }}" publish/*.msi publish/*.zip publish/*.exe publish/update.txt --title "MeowCast ${{ steps.test.outputs.label }}" --notes-file notes.md --target "$GITHUB_SHA"
+        run: gh release create "v${{ steps.test.outputs.label }}" publish/*.msi publish/*.zip publish/*.exe publish/update.txt --title "MeowCast ${{ steps.test.outputs.label }}" --notes-file notes.md --latest --target "$GITHUB_SHA"
   # Runs only after a release is out, so nothing here can hold one back.
   announce:
     needs: release
