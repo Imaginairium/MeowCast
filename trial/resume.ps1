@@ -18,6 +18,7 @@ foreach ($k in 'msi', 'exe') { $n = "MeowCast_test.$k"; Copy-Item trial\new.$k "
 Start-Process python "-m http.server 8099 --bind 127.0.0.1 -d $feed" -WindowStyle Hidden
 function AsUser($n, $code) { Set-Content "$d\$n.ps1" $code; $p = Start-Process powershell "-NoProfile -ExecutionPolicy Bypass -Command `"C:\probe\$n.ps1 *> C:\probe\$n.txt`"" -Credential $cred -WorkingDirectory $d -LoadUserProfile -PassThru; $null = $p.WaitForExit(90000); Get-Content "$d\$n.txt" -EA 0 }
 $bad = 0; function Check($ok, $what) { if ($ok) { Write-Host "PASS  $Case  $what" } else { Write-Host "FAIL  $Case  $what"; $script:bad++ } }
+(New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 1   # GitHub's console can come up over the game
 AsUser 'game' 'Start-Process C:\probe\RobloxPlayerBeta.exe' | Out-Null
 for ($i = 0; $i -lt 40 -and ($g = [W]::Find('Fake game')) -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 250 }
 $spot = New-Object Drawing.Point 200, 420
