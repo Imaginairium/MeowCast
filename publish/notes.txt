@@ -1,3 +1,4 @@
-Never takes the level bar or event timer for a bite, which wasted casts and could stop a run
-Explanations open only from a small "i" beside a setting, instead of on everything
-Reads catch cards next to bright snow, and reports show the code of a blue screen
+Skips fish before reeling: waits for the "!" to go away, clicks once to stop, and casts again
+Keeps watching for "Something huge" the whole time, and reels in anything it isn't sure about
+Quicker casts after a catch
+Fixes misread fish names and impossible lengths in the catch book
