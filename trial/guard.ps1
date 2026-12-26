@@ -14,7 +14,7 @@ if ($size) { Start-Process $d\RobloxPlayerBeta.exe $size } else { Start-Process 
 for ($i = 0; $i -lt 40 -and ($g = [W]::Find('Fake game')) -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 250 }
 $spot = New-Object Drawing.Point 200, 420; [Windows.Forms.Cursor]::Position = $spot; Start-Sleep -Milliseconds 200; [W]::mouse_event(2,0,0,0,[UIntPtr]::Zero); [W]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Start-Sleep 1
 $left = if ($size) { 1470 } else { 580 }
-Copy-Item $(if ($Case -eq 'reopen') { 'trial\cr.exe' } else { (Get-Item publish\MeowCast_v*.exe).FullName }) $d\MeowCast.exe
+Copy-Item $(if ($Case -eq 'reopen') { 'trial\cr.exe' } elseif ($Case -in 'front', 'user') { 'trial\pull.exe' } else { (Get-Item publish\MeowCast_v*.exe).FullName }) $d\MeowCast.exe
 [IO.File]::WriteAllText("$m\updates\run.txt", ('used=600000','minutes=0','elapsed=590000','casts=9','bites=5','caught=4','failed=1','reels=5','rows=0',"game=$($g.ToInt64())",'x=200','y=420',"left=$left",'top=0','back=1' -join "`n") + "`n")
 if ($Case -eq 'reopen') { Set-Content $d\cr.on 1 }
 $p = Start-Process $d\MeowCast.exe -PassThru
@@ -24,8 +24,16 @@ function Give($h) { [IO.File]::WriteAllText("$d\front.tmp", "$($h.ToInt64())"); 
 Set-Content $d\Popup.cs 'using System.Windows.Forms;using System.Drawing;class P{static void Main(string[] a){Application.Run(new Form{Text=a[0],StartPosition=FormStartPosition.Manual,Location=new Point(100,300),Size=new Size(400,300)});}}'
 & C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe -nologo -target:winexe -out:$d\Popup.exe $d\Popup.cs
 function Popup($title) { $f = Start-Process $d\Popup.exe "`"$title`"" -PassThru; for ($i = 0; $i -lt 80 -and ($h = [W]::Find($title)) -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 250 }; if ([W]::Front() -ne $title) { Give $h }; Check ([W]::Front() -eq $title) "the popup is in front ($([W]::Front()))"; $f }
+function Shot($n) { $s = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object Drawing.Bitmap $s.Width, $s.Height; ([Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size); $q0 = New-Object IO.MemoryStream; $b.Save($q0, [Drawing.Imaging.ImageFormat]::Jpeg); $t = [Convert]::ToBase64String($q0.ToArray()); for ($q = 0; $q -lt $t.Length; $q += 4000) { Write-Host ("IMG g-$Case-$n " + $t.Substring($q, [Math]::Min(4000, $t.Length - $q))) } }
 Until 'fishing on after' 30 'the run is going'
 switch ($Case) {
+  'report' {
+    Start-Sleep 11; Shot 'next'; $w = Popup 'Some popup'; Start-Sleep 7; Shot 'click'; $w.Kill(); Start-Sleep 1
+    function Click($x, $y) { [Windows.Forms.Cursor]::Position = New-Object Drawing.Point (580 + $x), $y; Start-Sleep -Milliseconds 150; [W]::mouse_event(2,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 70; [W]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 1300 }
+    Click 372 200; Click 237 521; Shot 'improve'; Click 160 360; Start-Sleep 4
+    $z = Get-ChildItem ([Environment]::GetFolderPath('Desktop')) -Filter 'MeowCast report*' | select -First 1; Check ($null -ne $z) "report saved ($($z.Name))"
+    Add-Type -AssemblyName System.IO.Compression.FileSystem; $a = [IO.Compression.ZipFile]::OpenRead($z.FullName); $r = New-Object IO.StreamReader ($a.Entries | ? Name -eq 'report.txt').Open(); $t = $r.ReadToEnd(); $a.Dispose()
+    $i = $t.IndexOf('PC started'); Check ($i -ge 0) 'has a PC started line'; if ($i -ge 0) { $t.Substring($i, [Math]::Min(1500, $t.Length - $i)) -split "`n" | select -First 14 | % { Say $_.TrimEnd() } }; Check (-not ($t -match 'not readable')) 'Windows log was readable' }
   'front' {
     Start-Sleep 15; $w = Popup 'Some popup'; [Windows.Forms.Cursor]::Position = New-Object Drawing.Point 150, 650
     Until 'waiting: .* is in front of Roblox, nobody at the PC' 20 'notices the window in front'
@@ -68,6 +76,6 @@ switch ($Case) {
     }
     [regex]::Matches((Log), '.*health:.*') | % { Say $_.Value.Trim() }; Check (-not $p.HasExited) 'still running' }
 }
-$s = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object Drawing.Bitmap $s.Width, $s.Height; ([Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size); $q0 = New-Object IO.MemoryStream; $b.Save($q0, [Drawing.Imaging.ImageFormat]::Jpeg); $t = [Convert]::ToBase64String($q0.ToArray()); for ($q = 0; $q -lt $t.Length; $q += 4000) { Write-Host ("IMG g-$Case " + $t.Substring($q, [Math]::Min(4000, $t.Length - $q))) }
+Shot 'end'
 (Log) -split "`n" | select -First 40 | % { Write-Host "LOG $Case $_" }; (Log) -split "`n" | select -Last 25 | % { Write-Host "LOG $Case .. $_" }
 if ($bad) { exit 1 }

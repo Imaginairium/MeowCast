@@ -1,6 +1,3 @@
-Keeps going when another window covers Roblox while nobody is at the PC
-Tries again after a quiet spell or PC sleep, instead of stopping for good
-Reopens and fishes on after a crash
-Reports say why a run stopped
-Steadier reeling on slow PCs, so fewer huge fish get away
-Knows the rarity from the color of the bite mark
+A paused run says what it is waiting for
+Reports tell a PC crash, restart or sleep from a run that ended
+Uses less processor time while the window is open
