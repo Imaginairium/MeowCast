@@ -1,4 +1,2 @@
-Skips fish before reeling: waits for the "!" to go away, clicks once to stop, and casts again
-Keeps watching for "Something huge" the whole time, and reels in anything it isn't sure about
-Quicker casts after a catch
-Fixes misread fish names and impossible lengths in the catch book
+Casts again sooner after skipping a fish, tuned on a real run
+Reads more catch cards on the first try
