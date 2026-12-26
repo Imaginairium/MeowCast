@@ -20,7 +20,8 @@ if ($Case -eq 'reopen') { Set-Content $d\cr.on 1 }
 $p = Start-Process $d\MeowCast.exe -PassThru
 function Log { [string](Get-Content "$m\meowcast.log" -Raw -EA 0) }
 function Until($pattern, $secs, $what) { for ($i = 0; $i -lt $secs * 5; $i++) { if ((Log) -match $pattern) { if ($what) { Check $true "$what (after $([int]($i / 5)) s)" }; return $true | Out-Null }; Start-Sleep -Milliseconds 200 }; Check $false "$what, waited $secs s" }
-function Popup($title) { $f = Start-Process powershell "-NoProfile -Command `"Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.Text = '$title'; `$f.StartPosition = 'Manual'; `$f.Location = '100,300'; `$f.Size = '400,300'; [Windows.Forms.Application]::Run(`$f)`"" -WindowStyle Hidden -PassThru; for ($i = 0; $i -lt 80 -and ($h = [W]::Find($title)) -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 250 }; [W]::Force($h); Start-Sleep -Milliseconds 300; Say "in front now: $([W]::Front())"; $f }
+function Give($h) { [IO.File]::WriteAllText("$d\front.tmp", "$($h.ToInt64())"); Move-Item $d\front.tmp $d\front.on -Force; Start-Sleep -Milliseconds 900 }
+function Popup($title) { $f = Start-Process powershell "-NoProfile -Command `"Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; `$f.Text = '$title'; `$f.StartPosition = 'Manual'; `$f.Location = '100,300'; `$f.Size = '400,300'; [Windows.Forms.Application]::Run(`$f)`"" -WindowStyle Hidden -PassThru; for ($i = 0; $i -lt 80 -and ($h = [W]::Find($title)) -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 250 }; Give $h; Check ([W]::Front() -eq $title) "the popup is in front ($([W]::Front()))"; $f }
 Until 'fishing on after' 30 'the run is going'
 switch ($Case) {
   'front' {
@@ -31,7 +32,7 @@ switch ($Case) {
     [regex]::Matches((Log), '.*bringing Roblox back.*') | % { Say $_.Value.Trim() }
     Check ((Log) -match '(?s)bringing Roblox back.*resuming') 'fishing goes on'
     # Once more, in case only the first time is easy.
-    Start-Sleep 5; [W]::Force([W]::Find('Some popup')); Start-Sleep 1; Say "in front again: $([W]::Front())"
+    Start-Sleep 5; Give ([W]::Find('Some popup')); Check ([W]::Front() -eq 'Some popup') 'the popup is in front again'
     for ($i = 0; $i -lt 200; $i++) { if ([W]::Front() -eq 'Fake game') { break }; Start-Sleep 1 }; Check ([W]::Front() -eq 'Fake game') "second time, after $i s" }
   'user' {
     Start-Sleep 15; $w = Popup 'Some popup'; Start-Sleep 7

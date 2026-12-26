@@ -4,6 +4,8 @@ public class FakeGame : Form
 {
 	string flag = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "meter.on");
 	bool on;
+	// Only the window in front may hand the front to another one, so the test asks the game to do it.
+	[System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
 	public static bool shapes;
 	public static void Paint(Graphics g, int w, int h, bool meter)
 	{
@@ -33,7 +35,8 @@ public class FakeGame : Form
 	FakeGame(string[] a)
 	{
 		Text = "Fake game"; FormBorderStyle = FormBorderStyle.None; StartPosition = FormStartPosition.Manual; Bounds = a.Length > 1 ? new Rectangle(0, 0, int.Parse(a[0]), int.Parse(a[1])) : new Rectangle(0, 0, 570, 700); shapes = a.Length > 1; DoubleBuffered = true; ShowInTaskbar = true;
-		var t = new Timer { Interval = 100 }; t.Tick += delegate { bool now = File.Exists(flag); if (now != on) { on = now; Invalidate(); } }; t.Start();
+		var t = new Timer { Interval = 100 }; t.Tick += delegate { string give = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "front.on"); if (File.Exists(give)) { try { SetForegroundWindow(new IntPtr(long.Parse(File.ReadAllText(give).Trim()))); File.Delete(give); } catch (Exception) { } }
+			bool now = File.Exists(flag); if (now != on) { on = now; Invalidate(); } }; t.Start();
 	}
 	protected override void OnPaint(PaintEventArgs e) { Paint(e.Graphics, ClientSize.Width, ClientSize.Height, on); }
 	[STAThread] static void Main(string[] a) { Application.Run(new FakeGame(a)); }
