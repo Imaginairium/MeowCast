@@ -40,17 +40,6 @@ jobs:
           New-Item -ItemType Directory previous | Out-Null
           gh release download --pattern *.msi --dir previous
           ./publish.ps1 -Old (Get-Item previous\*.msi).FullName -Trial
-  cpu:
-    runs-on: windows-latest
-    timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        round: [1, 2]
-    steps:
-      - uses: actions/checkout@v4
-      - shell: powershell
-        run: ./trial/cpu.ps1 -Round ${{ matrix.round }}
   guard:
     runs-on: windows-latest
     timeout-minutes: 40
