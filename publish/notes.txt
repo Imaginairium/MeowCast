@@ -1,4 +1,2 @@
-Rest the mouse on anything to see what it does, in the colors of your coat
-Explains the buttons, settings and numbers in the main window and Catch book
-Small drawings for the settings that are hard to picture
-Turn it off under Options with Explain on hover
+Far fewer hover explanations, only where they tell you something new
+They open more slowly, on the name of a setting, and leave buttons and coats alone

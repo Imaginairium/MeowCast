@@ -1,4 +1,4 @@
-# 12.14: explanations on hover. Needs publish\*.exe. Leaves pictures as IMG lines, like ui.ps1.
+# 12.15: explanations on hover. Needs publish\*.exe. Leaves pictures as IMG lines, like ui.ps1.
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type 'using System;using System.Text;using System.Runtime.InteropServices;public class T{public delegate bool E(IntPtr h,IntPtr l);[DllImport("user32.dll")]public static extern bool EnumWindows(E e,IntPtr l);[DllImport("user32.dll")]public static extern int GetWindowText(IntPtr h,StringBuilder s,int n);[DllImport("user32.dll")]public static extern bool IsWindowVisible(IntPtr h);[DllImport("user32.dll")]public static extern IntPtr GetForegroundWindow();[DllImport("user32.dll")]public static extern bool GetWindowRect(IntPtr h,int[] r);[DllImport("user32.dll")]public static extern bool SetWindowPos(IntPtr h,IntPtr a,int x,int y,int w,int g,uint f);[DllImport("user32.dll")]public static extern void mouse_event(uint f,uint x,uint y,uint d,UIntPtr e);[DllImport("user32.dll")]public static extern bool SetProcessDPIAware();
 public static IntPtr Tip(){IntPtr f=IntPtr.Zero;EnumWindows(delegate(IntPtr h,IntPtr l){var s=new StringBuilder(99);GetWindowText(h,s,99);if(s.ToString()=="MeowCast tip"&&IsWindowVisible(h))f=h;return true;},IntPtr.Zero);return f;}}'
@@ -12,14 +12,16 @@ function Ok($b, $what) { Write-Host "$(if ($b) { 'PASS' } else { 'FAIL' })  $wha
 function Up { [T]::Tip() -ne [IntPtr]::Zero }
 function Snap($n) { $b = New-Object Drawing.Bitmap 800, 740; ([Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size); $m = New-Object IO.MemoryStream; $b.Save($m, [Drawing.Imaging.ImageFormat]::Png); $t = [Convert]::ToBase64String($m.ToArray()); for ($q = 0; $q -lt $t.Length; $q += 4000) { Write-Host ("IMG $n " + $t.Substring($q, [Math]::Min(4000, $t.Length - $q))) } }
 $front = [T]::GetForegroundWindow()
-Go 150 200; Start-Sleep -Milliseconds 200; Ok (-not (Up)) 'nothing right away'; Start-Sleep 1; Ok (Up) 'opens after resting on Fishing'; Snap 't1-tab'; Get-Content "$data\meowcast.log" -EA 0 | % { "LOG $_" }; $w = New-Object 'int[]' 4; [T]::GetWindowRect($h, $w) | Out-Null; Write-Host "      0 window $r now $w scale $k mouse $([Windows.Forms.Cursor]::Position)"
+Go 268 200; Press; Go 90 280; Start-Sleep 1.6; Ok (-not (Up)) 'nothing over a coat'; Snap 't1-coats'; Go 150 200; Start-Sleep 1.6; Ok (-not (Up)) 'nothing over a tab'; Press
+Go 330 305; Start-Sleep 1.6; Ok (-not (Up)) 'nothing over a button'; $front = [T]::GetForegroundWindow()
+Go 90 352; Start-Sleep -Milliseconds 500; Ok (-not (Up)) 'nothing right away'; Start-Sleep 1; Ok (Up) 'opens on Reel prediction'
 Ok ($front -eq [T]::GetForegroundWindow()) 'the window in front did not change'
-Press; Ok (-not (Up)) 'closes on a click'; Go 90 305; Start-Sleep 1; Ok (Up) 'opens on Release lead'; Snap 't2-lead'
-Go 330 352; Start-Sleep -Milliseconds 700; Ok (Up) 'follows to Reel prediction'; Snap 't3-reel'
+Press; Ok (-not (Up)) 'closes on a click'; Go 90 305; Start-Sleep 1.6; Ok (Up) 'opens on Release lead'; Snap 't2-lead'
+Go 90 352; Start-Sleep 1.2; Ok (Up) 'follows to Reel prediction'; Snap 't3-reel'
 Go 600 400; Start-Sleep 1; Ok (-not (Up)) 'closes on leaving'
-Go 372 200; Press; Go 357 487; Start-Sleep 1; Ok (Up) 'opens on Explain on hover'; Snap 't4-switch'
-Press; Ok ((Get-Content "$data\tips.ini") -eq 'off') 'switched off and saved'; Go 90 425; Start-Sleep 1.2; Ok (-not (Up)) 'stays closed when off'
-Go 357 487; Press; Go 90 425; Start-Sleep 1.2; Ok (Up) 'on again'
-$p.Refresh(); $g0 = $p.HandleCount; for ($i = 0; $i -lt 60; $i++) { Go (90 + 240 * ($i % 2)) (360 + 32 * ($i % 4)); Start-Sleep -Milliseconds 330 }; $p.Refresh(); Write-Host "      0 handles $g0 then $($p.HandleCount), memory $([int]($p.PrivateMemorySize64 / 1MB)) MB"
+Go 372 200; Press; Go 90 425; Start-Sleep 1.6; Ok (Up) 'opens on Precision cast'; Snap 't4-precision'; Go 357 487; Start-Sleep 1
+Press; Ok ((Get-Content "$data\tips.ini") -eq 'off') 'switched off and saved'; Go 90 425; Start-Sleep 1.6; Ok (-not (Up)) 'stays closed when off'
+Go 357 487; Press; Go 90 425; Start-Sleep 1.6; Ok (Up) 'on again'
+$p.Refresh(); $g0 = $p.HandleCount; for ($i = 0; $i -lt 40; $i++) { Go 90 (393 + 32 * ($i % 2)); Start-Sleep -Milliseconds 800 }; $p.Refresh(); Write-Host "      0 handles $g0 then $($p.HandleCount), memory $([int]($p.PrivateMemorySize64 / 1MB)) MB"
 Ok (-not $p.HasExited) 'still running'; $l = @(Get-Content "$data\meowcast.log" -EA 0 | ? { $_ -match 'tip|tick:|unhandled' }); Ok ($l.Count -eq 0) "no errors in the log $l"
 $p.Kill()
