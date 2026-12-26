@@ -1,2 +1,1 @@
-Mythic catches are saved as Mythic, and Moonbacks already saved as Rare are corrected
-Charms are recognized and counted as charms
+Fixes short pauses with "Check rod in slot 1" while a catch card was still open
