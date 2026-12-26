@@ -7,6 +7,19 @@ public class FakeGame : Form
 	// Only the window in front may hand the front to another one, so the test asks the game to do it.
 	[System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
 	public static bool shapes;
+	// With move.on the bobber answers the mouse button and the green zone wanders, as in the real minigame.
+	static bool moving, held; static double bob = 0.46, vel, zone = 0.41, zv, turn; static readonly Random dice = new Random(4);
+	static readonly System.Diagnostics.Stopwatch clock = System.Diagnostics.Stopwatch.StartNew(); static double last;
+	static void Step()
+	{
+		double t = clock.Elapsed.TotalSeconds, dt = Math.Min(0.05, t - last); last = t;
+		vel += ((held ? -0.2 : 0.2) - vel) * Math.Min(1, dt / 0.12); bob += vel * dt;
+		if (bob < 0.333) { bob = 0.333; vel = 0; } if (bob > 0.518) { bob = 0.518; vel = 0; }
+		if (t > turn) { zv = (dice.NextDouble() - 0.5) * 0.16; turn = t + 0.6 + dice.NextDouble() * 1.2; }
+		zone += zv * dt; if (zone < 0.36) { zone = 0.36; zv = -zv; } if (zone > 0.49) { zone = 0.49; zv = -zv; }
+	}
+	protected override void OnMouseDown(MouseEventArgs e) { held = true; }
+	protected override void OnMouseUp(MouseEventArgs e) { held = false; }
 	public static void Paint(Graphics g, int w, int h, bool meter)
 	{
 		g.Clear(Color.FromArgb(52, 96, 140));
@@ -21,9 +34,10 @@ public class FakeGame : Form
 			g.FillRectangle(d, l - edge, t - edge, u * 2 + u / 9 + edge * 2, tall + edge * 2);
 			g.FillRectangle(p, l, t, u - edge + u / 9, tall);
 			g.FillRectangle(p, x, t, u, tall);
-			g.FillRectangle(z, x, t + tall / 3, u, u * 3 / 2);
-			g.FillEllipse(d, x, t + tall / 3 + u / 4, u, u); g.FillEllipse(red, x + 2, t + tall / 3 + u / 4 + 2, u - 4, u - 4);
-			g.FillRectangle(Brushes.WhiteSmoke, x + u / 4, t + tall / 3 + u / 4 + u / 2, u / 2, Math.Max(2, u / 4));
+			int zy = moving ? (int)(zone * h) - u * 3 / 4 : t + tall / 3, by = moving ? (int)(bob * h) - u / 2 : t + tall / 3 + u / 4;
+			g.FillRectangle(z, x, zy, u, u * 3 / 2);
+			g.FillEllipse(d, x, by, u, u); g.FillEllipse(red, x + 2, by + 2, u - 4, u - 4);
+			g.FillRectangle(Brushes.WhiteSmoke, x + u / 4, by + u / 2, u / 2, Math.Max(2, u / 4));
 		}
 	}
 	// Soft shapes, so the picture is as much work to read as a real one.
@@ -37,6 +51,8 @@ public class FakeGame : Form
 		Text = "Fake game"; FormBorderStyle = FormBorderStyle.None; StartPosition = FormStartPosition.Manual; Bounds = a.Length > 1 ? new Rectangle(0, 0, int.Parse(a[0]), int.Parse(a[1])) : new Rectangle(0, 0, 570, 700); shapes = a.Length > 1; DoubleBuffered = true; ShowInTaskbar = true;
 		var t = new Timer { Interval = 100 }; t.Tick += delegate { string give = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "front.on"); if (File.Exists(give)) { try { SetForegroundWindow(new IntPtr(long.Parse(File.ReadAllText(give).Trim()))); File.Delete(give); } catch (Exception) { } }
 			bool now = File.Exists(flag); if (now != on) { on = now; Invalidate(); } }; t.Start();
+		moving = File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "move.on"));
+		if (moving) { var f = new Timer { Interval = 15 }; f.Tick += delegate { Step(); if (on) Invalidate(new Rectangle(ClientSize.Width / 2, ClientSize.Height / 4, ClientSize.Height / 4, ClientSize.Height / 3)); }; f.Start(); }
 	}
 	protected override void OnPaint(PaintEventArgs e) { Paint(e.Graphics, ClientSize.Width, ClientSize.Height, on); }
 	[STAThread] static void Main(string[] a) { Application.Run(new FakeGame(a)); }
