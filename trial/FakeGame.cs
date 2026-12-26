@@ -19,6 +19,7 @@ public class FakeGame : Form
 		zone += zv * dt; if (zone < 0.36) { zone = 0.36; zv = -zv; } if (zone > 0.49) { zone = 0.49; zv = -zv; }
 	}
 	// Every key that goes down or up, with the time, for the walking test
+	static bool Flag(string name) { return File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, name)); }
 	void Wrote(string what) { try { File.AppendAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "keys.txt"), clock.ElapsedMilliseconds + " " + what + "\r\n"); } catch (Exception) { } }
 	protected override void OnKeyDown(KeyEventArgs e) { Wrote("+" + e.KeyValue); if (shop && e.KeyValue == 69 && !shopOpen) { shopOpen = true; Wrote("open"); Invalidate(); } }
 	protected override void OnKeyUp(KeyEventArgs e) { Wrote("-" + e.KeyValue); }
@@ -36,7 +37,7 @@ public class FakeGame : Form
 		{
 			int l = x - u - u / 9;
 			g.FillRectangle(d, l - edge, t - edge, u * 2 + u / 9 + edge * 2, tall + edge * 2);
-			g.FillRectangle(p, l, t, u - edge + u / 9, tall);
+			g.FillRectangle(p, l, t, u - edge + u / 9, tall); if (rare) using (var o = new SolidBrush(Color.FromArgb(205, 154, 48))) g.FillRectangle(o, l, t, u - edge + u / 9, tall);
 			g.FillRectangle(p, x, t, u, tall);
 			int zy = moving ? (int)(zone * h) - u * 3 / 4 : t + tall / 3, by = moving ? (int)(bob * h) - u / 2 : t + tall / 3 + u / 4;
 			g.FillRectangle(z, x, zy, u, u * 3 / 2);
@@ -46,6 +47,7 @@ public class FakeGame : Form
 	}
 	// A stand-in for the stall, drawn from the few places MeowCast looks at: the "Shop / Sell" button, or the open shop with its X.
 	// Used while the file shop.on exists. E opens it, a click on the X closes it.
+	static bool rare, card;      // rare.on: the meter of a Rare fish. card.on: the paper of a catch card, without words
 	static bool shop, shopOpen, other;      // other.on: a different place, the picture upside down
 	static Bitmap words;
 	static Rectangle At(int w, int h, double l, double t, double r, double b) { double s = h / 1369.0; return Rectangle.FromLTRB((int)(w / 2 + l * s), (int)(h / 2 + t * s), (int)(w / 2 + r * s), (int)(h / 2 + b * s)); }
@@ -78,10 +80,10 @@ public class FakeGame : Form
 	{
 		Text = "Fake game"; FormBorderStyle = FormBorderStyle.None; StartPosition = FormStartPosition.Manual; Bounds = a.Length > 1 ? new Rectangle(0, 0, int.Parse(a[0]), int.Parse(a[1])) : new Rectangle(0, 0, 570, 700); shapes = a.Length > 1; DoubleBuffered = true; ShowInTaskbar = true;
 		var t = new Timer { Interval = 100 }; t.Tick += delegate { string give = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "front.on"); if (File.Exists(give)) { try { SetForegroundWindow(new IntPtr(long.Parse(File.ReadAllText(give).Trim()))); File.Delete(give); } catch (Exception) { } }
-			bool away = File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "other.on")); if (away != other) { other = away; Invalidate(); } bool sells = File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "shop.on")); if (sells != shop) { shop = sells; shopOpen = false; Invalidate(); } bool now = File.Exists(flag); if (now != on) { on = now; Invalidate(); } }; t.Start();
+			bool away = File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "other.on")); if (away != other) { other = away; Invalidate(); } bool gold = Flag("rare.on"), paper = Flag("card.on"); if (gold != rare || paper != card) { rare = gold; card = paper; Invalidate(); } bool sells = File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "shop.on")); if (sells != shop) { shop = sells; shopOpen = false; Invalidate(); } bool now = File.Exists(flag); if (now != on) { on = now; Invalidate(); } }; t.Start();
 		moving = File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "move.on"));
 		if (moving) { var f = new Timer { Interval = 15 }; f.Tick += delegate { Step(); if (on) Invalidate(new Rectangle(ClientSize.Width / 2, ClientSize.Height / 4, ClientSize.Height / 4, ClientSize.Height / 3)); }; f.Start(); }
 	}
-	protected override void OnPaint(PaintEventArgs e) { if (other) { e.Graphics.TranslateTransform(ClientSize.Width, ClientSize.Height); e.Graphics.RotateTransform(180); } Paint(e.Graphics, ClientSize.Width, ClientSize.Height, on); e.Graphics.ResetTransform(); if (shop) Stall(e.Graphics, ClientSize.Width, ClientSize.Height, shopOpen); }
+	protected override void OnPaint(PaintEventArgs e) { if (other) { e.Graphics.TranslateTransform(ClientSize.Width, ClientSize.Height); e.Graphics.RotateTransform(180); } Paint(e.Graphics, ClientSize.Width, ClientSize.Height, on); e.Graphics.ResetTransform(); if (card) using (var p = new SolidBrush(Color.FromArgb(243, 229, 201))) { int w = ClientSize.Width, h = ClientSize.Height; e.Graphics.FillRectangle(p, w / 2 - h * 3 / 10, h * 84 / 100, h * 6 / 10, h * 12 / 100); } if (shop) Stall(e.Graphics, ClientSize.Width, ClientSize.Height, shopOpen); }
 	[STAThread] static void Main(string[] a) { Application.Run(new FakeGame(a)); }
 }
