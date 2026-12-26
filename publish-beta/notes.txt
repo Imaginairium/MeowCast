@@ -1,2 +1,3 @@
-Has all fixes from 12.24.3: casts at the frozen creek, catch cards at sunset and beside snow
-A fish whose card opens as you press F6 keeps its name, and counts for your goals
+Choose Sell or Keep for each rarity, and see how many fish in your bag would be sold
+Practice now finds the stall by its coin sign from anywhere nearby, and MeowCast can travel to your saved spots
+Includes the color fix for HDR screens from 12.24.4. Still can't sell anything
