@@ -1,3 +1,3 @@
-Set up to 6 fishing spots. Show MeowCast the way to the stall once for each.
-Training mode practices the walk by itself, opens the stall and closes it again. It can't sell anything yet.
-Show the way from the travel menu to your spot, so MeowCast can learn to travel.
+Fishing goals: pick a material, a fish or a rarity and how many you want. Find it under Catch book > Goals.
+Stops when every goal is met, or keeps fishing. It can also skip fish that no goal needs.
+F6 now stops a practice walk more reliably.
