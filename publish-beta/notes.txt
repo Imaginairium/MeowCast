@@ -1,0 +1,3 @@
+Auto-sell practice: see what would be sold, and practice the walk to the stall. It can't sell yet
+Record a trip: sell by hand once while MeowCast watches
+Find both under Catch book > Bag > Auto-sell
