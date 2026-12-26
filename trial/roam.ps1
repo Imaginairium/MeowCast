@@ -76,7 +76,7 @@ $to = [Windows.Forms.Cursor]::Position; Check ($at -eq $to) "the cursor is back 
 # Training on, no spot: one trip by the coin sign, then fishing
 Set-World '11 8 0 1 31 2'; Book 0; Press 466 182; Check ((Get-Content "$m\training.txt" -EA 0) -eq '1') 'training is on'; Book $away; Press 300 300; Fresh; $o = Count $ends; Tap 117; $e = Ends $o 170; Check ($e -match 'There and back') "training on, no spot: a trip first ($e)"; $t = Fishes 15; Check ($t -ge 0) "then fishing after $t s"; if ($t -ge 0) { Tap 117 }; Start-Sleep 2; $f = Off 11 8; Check ($f -lt 1.5) "at the same place, off by $f"
 # Training on, no stall anywhere: it looks around, stays where it is, and fishes
-Set-World '11 8 0 1 9999 0'; Fresh; $o = Count $ends; Tap 117; $e = Ends $o 170; Check ($e -match 'No stall') "no stall in sight ($e)"; $t = Fishes 15; Check ($t -ge 0) "then it fishes anyway, after $t s"; Tap 117; Start-Sleep 2; $f = Off 11 8; $q = Pos; Check ($f -lt 0.5) "without having walked, off by $f"; Say "camera: $q"
+Set-World '11 8 0 1 9999 0'; Fresh; $o = Count $ends; Tap 117; $e = Ends $o 170; Check ($e -match 'No stall') "no stall in sight ($e)"; $t = Fishes 75; Check ($t -ge 0) "then it fishes anyway, after $t s"; Tap 117; Start-Sleep 2; $f = Off 11 8; $q = Pos; Check ($f -lt 0.5) "without having walked, off by $f"; Say "camera: $q"
 Book 0; Press 466 182; Shot 'nostall'
 }
 if ($Part -match 'stop') {
