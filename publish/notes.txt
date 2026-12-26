@@ -1,4 +1,4 @@
-No more long stops at "Check rod in slot 1" when a catch card is still open
-Settings and catch history survive a sudden shutdown
-Reads the rarity right on badge cards, and finishes Midnight cards sooner
-Lighter start and calmer redraws
+Rest the mouse on anything to see what it does, in the colors of your coat
+Explains the buttons, settings and numbers in the main window and Catch book
+Small drawings for the settings that are hard to picture
+Turn it off under Options with Explain on hover

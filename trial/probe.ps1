@@ -17,8 +17,8 @@ AsUser 'names' @'
 foreach ($n in 'MeowCastUpdater','MeowCastHelper') { $s = New-Object Diagnostics.ProcessStartInfo "C:\probe\$n.exe"; $s.UseShellExecute = $false; $s.Arguments = '--apply-update'
  try { $p = [Diagnostics.Process]::Start($s); $p.WaitForExit(); "$n started, code $($p.ExitCode)" } catch { "$n refused: $($_.Exception.InnerException.Message) $($_.Exception.InnerException.NativeErrorCode)" } }
 '@
-New-Item -ItemType Directory "$d\feed\latest\download", "$d\feed\download\v12.13" -Force | Out-Null; $lines = @('version=12.13')
-foreach ($q in 'msi', 'exe') { $n = "MeowCast_test.$q"; Copy-Item trial\old.$q "$d\feed\download\v12.13\$n"; $lines += "$q=$n", "$q-size=$((Get-Item trial\old.$q).Length)", "$q-sha256=$((Get-FileHash trial\old.$q).Hash.ToLower())" }
+New-Item -ItemType Directory "$d\feed\latest\download", "$d\feed\download\v12.14" -Force | Out-Null; $lines = @('version=12.14')
+foreach ($q in 'msi', 'exe') { $n = "MeowCast_test.$q"; Copy-Item trial\old.$q "$d\feed\download\v12.14\$n"; $lines += "$q=$n", "$q-size=$((Get-Item trial\old.$q).Length)", "$q-sha256=$((Get-FileHash trial\old.$q).Hash.ToLower())" }
 [IO.File]::WriteAllText("$d\feed\latest\download\update.txt", ($lines -join "`n"))
 Start-Process python '-m http.server 8099 --bind 127.0.0.1 -d C:\probe\feed' -WindowStyle Hidden
 
@@ -41,8 +41,8 @@ $run = '$env:LOCALAPPDATA\Programs\MeowCast\MeowCast.exe'
 AsUser 'install' ($feed + '$p = Start-Process msiexec "/i C:\probe\p_old.msi /qn" -Wait -PassThru; "install code $($p.ExitCode)"; New-Item -ItemType Directory "$env:LOCALAPPDATA\MeowCast" -Force | Out-Null; Set-Content "$env:LOCALAPPDATA\MeowCast\filters.ini" "127|112|True|0"; Set-Content "$env:LOCALAPPDATA\MeowCast\update.ini" "False|"; Start-Process "' + $run + '"')
 foreach ($k in @('installed', $run), @('portable', 'C:\probe\MeowCast.exe')) {
     if ($k[0] -eq 'portable') { Get-Process MeowCast -EA 0 | Stop-Process -Force; Start-Sleep 1; AsUser 'start' ($feed + 'Start-Process C:\probe\MeowCast.exe') }
-    Press $update; Look "$($k[0])-updates" $k[1] '12.13.0.0'
-    Press $back "$($k[0])-back"; Look "$($k[0])-goes-back" $k[1] '12.12.0.0'
-    Press $update; Look "$($k[0])-updates-again" $k[1] '12.13.0.0'
+    Press $update; Look "$($k[0])-updates" $k[1] '12.14.0.0'
+    Press $back "$($k[0])-back"; Look "$($k[0])-goes-back" $k[1] '12.13.0.0'
+    Press $update; Look "$($k[0])-updates-again" $k[1] '12.14.0.0'
 }
 if ($bad) { exit 1 }
