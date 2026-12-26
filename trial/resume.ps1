@@ -29,7 +29,9 @@ $exe = if ($portable) { 'C:\probe\MeowCast.exe' } else { '$env:LOCALAPPDATA\Prog
 if ($Case -eq 'crash') { Set-Content $d\crash.on 1 }; if ($Case -like 'throw*') { Set-Content $d\throw.on 1 }
 # A run in progress: 10 minutes used of a 60 minute timer, 9 casts, 5 bites, 4 caught.
 $seed = 'used=600000','minutes=60','elapsed=590000','casts=9','bites=5','caught=4','failed=1','reels=5','rows=0',"game=$($g.ToInt64())",'x=200','y=420','left=580','top=0','back=1' -join '`n'
-AsUser 'begin' ('$env:MEOWCAST_FEED = "http://127.0.0.1:8099/"; $env:MEOWCAST_TRIAL = "25000"; ' + $(if (-not $portable) { '$p = Start-Process msiexec "/i C:\probe\old.msi /qn" -Wait -PassThru; "install code $($p.ExitCode)"; ' }) + '$m = "$env:LOCALAPPDATA\MeowCast"; New-Item -ItemType Directory "$m\updates" -Force | Out-Null; [IO.File]::WriteAllText("$m\update.ini", "True|"); [IO.File]::WriteAllText("$m\updates\run.txt", "' + $seed + '`n"); Start-Process "' + $exe + '"')
+# The run on the Runs page began 10 minutes ago, before the seed took over
+$t0 = (Get-Date).AddMinutes(-10).ToString('yyyy-MM-dd HH:mm:ss'); $t1 = (Get-Date).ToString('yyyy-MM-dd HH:mm:ss')
+AsUser 'begin' ('$env:MEOWCAST_FEED = "http://127.0.0.1:8099/"; $env:MEOWCAST_TRIAL = "25000"; ' + $(if (-not $portable) { '$p = Start-Process msiexec "/i C:\probe\old.msi /qn" -Wait -PassThru; "install code $($p.ExitCode)"; ' }) + '$m = "$env:LOCALAPPDATA\MeowCast"; New-Item -ItemType Directory "$m\updates" -Force | Out-Null; [IO.File]::WriteAllText("$m\update.ini", "True|"); [IO.File]::WriteAllText("$m\run-now.txt", "' + "$t0|$t1|9|4|1|0|0||ok|||0|0" + '"); [IO.File]::WriteAllText("$m\updates\run.txt", "' + $seed + '`n"); Start-Process "' + $exe + '"')
 $m = "C:\Users\meowtest\AppData\Local\MeowCast"
 function Log { (Get-Content "$m\meowcast.log" -Raw -EA 0) + "`n==`n" + (Get-Content "$m\updates\updater.log" -Raw -EA 0) }
 function Until($pattern, $secs, $what) { for ($i = 0; $i -lt $secs * 5; $i++) { if ((Log) -match $pattern) { if ($what) { Check $true "$what (after $([int]($i / 5)) s)" }; return }; Start-Sleep -Milliseconds 200 }; Check $false "$what, waited $secs s" }
@@ -61,7 +63,7 @@ switch -regex ($Case) {
 }
 $b = New-Object Drawing.Bitmap 1024, 768; ([Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size); $s = New-Object IO.MemoryStream; $b.Save($s, [Drawing.Imaging.ImageFormat]::Png); $t = [Convert]::ToBase64String($s.ToArray()); for ($q = 0; $q -lt $t.Length; $q += 4000) { Write-Host ("IMG $Case " + $t.Substring($q, [Math]::Min(4000, $t.Length - $q))) }
 Start-Sleep 1; $runs = @(Get-Content "$m\runs.txt", "$m\run-now.txt" -EA 0 | ? { $_ -ne '' }); $runs | % { Write-Host "RUN $Case $_" }
-if ($Case -match 'installed|portable') { Check ($runs.Count -eq 1 -and "$runs" -match 'Updated to a new version~1~') 'the Runs page has one run, with the update as a pause' }
+if ($Case -match 'installed|portable') { Check ($runs.Count -eq 1 -and "$runs" -match 'Updated to a new version~2~') 'the Runs page has one run, with the update as a pause' }
 if ($Case -match 'installed|portable|f6|early|other|nofish') { Check (-not ("$runs" -match 'unexpected')) 'no run closed unexpectedly' }
 (Log) -split "`n" | % { Write-Host "LOG $_" }
 if ($bad) { exit 1 }
