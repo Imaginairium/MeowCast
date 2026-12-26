@@ -6,6 +6,29 @@ on:
 permissions:
   contents: read
 jobs:
+  resume:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [installed, crash, throw]
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: ./trial/resume.ps1 -Case ${{ matrix.case }}
+  gate:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: |
+          New-Item -ItemType Directory previous | Out-Null
+          gh release download --pattern *.msi --dir previous
+          ./publish.ps1 -Old (Get-Item previous\*.msi).FullName -Trial
   guard:
     runs-on: windows-latest
     timeout-minutes: 40
