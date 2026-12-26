@@ -61,14 +61,8 @@ Check (@(Keys | ? { $_ -match '[+-](87|65|83|68|69)$' }).Count -eq 0) 'no walkin
 # As beta 2 left it: a walk without spot.txt. And training switched on
 $p.CloseMainWindow() | Out-Null; if (-not $p.WaitForExit(8000)) { $p.Kill(); $p.WaitForExit() }; Get-ChildItem "$m\walk" | % { Say "walk $($_.Name)" }; Remove-Item "$m\walk\spot.txt"
 Open; Press 466 182; Shot 'from-beta2'; Check ((Get-Content "$m\training.txt" -EA 0) -eq '1') 'training is on'
-# Training on, at another place: fishing right away
-Set-Content $d\other.on 1; Book $away; Start-Sleep 1; Front; $w = Count 'walk: There'; Tap 117; $t = Fishes 40; Check ($t -ge 0 -and (Count 'walk: There') -eq ($w + 1)) "training on, no saved spot here: a trip to the stall in sight first, then fishing after $t s"; $w++; Shot 'elsewhere'; Start-Sleep 2; Tap 117; Start-Sleep 2; Check ((Count 'F6 off') -eq 2) 'F6 stops it'
-# Training on, at the spot from beta 2: one practice, then fishing
-Remove-Item $d\other.on; Start-Sleep 1; Front; Tap 117; Until 'practice by itself' 10 'training on: a practice begins by itself at the spot from beta 2'; $w0 = $w + 1
-for ($i = 0; $i -lt 400 -and (Count 'walk: There') -lt $w0; $i++) { Start-Sleep -Milliseconds 100 }; Check ((Count 'walk: There') -eq $w0) 'and comes back'; Start-Sleep -Milliseconds 100; Say "clicks $(Clicks)"
-$t = Fishes 10; Check ($t -ge 0) "then fishing starts, after $t s"; Check (@(Keys | ? { $_ -match '\+69$' }).Count -eq 1) 'E was pressed once'; Tap 117; Start-Sleep 2; Check ((Count 'F6 off') -eq 3) 'F6 stops it'
-# F6 during that practice: no fishing
-Front; Tap 117; for ($i = 0; $i -lt 300 -and (Held) -eq 0; $i++) { Start-Sleep -Milliseconds 50 }; Start-Sleep -Milliseconds 400; Check ((Held) -eq 1) 'a practice by itself is walking'; Tap 117; Start-Sleep 2; Check ((Held) -eq 0) 'F6 lets go of every key'; $n = @(Get-Content $d\keys.txt).Count; Check ((Log).TrimEnd() -match 'walk: Stopped$') 'it was stopped by F6'; Start-Sleep 8; Check (@(Get-Content $d\keys.txt).Count -eq $n -and (Clicks).Count -eq 0) 'and fishing stays off'
-Tap 117; Start-Sleep 1; Tap 117; Start-Sleep 5; Check ((Held) -eq 0 -and (Clicks).Count -eq 0) 'F6 twice in a row: nothing goes on'
+# Training on: F6 still only fishes, at another place and at the saved spot
+$k0 = 1; foreach ($place in 'another place', 'the spot from beta 2') { if ($place -match 'another') { Set-Content $d\other.on 1 } else { Remove-Item $d\other.on }; Book $away; Start-Sleep 1; Front; $w = Count 'walk: '; Tap 117; $t = Fishes 10; Check ($t -ge 0 -and $t -lt 5) "training on, at ${place}: F6 fishes after $t s"; Start-Sleep 3; Tap 117; Start-Sleep 2; $k0++; Check ((Count 'F6 off') -eq $k0) 'F6 stops it'; $n = @(Get-Content $d\keys.txt).Count; Start-Sleep 4; Check (@(Get-Content $d\keys.txt).Count -eq $n -and (Count 'walk: ') -eq $w -and @(Keys | ? { $_ -match '[+-](87|65|83|68|69)$' }).Count -eq 0) 'no walk, and nothing more is pressed' }
+Front; Tap 117; Start-Sleep 1; Tap 117; Start-Sleep 5; Check ((Held) -eq 0 -and (Log).TrimEnd() -notmatch 'F6 on$') 'F6 twice in a row: nothing goes on'
 Book 0; Shot 'end'; $p.Refresh(); Check (-not $p.HasExited) 'still open'; (Log) -split "`n" | % { Write-Host "LOG $_" }
 if ($bad) { exit 1 }
