@@ -11,9 +11,9 @@ $cred = New-Object Management.Automation.PSCredential 'meowtest', $pw
 $d = 'C:\probe'; New-Item -ItemType Directory $d -Force | Out-Null; icacls $d /grant 'meowtest:(OI)(CI)F' | Out-Null
 $x = if ($Case -eq 'throwfix') { 'fix' } else { '' }; Copy-Item trial\old$x.msi $d\old.msi; Copy-Item trial\old$x.exe $d\MeowCast.exe
 & C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe -nologo -target:winexe -platform:x86 -out:$d\RobloxPlayerBeta.exe trial\FakeGame.cs
-$feed = "$d\feed"; New-Item -ItemType Directory "$feed\latest\download", "$feed\download\v12.23" -Force | Out-Null
-$lines = @('version=12.23')
-foreach ($k in 'msi', 'exe') { $n = "MeowCast_test.$k"; Copy-Item trial\new$x.$k "$feed\download\v12.23\$n"; $lines += "$k=$n", "$k-size=$((Get-Item trial\new$x.$k).Length)", "$k-sha256=$((Get-FileHash trial\new$x.$k).Hash.ToLower())" }
+$feed = "$d\feed"; New-Item -ItemType Directory "$feed\latest\download", "$feed\download\v12.24" -Force | Out-Null
+$lines = @('version=12.24')
+foreach ($k in 'msi', 'exe') { $n = "MeowCast_test.$k"; Copy-Item trial\new$x.$k "$feed\download\v12.24\$n"; $lines += "$k=$n", "$k-size=$((Get-Item trial\new$x.$k).Length)", "$k-sha256=$((Get-FileHash trial\new$x.$k).Hash.ToLower())" }
 [IO.File]::WriteAllText("$feed\latest\download\update.txt", ($lines -join "`n"))
 Start-Process python "-m http.server 8099 --bind 127.0.0.1 -d $feed" -WindowStyle Hidden
 function AsUser($n, $code) { Set-Content "$d\$n.ps1" $code; $p = Start-Process powershell "-NoProfile -ExecutionPolicy Bypass -Command `"C:\probe\$n.ps1 *> C:\probe\$n.txt`"" -Credential $cred -WorkingDirectory $d -LoadUserProfile -PassThru; $null = $p.WaitForExit(90000); Get-Content "$d\$n.txt" -EA 0 }
@@ -40,25 +40,28 @@ Until 'fishing on after going back, casts 9' 40 'the run is going'
 Until 'between casts, casts (\d+), caught 4' 120 'stops between casts'
 $left = Get-Date
 if ($Case -eq 'nostart') { Set-Content $d\nostart.on 1 }
-if ($Case -eq 'f6') { Until 'installing 12.23' 20 'helper is at work'; F6 }
+if ($Case -eq 'f6') { Until 'installing 12.24' 20 'helper is at work'; F6 }
 if ($Case -eq 'early') { F6 }
 if ($Case -eq 'other') { Start-Process notepad; Start-Sleep 2; $np = [W]::Front(); Write-Host "other window: $np" }
 switch -regex ($Case) {
   'installed|portable' {
-    Until 'fishing on after the update, casts \d+, caught 4, used 6\d\d s' 60 'fishes on with the same counters and timer'; Write-Host "      0 away for $([int]((Get-Date) - $left).TotalSeconds) s"; Fishing; Check ((Version) -eq '12.23') "version $(Version)"
+    Until 'fishing on after the update, casts \d+, caught 4, used 6\d\d s' 60 'fishes on with the same counters and timer'; Write-Host "      0 away for $([int]((Get-Date) - $left).TotalSeconds) s"; Fishing; Check ((Version) -eq '12.24') "version $(Version)"
     Set-Content $d\meter.on 1; Until 'new version is fishing' 40 'the first fish ends the trial'; Remove-Item $d\meter.on; Start-Sleep 2; Check (-not (Get-Process MeowCastHelper -EA 0)) 'helper has left'
     F6; Until 'F6 off\r?\n' 5 'F6 stops it'; Start-Sleep 5; Check ((Get-Process MeowCast -EA 0).Count -eq 1) 'one MeowCast is open' }
   'nofish|crash|nostart|throw' {
     if ($Case -ne 'nostart') { Until 'fishing on after the update' 60 'new version takes over' }
-    Until '(?s)fishing on after going back.*fishing on after going back, casts \d+, caught 4, used 6\d\d s' 100 'old version is back and fishes on'; Fishing; Check ((Version) -eq '12.22') "version $(Version)"
-    Start-Sleep 25; Check (([regex]::Matches((Log), 'between casts, casts')).Count -eq 1) 'the bad version is not tried again'; Check ((Get-Content "$m\update.ini") -match '^True\|12.23\|') "settings $(Get-Content "$m\update.ini")" }
+    Until '(?s)fishing on after going back.*fishing on after going back, casts \d+, caught 4, used 6\d\d s' 100 'old version is back and fishes on'; Fishing; Check ((Version) -eq '12.23') "version $(Version)"
+    Start-Sleep 25; Check (([regex]::Matches((Log), 'between casts, casts')).Count -eq 1) 'the bad version is not tried again'; Check ((Get-Content "$m\update.ini") -match '^True\|12.24\|') "settings $(Get-Content "$m\update.ini")" }
   'f6|early' {
-    Until 'update to 12.23: ok' 60 'the update itself finishes'; Start-Sleep 8; Check ((Log) -match 'F6 off during an update') 'F6 was noticed'; Check (-not ((Log) -match 'fishing on after the update')) 'fishing stays off'; Check ((Version) -eq '12.23') "version $(Version)"
+    Until 'update to 12.24: ok' 60 'the update itself finishes'; Start-Sleep 8; Check ((Log) -match 'F6 off during an update') 'F6 was noticed'; Check (-not ((Log) -match 'fishing on after the update')) 'fishing stays off'; Check ((Version) -eq '12.24') "version $(Version)"
     F6; Until 'F6 on' 5 'F6 starts it again' }
   'other' {
     Until 'fishing on after the update' 60 'reopens'; Start-Sleep 8; Check ([W]::Front() -eq $np) "the other window keeps the keyboard ($([W]::Front()))"
     [Windows.Forms.Cursor]::Position = $spot; Get-Process notepad | Stop-Process -Force; Start-Sleep 1; [W]::mouse_event(2,0,0,0,[UIntPtr]::Zero); [W]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Until 'resuming, attempt' 20 'goes on when the game is back in front' }
 }
 $b = New-Object Drawing.Bitmap 1024, 768; ([Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size); $s = New-Object IO.MemoryStream; $b.Save($s, [Drawing.Imaging.ImageFormat]::Png); $t = [Convert]::ToBase64String($s.ToArray()); for ($q = 0; $q -lt $t.Length; $q += 4000) { Write-Host ("IMG $Case " + $t.Substring($q, [Math]::Min(4000, $t.Length - $q))) }
+Start-Sleep 1; $runs = @(Get-Content "$m\runs.txt", "$m\run-now.txt" -EA 0 | ? { $_ -ne '' }); $runs | % { Write-Host "RUN $Case $_" }
+if ($Case -match 'installed|portable') { Check ($runs.Count -eq 1 -and "$runs" -match 'Updated to a new version~1~') 'the Runs page has one run, with the update as a pause' }
+if ($Case -match 'installed|portable|f6|early|other|nofish') { Check (-not ("$runs" -match 'unexpected')) 'no run closed unexpectedly' }
 (Log) -split "`n" | % { Write-Host "LOG $_" }
 if ($bad) { exit 1 }
