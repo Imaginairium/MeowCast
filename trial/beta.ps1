@@ -29,8 +29,8 @@ function Version { [Reflection.AssemblyName]::GetAssemblyName($exe).Version.ToSt
 function Wait($v) { for ($i = 0; $i -lt 80; $i++) { Start-Sleep -Milliseconds 500; try { if ((Version) -eq $v -and (Get-Process MeowCast -EA 0) -and -not (Get-Process MeowCastHelper -EA 0)) { break } } catch { } }; Start-Sleep 1; Check ((Version) -eq $v -and @(Get-Process MeowCast -EA 0).Count -eq 1) "now $(Version), open" }
 function Text($f) { if (Test-Path "$m\$f") { [IO.File]::ReadAllText("$m\$f").Trim() } else { '-' } }
 $button = 218, 355; $switch = 357, 470
-Offer 'v12.23' @{ msi = 'old.msi'; exe = 'old.exe' } '12.23'
-Offer 'beta' @{ exe = 'beta1.exe' } '12.23.901'
+Offer 'v12.24' @{ msi = 'old.msi'; exe = 'old.exe' } '12.24'
+Offer 'beta' @{ exe = 'beta1.exe' } '12.24.901'
 Start-Process python "-m http.server 8099 --bind 127.0.0.1 -d $feed" -WindowStyle Hidden -RedirectStandardError "$d\asked.txt"
 Copy-Item trial\old.msi, trial\new.msi $d; Copy-Item trial\old.exe $d\MeowCast.exe
 $old = "time,result,tier,name,size,cm,personal_best,big_bite,wait_ms,reel_ms,rod,kind,tag`n2026-12-25 12:00:00,landed,Rare,Test Fish,Big,12.0,0,0,900,4000,Auto,fish,`n"
@@ -39,34 +39,34 @@ $mine = "433|288|True|0|3|huge|304"
 AsUser 'begin' ('$env:MEOWCAST_FEED = "http://127.0.0.1:8099/"; $m = "$env:LOCALAPPDATA\MeowCast"; New-Item -ItemType Directory $m -Force | Out-Null; Copy-Item C:\probe\catches.csv, C:\probe\filters.ini, C:\probe\runs.txt $m; ' + $(if (-not $portable) { '$p = Start-Process msiexec "/i C:\probe\old.msi /qn" -Wait -PassThru; "install code $($p.ExitCode)"; ' }) + "Start-Process '$exe'")
 Page; Click @button 4000; Snap 'normal'
 $asked = Get-Content $d\asked.txt -Raw; Check ($asked -match 'latest/download/update.txt' -and $asked -notmatch 'beta') 'with the switch off, it never even asks for a beta'
-Check ((Version) -eq '12.23.0' -and -not (Test-Path "$m\beta-backup")) 'the normal version stays'
+Check ((Version) -eq '12.24.0' -and -not (Test-Path "$m\beta-backup")) 'the normal version stays'
 
 if ($Case -eq 'broken') { Set-Content $d\nostart.on 1 }
 Click @switch 4000; Snap 'offered'; Click @button 9000
 if ($Case -eq 'broken') {
-  Start-Sleep 5; Remove-Item $d\nostart.on; Wait '12.23.0'; Check ((Text 'update.ini') -match '\|12.23.901\|') "a beta that doesn't open is skipped ($(Text 'update.ini'))"; Check ((Text 'filters.ini') -eq $mine -and (Text 'catches.csv') -eq $old.Trim()) 'settings and catches are untouched'
+  Start-Sleep 5; Remove-Item $d\nostart.on; Wait '12.24.0'; Check ((Text 'update.ini') -match '\|12.24.901\|') "a beta that doesn't open is skipped ($(Text 'update.ini'))"; Check ((Text 'filters.ini') -eq $mine -and (Text 'catches.csv') -eq $old.Trim()) 'settings and catches are untouched'
 } else {
-  Wait '12.23.901'; Check ((Text 'beta-backup\filters.ini') -eq $mine -and (Text 'beta-backup\catches.csv') -eq $old.Trim() -and (Text 'beta-backup\beta.txt') -eq '12.23.901') 'settings and catches are saved first'
+  Wait '12.24.901'; Check ((Text 'beta-backup\filters.ini') -eq $mine -and (Text 'beta-backup\catches.csv') -eq $old.Trim() -and (Text 'beta-backup\beta.txt') -eq '12.24.901') 'settings and catches are saved first'
   # What a beta may leave behind: other settings, a new file, more catches and runs
   $more = "2026-12-26 12:00:00,landed,Wonder,Beta Fish,Big,15.0,0,0,900,4000,Auto,fish,`n"
   [IO.File]::WriteAllText("$m\filters.ini", '1|2|False|0|9|strange'); [IO.File]::WriteAllText("$m\new.ini", '1'); [IO.File]::AppendAllText("$m\catches.csv", $more); [IO.File]::AppendAllText("$m\runs.txt", "2026-12-26 11:00:00|2026-12-26 13:00:00|5|1|0|0|0||ok|The timer finished||0|0`n"); [IO.File]::WriteAllText("$m\bag.ini", '5|6|77|0')
-  Offer 'beta' @{ exe = 'beta2.exe' } '12.23.902'
-  Page; Click @button 4000; Click @button 9000; Wait '12.23.902'
-  Check ((Text 'beta-backup\filters.ini') -eq $mine -and (Text 'beta-backup\beta.txt') -eq '12.23.902') 'the next beta keeps the first backup'
+  Offer 'beta' @{ exe = 'beta2.exe' } '12.24.902'
+  Page; Click @button 4000; Click @button 9000; Wait '12.24.902'
+  Check ((Text 'beta-backup\filters.ini') -eq $mine -and (Text 'beta-backup\beta.txt') -eq '12.24.902') 'the next beta keeps the first backup'
   if ($Case -eq 'rescue') {
     Get-Process MeowCast | Stop-Process -Force; Start-Sleep 1
-    AsUser 'rescue' ('$env:MEOWCAST_FEED = "http://127.0.0.1:8099/"; $p = Start-Process msiexec "/i C:\probe\old.msi /qn REINSTALL=ALL REINSTALLMODE=amus" -Wait -PassThru; "code $($p.ExitCode)"; Start-Process "' + $exe + '"'); Wait '12.23.0'
-  } else { Page; Snap 'beta'; Click @switch 4000; Snap 'leaving'; Click @button 9000; Wait '12.23.0' }
+    AsUser 'rescue' ('$env:MEOWCAST_FEED = "http://127.0.0.1:8099/"; $p = Start-Process msiexec "/i C:\probe\old.msi /qn REINSTALL=ALL REINSTALLMODE=amus" -Wait -PassThru; "code $($p.ExitCode)"; Start-Process "' + $exe + '"'); Wait '12.24.0'
+  } else { Page; Snap 'beta'; Click @switch 4000; Snap 'leaving'; Click @button 9000; Wait '12.24.0' }
   Start-Sleep 4
   Check ((Text 'filters.ini') -eq $mine -and -not (Test-Path "$m\new.ini")) "settings are back ($(Text 'filters.ini'))"
   Check ((Text 'catches.csv') -match 'Beta Fish' -and (Text 'catches.csv') -match 'Test Fish' -and @(Get-Content "$m\runs.txt").Count -eq 2 -and (Text 'bag.ini') -match '\|77\|') 'catches, runs and the bag number from the beta are kept'
   Check ((Text 'beta-settings\filters.ini') -match 'strange' -and -not (Test-Path "$m\beta-backup\beta.txt")) "the beta's settings are put aside"
   Page; Snap 'back'
   if ($Case -eq 'installed') {
-    Click @switch 4000; Click @button 9000; Wait '12.23.902'; [IO.File]::WriteAllText("$m\filters.ini", '433|288|True|0|3|all|48')
-    Offer 'v12.24' @{ msi = 'new.msi'; exe = 'new.exe' } '12.24'; Page; Click @button 4000; Snap 'final'; Click @button 9000; Wait '12.24.0'
+    Click @switch 4000; Click @button 9000; Wait '12.24.902'; [IO.File]::WriteAllText("$m\filters.ini", '433|288|True|0|3|all|48')
+    Offer 'v12.25' @{ msi = 'new.msi'; exe = 'new.exe' } '12.25'; Page; Click @button 4000; Snap 'final'; Click @button 9000; Wait '12.25.0'
     Check ((Text 'filters.ini') -eq '433|288|True|0|3|all|48' -and -not (Test-Path "$m\beta-backup\beta.txt")) 'the finished version keeps the settings from the beta'
-    AsUser 'list' '@(Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* -EA 0 | ? DisplayName -eq "MeowCast") | % { "listed $($_.DisplayVersion)" }'; $l = @(Get-Content $d\list.txt | ? { $_ -match 'listed' }); Check ($l.Count -eq 1 -and "$l" -match '12\.24') "Windows lists one MeowCast ($l)"
+    AsUser 'list' '@(Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* -EA 0 | ? DisplayName -eq "MeowCast") | % { "listed $($_.DisplayVersion)" }'; $l = @(Get-Content $d\list.txt | ? { $_ -match 'listed' }); Check ($l.Count -eq 1 -and "$l" -match '12\.25') "Windows lists one MeowCast ($l)"
   }
 }
 foreach ($f in 'meowcast.log', 'updates\updater.log') { Get-Content "$m\$f" -EA 0 | % { Write-Host "LOG $_" } }
