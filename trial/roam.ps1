@@ -75,7 +75,7 @@ $to = [Windows.Forms.Cursor]::Position; Check ($at -eq $to) "the cursor is back 
 [regex]::Matches((Log), 'walk: .*') | % { Say $_.Value.Trim() }; Book 0; Shot 'counted'; Book $away
 # Training on, three places: F6 only fishes, at once, also with a hand on the mouse
 Set-World '11 8 0 1 31 2'; Book 0; Press 466 182; Shot 'training'; Check ((Get-Content "$m\training.txt" -EA 0) -eq '1') 'training is on'; Book $away; $w = Count 'walk: '
-function Nudged($secs) { for ($i = 0; $i -lt $secs * 10; $i++) { [W]::mouse_event(1, $(if ($i % 2) { 3 } else { -3 }), 0, 0, [UIntPtr]::Zero); if (@(Keys | ? { $_ -match '\+49$' }).Count) { return $i / 10 }; Start-Sleep -Milliseconds 100 }; return -1 }
+function Nudged($secs) { for ($i = 0; $i -lt $secs * 10; $i++) { [W]::mouse_event(1, $(if ($i % 2) { 3 } else { [uint32]4294967293 }), 0, 0, [UIntPtr]::Zero); if (@(Keys | ? { $_ -match '\+49$' }).Count) { return $i / 10 }; Start-Sleep -Milliseconds 100 }; return -1 }
 foreach ($c in @('a stall in sight', '11 8 0 1 31 2'), @('no stall anywhere', '11 8 0 1 9999 0')) { foreach ($hand in $false, $true) { $h0 = if ($hand) { 'hand on the mouse' } else { 'hands off' }; Set-World $c[1]; Press 300 300; Fresh; $o = Count 'F6 off'; Tap 117; $t = if ($hand) { Nudged 10 } else { Fishes 10 }; Check ($t -ge 0 -and $t -lt 5) "training on, $($c[0]), ${h0}: F6 fishes after $t s"; Start-Sleep 3; Tap 117; Start-Sleep 2; Check ((Count 'F6 off') -eq ($o + 1)) "$($c[0]), ${h0}: F6 stops it"; Check (@(Keys | ? { $_ -match '[+-](87|65|83|68|69|84|37|39)$' }).Count -eq 0 -and (Count 'walk: ') -eq $w) "$($c[0]), ${h0}: no walking, no turning" } }
 Book 0; Press 466 182; Shot 'nostall'
 }
