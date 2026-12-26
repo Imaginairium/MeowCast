@@ -1,3 +1,2 @@
-Casts properly at the frozen creek, instead of waiting on casts that never went out
-Reads catch cards at sunset and beside snow
-Keeps a fish's name and length when F6 is pressed while its card is opening
+Corrects washed-out colors, such as on HDR screens, even when the toolbar can still be read
+Reads fish names and rarities on those screens too
