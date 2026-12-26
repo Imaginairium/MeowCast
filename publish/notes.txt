@@ -1,3 +1,3 @@
-Reads fish names, size words and lengths right on snow
-Corrects misread names already saved in your Catch book
-Counts each crate once
+Casts properly at the frozen creek, instead of waiting on casts that never went out
+Reads catch cards at sunset and beside snow
+Keeps a fish's name and length when F6 is pressed while its card is opening
