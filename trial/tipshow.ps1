@@ -10,8 +10,8 @@ $p = Start-Process $d\MeowCast.exe -PassThru; Start-Sleep 9; $p.Refresh(); [Z]::
 $script:cx = 300; $script:cy = 600
 function Glide($tx, $ty, $ms = 500) { $x0 = $script:cx; $y0 = $script:cy; $n = [int]($ms / 16); for ($i = 1; $i -le $n; $i++) { $u = $i / $n; $u = $u * $u * (3 - 2 * $u); [Windows.Forms.Cursor]::Position = New-Object Drawing.Point ([int](100 + $x0 + ($tx - $x0) * $u)), ([int]($y0 + ($ty - $y0) * $u)); Start-Sleep -Milliseconds 15 }; [W]::mouse_event(1, 0, 0, 0, [UIntPtr]::Zero); $script:cx = $tx; $script:cy = $ty }
 function Press($wait = 900) { [W]::mouse_event(2,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 70; [W]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds $wait }
-Glide 268 200; Press; Glide 294 377; Press 1500; Glide 217 276; Press; Glide 160 200; Press; Glide 300 618 300; Start-Sleep 1
+Glide 268 200; Press; Glide 294 377; Press 1500; Glide 217 276; Press; Glide 372 200; Press 4000; Glide 160 200; Press; Glide 300 618 300; Start-Sleep 1
 [Rec]::Start(100, 0, 436, 642, 80); Start-Sleep -Milliseconds 500
 Glide 80 306 700; Start-Sleep -Milliseconds 2600; Glide 90 352 300; Start-Sleep -Milliseconds 2600
-Glide 372 200 600; Press 500; Glide 100 424 600; Start-Sleep -Milliseconds 2600; Glide 300 618 500; Start-Sleep -Milliseconds 500
+Glide 372 200 600; Press 700; Glide 100 424 600; Start-Sleep -Milliseconds 2600; Glide 300 618 500; Start-Sleep -Milliseconds 500
 [Rec]::Stop('tips'); $p.Kill()
