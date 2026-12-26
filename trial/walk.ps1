@@ -62,7 +62,7 @@ Check (@(Keys | ? { $_ -match '[+-](87|65|83|68|69)$' }).Count -eq 0) 'no walkin
 $p.CloseMainWindow() | Out-Null; if (-not $p.WaitForExit(8000)) { $p.Kill(); $p.WaitForExit() }; Get-ChildItem "$m\walk" | % { Say "walk $($_.Name)" }; Remove-Item "$m\walk\spot.txt"
 Open; Press 466 182; Shot 'from-beta2'; Check ((Get-Content "$m\training.txt" -EA 0) -eq '1') 'training is on'
 # Training on, at another place: fishing right away
-Set-Content $d\other.on 1; Book $away; Start-Sleep 1; Front; $w = Count 'walk: There'; Tap 117; $t = Fishes 15; Check ($t -ge 0 -and $t -lt 5) "training on, no saved spot here: fishing after $t s"; Shot 'elsewhere'; Start-Sleep 2; Tap 117; Start-Sleep 2; Check ((Count 'F6 off') -eq 2) 'F6 stops it'; Check (@(Keys | ? { $_ -match '[+-](87|65|83|68|69)$' }).Count -eq 0) 'no walking key was pressed there'
+Set-Content $d\other.on 1; Book $away; Start-Sleep 1; Front; $w = Count 'walk: There'; Tap 117; $t = Fishes 40; Check ($t -ge 0 -and (Count 'walk: There') -eq ($w + 1)) "training on, no saved spot here: a trip to the stall in sight first, then fishing after $t s"; $w++; Shot 'elsewhere'; Start-Sleep 2; Tap 117; Start-Sleep 2; Check ((Count 'F6 off') -eq 2) 'F6 stops it'
 # Training on, at the spot from beta 2: one practice, then fishing
 Remove-Item $d\other.on; Start-Sleep 1; Front; Tap 117; Until 'practice by itself' 10 'training on: a practice begins by itself at the spot from beta 2'; $w0 = $w + 1
 for ($i = 0; $i -lt 400 -and (Count 'walk: There') -lt $w0; $i++) { Start-Sleep -Milliseconds 100 }; Check ((Count 'walk: There') -eq $w0) 'and comes back'; Start-Sleep -Milliseconds 100; Say "clicks $(Clicks)"

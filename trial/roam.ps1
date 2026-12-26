@@ -49,7 +49,7 @@ Open; Press 552 130; Shot 'keep'
 $letters = '1', '7', '2', '3', '4', '5', '8', '6'; $names = 'Common', 'Uncommon', 'Rare', 'Epic', 'Legend', 'Mythic', 'Wonder', 'Event'
 foreach ($i in 0, 1, 2, 3, 4, 7) { $was = Row $i; Press 507 (203 + 25 * $i); $k = Kept; Check ($k.Split('|')[1].Contains($letters[$i])) "$($names[$i]) to Keep is saved ($k)"; Check ((Row $i) -ne $was) "$($names[$i]): the count changes" }
 Shot 'keepall'; $k = Kept; Check ($k -eq '1|12345678|200|1|1') "all eight are kept ($k)"
-foreach ($i in 5, 6) { $was = Row $i; Press 507 (203 + 25 * $i); Check ((Kept) -eq $k) "$($names[$i]): one click changes nothing"; Press 507 (203 + 25 * $i); Check (-not (Kept).Split('|')[1].Contains($letters[$i])) "$($names[$i]): the second click does ($(Kept))"; Check ((Row $i) -ne $was) "$($names[$i]): the count changes" }
+foreach ($i in 5, 6) { $was = Row $i; $k = Kept; Press 507 (203 + 25 * $i); Check ((Kept) -eq $k) "$($names[$i]): one click changes nothing"; Press 507 (203 + 25 * $i); Check (-not (Kept).Split('|')[1].Contains($letters[$i])) "$($names[$i]): the second click does ($(Kept))"; Check ((Row $i) -ne $was) "$($names[$i]): the count changes" }
 Press 466 454; Press 466 479; Press 363 504; Shot 'keepset'; $k = Kept; Check ($k -eq '1|123467|150|0|0') "the other rules are saved ($k)"; $r5 = Row 5; $r0 = Row 0
 Shut; Open; Press 552 130; Shot 'keepagain'; Check ((Kept) -eq $k -and (Row 5) -eq $r5 -and (Row 0) -eq $r0) 'all of it is the same after a restart'
 foreach ($i in 0, 1, 2, 3, 4, 7) { $was = Row $i; Press 507 (203 + 25 * $i); Check ((Row $i) -ne $was -and -not (Kept).Split('|')[1].Contains($letters[$i])) "$($names[$i]) back to Sell" }
@@ -69,7 +69,7 @@ function Begin($key) { Set-World '11 8 0 1 31 2'; $script:o = Count $ends; Fresh
 function Stopped($what) { Start-Sleep 2; $e = Ends $o 10; $dn = [K]::Down(); Check ($dn -eq '') "${what}: every key and button is up ($dn)"; $n = @(Get-Content $d\keys.txt).Count; $a = "$(Pos)"; Start-Sleep 5; Check (@(Get-Content $d\keys.txt).Count -eq $n -and "$(Pos)" -eq $a) "${what}: nothing goes on ($e)"; Check ((Fishes 0.2) -lt 0) "${what}: no fishing" }
 foreach ($key in 39, 87) {
   Begin $key; Tap 117; Stopped "F6 at key $key"
-  Begin $key; [W]::mouse_event(1,6,6,0,[UIntPtr]::Zero); Stopped "a hand on the mouse at key $key"
+  Begin $key; Start-Sleep -Milliseconds $(if ($key -eq 39) { 110 } else { 300 }); [W]::mouse_event(1,6,6,0,[UIntPtr]::Zero); Stopped "a hand on the mouse at key $key"; Check ((Ends 0 0) -match 'You used') 'and it says why'
   Begin $key; Set-Content $d\front.on ([string][long]$b); Start-Sleep 1; Say "front: $([W]::Front())"; Check ([W]::Front() -notmatch 'Fake') 'another window is in front'; Stopped "another window at key $key" }
 # Training on, no spot: one trip by the coin sign, then fishing
 Set-World '11 8 0 1 31 2'; Book 0; Press 466 182; Check ((Get-Content "$m\training.txt" -EA 0) -eq '1') 'training is on'; Book $away; Press 300 300; Fresh; $o = Count $ends; Tap 117; $e = Ends $o 170; Check ($e -match 'There and back') "training on, no spot: a trip first ($e)"; $t = Fishes 15; Check ($t -ge 0) "then fishing after $t s"; Tap 117; Start-Sleep 2; $f = Off 11 8; Check ($f -lt 1.5) "at the same place, off by $f"
