@@ -1,5 +1,6 @@
+param([string]$Part = 'keep')
 # Auto-sell in a little stand-in world: the coin sign, the travel menu, what may be sold, and everything that must stop a trip.
-$ErrorActionPreference = 'Stop'; $Case = 'roam'
+$ErrorActionPreference = 'Stop'; $Case = "roam-$Part"
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type 'using System;using System.Text;using System.Runtime.InteropServices;public class W{[DllImport("user32.dll")]public static extern bool SetWindowPos(IntPtr h,IntPtr a,int x,int y,int w,int g,uint f);public delegate bool E(IntPtr h,IntPtr l);[DllImport("user32.dll")]public static extern bool EnumWindows(E e,IntPtr l);[DllImport("user32.dll")]public static extern bool IsWindowVisible(IntPtr h);[DllImport("user32.dll",CharSet=CharSet.Unicode)]public static extern int GetWindowText(IntPtr h,StringBuilder s,int n);public static IntPtr Find(string t){IntPtr f=IntPtr.Zero;EnumWindows((h,l)=>{var s=new StringBuilder(99);GetWindowText(h,s,99);if(IsWindowVisible(h)&&s.ToString().Contains(t)){f=h;return false;}return true;},IntPtr.Zero);return f;}[DllImport("user32.dll")]public static extern IntPtr GetForegroundWindow();[DllImport("user32.dll")]public static extern bool SetForegroundWindow(IntPtr h);[DllImport("user32.dll")]static extern int GetWindowThreadProcessId(IntPtr h,IntPtr p);[DllImport("user32.dll")]static extern bool AttachThreadInput(int a,int b,bool on);[DllImport("kernel32.dll")]static extern int GetCurrentThreadId();public static void Force(IntPtr h){int f=GetWindowThreadProcessId(GetForegroundWindow(),IntPtr.Zero),m=GetCurrentThreadId();AttachThreadInput(m,f,true);SetForegroundWindow(h);AttachThreadInput(m,f,false);}[DllImport("user32.dll")]public static extern void mouse_event(uint f,uint x,uint y,uint d,UIntPtr e);[DllImport("user32.dll")]public static extern void keybd_event(byte k,byte s,uint f,UIntPtr e);[DllImport("user32.dll")]public static extern int GetGuiResources(IntPtr p,int k);[DllImport("user32.dll")]public static extern bool SetProcessDPIAware();public static string Front(){var s=new StringBuilder(99);GetWindowText(GetForegroundWindow(),s,99);return s.ToString();}}'
 [W]::SetProcessDPIAware() | Out-Null
@@ -45,6 +46,7 @@ foreach ($r in 'Common', 'Uncommon', 'Rare', 'Epic', 'Legend', 'Mythic', 'Wonder
 [IO.File]::WriteAllText("$m\catches.csv", $t)
 Start-Process $d\RobloxPlayerBeta.exe '1000 640'; Start-Sleep 3
 Open; Press 552 130; Shot 'keep'
+if ($Part -eq 'keep') {
 # Sell or Keep
 $letters = '1', '7', '2', '3', '4', '5', '8', '6'; $names = 'Common', 'Uncommon', 'Rare', 'Epic', 'Legend', 'Mythic', 'Wonder', 'Event'
 foreach ($i in 0, 1, 2, 3, 4, 7) { $was = Row $i; Press 507 (203 + 25 * $i); $k = Kept; Check ($k.Split('|')[1].Contains($letters[$i])) "$($names[$i]) to Keep is saved ($k)"; Check ((Row $i) -ne $was) "$($names[$i]): the count changes" }
@@ -56,6 +58,13 @@ foreach ($i in 0, 1, 2, 3, 4, 7) { $was = Row $i; Press 507 (203 + 25 * $i); Che
 Press 507 328; Press 507 353; Press 466 454; Press 466 479; Press 443 504; Check ((Kept) -eq '1|58|200|1|1') "as it began ($(Kept))"
 # Training off, nothing set up: F6 fishes as before
 Press 421 130; Book $away; Set-World '11 8 0 1 31 2'; Press 300 300; Fresh; Tap 117; $t = Fishes 10; Check ($t -ge 0 -and $t -lt 5) "training off, nothing set up: F6 fishes after $t s"; Start-Sleep 3; Tap 117; Until 'F6 off' 5 'and F6 stops it'; Start-Sleep 1; Check (@(Keys | ? { $_ -match '[+-](87|65|83|68|69|84|37|39)$' }).Count -eq 0 -and (Count 'walk: ') -eq 0) 'no walking, no turning'
+}
+if ($Part -match '^trip') { Press 421 130; Book $away; $good = 0
+ foreach ($n in 1..4) { $sx = 11 + 3 * $n; $w = "$sx 8 $(25 * $n) 1 31 2"; Set-World $w; $o = Count $ends; Fresh; Book 0; Press 279 537; Book $away; [Windows.Forms.Cursor]::Position = New-Object Drawing.Point 420, 300; $e = Ends $o 100; $f = Off $sx 8; $q = Pos
+  $safe = $e -match 'There and back' -or $e -match 'recognize'; if ($e -match 'There and back') { $good++ }; Check ($safe -and ($e -notmatch 'There and back' -or $f -lt 2.4) -and [K]::Down() -eq '') "from $w : $e, off by $f, camera off by $([Math]::Round([double]$q[2] - 25 * $n, 1))"; if ($e -notmatch 'There and back') { Trace } }
+ Say "$good of 4 came back right" }
+if ($Part -eq 'train') {
+Press 421 130; Book $away
 # From any place to the stall by its coin sign
 Set-World '11 8 0 1 31 2'; $o = Count $ends; Fresh; Book 0; Press 279 537; Book $away; [Windows.Forms.Cursor]::Position = New-Object Drawing.Point 420, 300; Start-Sleep -Milliseconds 100; $at = [Windows.Forms.Cursor]::Position
 Start-Sleep 6; Shot 'looking'; $e = Ends $o 170; Say "ended: $e, now $(Pos)"; Trace; Shot 'back'
@@ -64,22 +73,28 @@ Check (@(Keys | ? { $_ -match '\+39$' }).Count -gt 0) 'the arrow keys reach the 
 $q = Pos; Check ([Math]::Abs([double]$q[4] - 0.95) -lt 0.06) "the camera looks as far down as before ($($q[4]))"
 $to = [Windows.Forms.Cursor]::Position; Check ($at -eq $to) "the cursor is back ($at, $to)"; Check ([K]::Down() -eq '' -and $q[5] -eq '0') 'every key and button is up'; Check (@(Keys | ? { $_ -match '\+69$' }).Count -eq 1 -and @(Clicks).Count -eq 1) "E once, one click ($(Clicks))"
 [regex]::Matches((Log), 'walk: .*') | % { Say $_.Value.Trim() }; Book 0; Shot 'counted'; Book $away
-# What must stop it, first while the camera turns, then while the cat walks
-function Begin($key) { Set-World '11 8 0 1 31 2'; $script:o = Count $ends; Fresh; Book 0; Press 279 537; Book $away; for ($i = 0; $i -lt 2400 -and -not (@(Keys | select -Last 1) -match "\+$key$"); $i++) { Start-Sleep -Milliseconds 25 }; Check ($i -lt 2400) "key $key is held" }
-function Stopped($what) { Start-Sleep 2; $e = Ends $o 10; $dn = [K]::Down(); Check ($dn -eq '') "${what}: every key and button is up ($dn)"; $n = @(Get-Content $d\keys.txt).Count; $a = "$(Pos)"; Start-Sleep 5; Check (@(Get-Content $d\keys.txt).Count -eq $n -and "$(Pos)" -eq $a) "${what}: nothing goes on ($e)"; Check ((Fishes 0.2) -lt 0) "${what}: no fishing" }
-foreach ($key in 39, 87) {
-  Begin $key; Tap 117; Stopped "F6 at key $key"
-  Begin $key; Start-Sleep -Milliseconds $(if ($key -eq 39) { 110 } else { 300 }); [W]::mouse_event(1,6,6,0,[UIntPtr]::Zero); Stopped "a hand on the mouse at key $key"; Check ((Ends 0 0) -match 'You used') 'and it says why'
-  Begin $key; Set-Content $d\front.on ([string][long]$b); Start-Sleep 1; Say "front: $([W]::Front())"; Check ([W]::Front() -notmatch 'Fake') 'another window is in front'; Stopped "another window at key $key" }
 # Training on, no spot: one trip by the coin sign, then fishing
-Set-World '11 8 0 1 31 2'; Book 0; Press 466 182; Check ((Get-Content "$m\training.txt" -EA 0) -eq '1') 'training is on'; Book $away; Press 300 300; Fresh; $o = Count $ends; Tap 117; $e = Ends $o 170; Check ($e -match 'There and back') "training on, no spot: a trip first ($e)"; $t = Fishes 15; Check ($t -ge 0) "then fishing after $t s"; Tap 117; Start-Sleep 2; $f = Off 11 8; Check ($f -lt 1.5) "at the same place, off by $f"
+Set-World '11 8 0 1 31 2'; Book 0; Press 466 182; Check ((Get-Content "$m\training.txt" -EA 0) -eq '1') 'training is on'; Book $away; Press 300 300; Fresh; $o = Count $ends; Tap 117; $e = Ends $o 170; Check ($e -match 'There and back') "training on, no spot: a trip first ($e)"; $t = Fishes 15; Check ($t -ge 0) "then fishing after $t s"; if ($t -ge 0) { Tap 117 }; Start-Sleep 2; $f = Off 11 8; Check ($f -lt 1.5) "at the same place, off by $f"
 # Training on, no stall anywhere: it looks around, stays where it is, and fishes
 Set-World '11 8 0 1 9999 0'; Fresh; $o = Count $ends; Tap 117; $e = Ends $o 170; Check ($e -match 'No stall') "no stall in sight ($e)"; $t = Fishes 15; Check ($t -ge 0) "then it fishes anyway, after $t s"; Tap 117; Start-Sleep 2; $f = Off 11 8; $q = Pos; Check ($f -lt 0.5) "without having walked, off by $f"; Say "camera: $q"
 Book 0; Press 466 182; Shot 'nostall'
+}
+if ($Part -match 'stop') {
+Press 421 130; Book $away
+# What must stop it, first while the camera turns, then while the cat walks
+function Begin($key) { Set-World '11 8 0 1 31 2'; $script:o = Count $ends; Fresh; Book 0; Press 279 537; Book $away; for ($i = 0; $i -lt 2400 -and -not (@(Keys | select -Last 1) -match "\+$key$"); $i++) { Start-Sleep -Milliseconds 25 }; Check ($i -lt 2400) "key $key is held" }
+function Stopped($what) { Start-Sleep 2; $e = Ends $o 10; $dn = [K]::Down(); Check ($dn -eq '') "${what}: every key and button is up ($dn)"; $n = @(Get-Content $d\keys.txt).Count; $a = "$(Pos)"; Start-Sleep 5; Check (@(Get-Content $d\keys.txt).Count -eq $n -and "$(Pos)" -eq $a) "${what}: nothing goes on ($e)"; Check ((Fishes 0.2) -lt 0) "${what}: no fishing" }
+foreach ($key in $(if ($Part -eq 'stop1') { 39 } else { 87 })) {
+  Begin $key; Tap 117; Stopped "F6 at key $key"
+  Begin $key; Start-Sleep -Milliseconds $(if ($key -eq 39) { 110 } else { 300 }); [W]::mouse_event(1,6,6,0,[UIntPtr]::Zero); Stopped "a hand on the mouse at key $key"; Check ((Ends 0 0) -match 'You used') 'and it says why'
+  Begin $key; Set-Content $d\front.on ([string][long]$b); Start-Sleep 1; Say "front: $([W]::Front())"; Check ([W]::Front() -notmatch 'Fake') 'another window is in front'; Stopped "another window at key $key" }
+}
+if ($Part -eq 'travel') {
 # A spot, and the way there from the travel menu
-Set-World '11 8 0 1 11 21'; Press 122 537; Book $away; Start-Sleep 5; Down 87; Start-Sleep -Milliseconds 700; Up 87; Start-Sleep 2; Tap 69; Start-Sleep 3; Press 849 177; Start-Sleep 2; Down 83; Start-Sleep -Milliseconds 700; Up 83; Until 'walk: Spot saved' 15 'a spot is set'; Start-Sleep 2; $q = Pos; $hx = [double]$q[0]; $hy = [double]$q[1]; Say "home $q"
-Book 0; Press 487 130; Shot 'travel'; Set-World '40 30 0 3 11 21'; Press 122 537; Book $away; Start-Sleep 4; Tap 84; Start-Sleep 2; Shot 'menu'; Press 650 281; Start-Sleep 9; Down 87; Start-Sleep -Milliseconds 750; Up 87; Start-Sleep 3; $f = Off $hx $hy; Say "shown to $(Pos), off by $f"; Tap 117; Start-Sleep 6; Book 0; Shot 'shown'; Say "spot: $(Get-ChildItem "$m\walk" -Recurse | % { $_.Name })"
+Press 421 130; Book $away; Set-World '11 8 0 1 11 21'; Book 0; Press 122 537; Book $away; Start-Sleep 5; Down 87; Start-Sleep -Milliseconds 700; Up 87; Start-Sleep 2; Tap 69; Start-Sleep 3; Press 849 177; Start-Sleep 2; Down 83; Start-Sleep -Milliseconds 700; Up 83; Until 'walk: Spot saved' 15 'a spot is set'; Start-Sleep 2; $q = Pos; $hx = [double]$q[0]; $hy = [double]$q[1]; Say "home $q"
+Book 0; Press 102 302; Press 102 302; Shot 'spot'; Press 487 130; Shot 'travel'; Set-World '40 30 0 3 11 21'; Press 122 537; Book $away; Start-Sleep 4; Tap 84; Start-Sleep 2; Shot 'menu'; Press 650 281; Start-Sleep 9; Down 87; Start-Sleep -Milliseconds 750; Up 87; Start-Sleep 3; $f = Off $hx $hy; Say "shown to $(Pos), off by $f"; Tap 117; Start-Sleep 6; Book 0; Shot 'shown'; Say "spot: $(Get-ChildItem "$m\walk" -Recurse | % { $_.Name })"
 [regex]::Matches((Log), 'walk: .*') | select -Last 8 | % { Say $_.Value.Trim() }
 Set-World '40 30 0 3 11 21'; Fresh; $o = Count $ends; Press 507 252; Book $away; $e = Ends $o 120; Trace; Shot 'arrived'; $q = Pos; $f = Off $hx $hy; Say "ended: $e, now $q"; Check (@(Keys | ? { $_ -match '\+84$' }).Count -ge 1 -and [bool](Select-String -Path $d\keys.txt -Pattern ' go 1$')) 'T opens the travel menu and the click on Go arrives'; Check ($f -lt 1.5 -and $q[3] -eq '1') "it walked to the spot, off by $f"; Check ([K]::Down() -eq '') 'every key and button is up'
+}
 Book 0; Shot 'end'; $p.Refresh(); Check (-not $p.HasExited) 'still open'; (Log) -split "`n" | % { Write-Host "LOG $_" }
 if ($bad) { exit 1 }

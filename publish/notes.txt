@@ -1,2 +1,2 @@
-Corrects washed-out colors, such as on HDR screens, even when the toolbar can still be read
-Reads fish names and rarities on those screens too
+Beta updates: a switch on the Updates page to try new features early
+Your settings are saved before the first beta, and come back when you go back
