@@ -15,7 +15,7 @@ function F6 { [W]::keybd_event(0x75,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseco
 function Measure-It($p, $v, $what, $secs) { $p.Refresh(); $a = $p.TotalProcessorTime.TotalMilliseconds; $w = [Diagnostics.Stopwatch]::StartNew(); Start-Sleep $secs; $p.Refresh(); $c = ($p.TotalProcessorTime.TotalMilliseconds - $a) / $w.Elapsed.TotalMilliseconds * 100; Write-Host ("CPU $Round $v $what {0:0.0} {1:0} {2:0}" -f $c, ($p.WorkingSet64 / 1MB), ($p.PrivateMemorySize64 / 1MB)) }
 function Snap($n) { $b = New-Object Drawing.Bitmap $s.Width, $s.Height; ([Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size); $m = New-Object IO.MemoryStream; $b.Save($m, [Drawing.Imaging.ImageFormat]::Jpeg); $t = [Convert]::ToBase64String($m.ToArray()); for ($q = 0; $q -lt $t.Length; $q += 4000) { Write-Host ("IMG $n " + $t.Substring($q, [Math]::Min(4000, $t.Length - $q))) } }
 $x = $gw + 10; $first = $true
-$order = if ($Round % 2) { '12_9', '12_10' } else { '12_10', '12_9' }
+$order = if ($Round % 2) { '12_10', '12_11' } else { '12_11', '12_10' }
 foreach ($v in $order) {
     Copy-Item trial\real_$v.exe $d\MeowCast.exe -Force; $p = Start-Process $d\MeowCast.exe -PassThru; Start-Sleep 6; $p.Refresh(); $h = $p.MainWindowHandle
     [W]::SetWindowPos($h, [IntPtr]::Zero, $x, 0, 0, 0, 1) | Out-Null

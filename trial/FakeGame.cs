@@ -3,10 +3,12 @@ using System; using System.Drawing; using System.Drawing.Drawing2D; using System
 public class FakeGame : Form
 {
 	string flag = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "meter.on");
-	bool on, rough;
+	bool on;
+	public static bool shapes;
 	public static void Paint(Graphics g, int w, int h, bool meter)
 	{
 		g.Clear(Color.FromArgb(52, 96, 140));
+		if (shapes) Rough(g, w, h);
 		if (!meter) return;
 		g.SmoothingMode = SmoothingMode.None;
 		int u = (int)(h * 0.0263), x = w / 2 + (int)(h * 0.107), t = (int)(h * 0.32), tall = u * 8, edge = Math.Max(2, u / 7);
@@ -30,9 +32,9 @@ public class FakeGame : Form
 	}
 	FakeGame(string[] a)
 	{
-		Text = "Fake game"; FormBorderStyle = FormBorderStyle.None; StartPosition = FormStartPosition.Manual; Bounds = a.Length > 1 ? new Rectangle(0, 0, int.Parse(a[0]), int.Parse(a[1])) : new Rectangle(0, 0, 570, 700); rough = a.Length > 1; DoubleBuffered = true; ShowInTaskbar = true;
+		Text = "Fake game"; FormBorderStyle = FormBorderStyle.None; StartPosition = FormStartPosition.Manual; Bounds = a.Length > 1 ? new Rectangle(0, 0, int.Parse(a[0]), int.Parse(a[1])) : new Rectangle(0, 0, 570, 700); shapes = a.Length > 1; DoubleBuffered = true; ShowInTaskbar = true;
 		var t = new Timer { Interval = 100 }; t.Tick += delegate { bool now = File.Exists(flag); if (now != on) { on = now; Invalidate(); } }; t.Start();
 	}
-	protected override void OnPaint(PaintEventArgs e) { Paint(e.Graphics, ClientSize.Width, ClientSize.Height, on); if (rough) Rough(e.Graphics, ClientSize.Width, ClientSize.Height); }
+	protected override void OnPaint(PaintEventArgs e) { Paint(e.Graphics, ClientSize.Width, ClientSize.Height, on); }
 	[STAThread] static void Main(string[] a) { Application.Run(new FakeGame(a)); }
 }

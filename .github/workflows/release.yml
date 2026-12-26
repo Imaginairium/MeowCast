@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [crash]
+        case: [installed, portable, nofish, crash, nostart, f6, early, other, throw, throwfix]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
@@ -23,11 +23,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        script: [ui, probe]
+        script: [ui, installer, probe]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
         run: ./trial/${{ matrix.script }}.ps1
+  gate:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: |
+          New-Item -ItemType Directory previous | Out-Null
+          gh release download --pattern *.msi --dir previous
+          ./publish.ps1 -Old (Get-Item previous\*.msi).FullName -Trial
   cpu:
     runs-on: windows-latest
     timeout-minutes: 12
@@ -39,3 +51,14 @@ jobs:
       - uses: actions/checkout@v4
       - shell: powershell
         run: ./trial/cpu.ps1 -Round ${{ matrix.round }}
+  guard:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [front, user, reopen, quiet, leak]
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: ./trial/guard.ps1 -Case ${{ matrix.case }}
