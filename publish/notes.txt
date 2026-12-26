@@ -1,4 +1,4 @@
-Brings Roblox back when a window covers it and nobody is at the PC
-A paused run says what it is waiting for
-Reports tell a PC crash, restart or sleep from a run that ended
-Uses less processor time while the window is open
+No more long stops at "Check rod in slot 1" when a catch card is still open
+Settings and catch history survive a sudden shutdown
+Reads the rarity right on badge cards, and finishes Midnight cards sooner
+Lighter start and calmer redraws
