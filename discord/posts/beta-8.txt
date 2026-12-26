@@ -1,0 +1,10 @@
+MeowCast 12.25 beta 8
+**Phone view:** see your run live from any phone or browser, with your catches, goals and bag. It runs on your own small server, and phones can only watch. Setup guide: https://github.com/Imaginairium/MeowCast/tree/main/phone
+**Alerts:** a ping when fishing can't go on, the bag is full, a goal is met or something huge lands. Alerts need an https address, which the guide explains.
+**New game overlay:** Rail, Card or Strip, under **Options > Overlay on the game > Style**. It stays on the game while MeowCast is in the tray.
+
+**F6 is fixed:** in beta 6, F6 could start a practice walk instead of fishing. Now it only turns fishing on and off.
+
+**Please try:** pair one phone, and fish for a few minutes with the overlay on. Neither has been tried in the live game or on a real phone yet. The numbers in the picture are made up.
+
+This is a test version: turn on **Options > Updates > Beta updates**, then press the update button.

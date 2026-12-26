@@ -2,7 +2,7 @@
 
 Watch MeowCast from any phone or browser while it fishes on your PC, and get an alert when something needs you. It runs on your own server, there is no account, and only devices you pair can see anything. Phones can watch, but they can't control your PC.
 
-You need a MeowCast version whose **Options** page has a **Phone** button. It's coming soon in a 12.25 beta: turn on **Options > Updates > Beta updates** to get it first.
+You need a MeowCast version whose **Options** page has a **Phone** button. For now, that's the newest 12.25 beta: turn on **Options > Updates > Beta updates**.
 
 ## 1. Start the server
 
