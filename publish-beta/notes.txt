@@ -1,3 +1,3 @@
-New overlay on the game in three styles. It stays while MeowCast is minimized, and you choose what it shows
-See your run on your phone: pair MeowCast with your own phone server under Options > Phone
-F6 only turns fishing on and off, as fixed in beta 7. Still can't sell anything
+Drag any edge or corner to resize MeowCast
+Bigger windows show your latest catches, goals and settings side by side. Small ones keep just the live line and fish count
+Early test version: the resizing hasn't been tried on Windows yet
