@@ -14,7 +14,7 @@ if ($size) { Start-Process $d\RobloxPlayerBeta.exe $size } else { Start-Process 
 for ($i = 0; $i -lt 40 -and ($g = [W]::Find('Fake game')) -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 250 }
 $spot = New-Object Drawing.Point 200, 420; [Windows.Forms.Cursor]::Position = $spot; Start-Sleep -Milliseconds 200; [W]::mouse_event(2,0,0,0,[UIntPtr]::Zero); [W]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Start-Sleep 1
 $left = if ($size) { 1470 } else { 580 }
-Copy-Item $(if ($Case -eq 'reopen') { 'trial\cr.exe' } elseif ($Case -in 'front', 'user') { 'trial\pull.exe' } else { (Get-Item publish\MeowCast_v*.exe).FullName }) $d\MeowCast.exe
+Copy-Item $(if ($Case -eq 'reopen') { 'trial\cr.exe' } elseif ($Case -in 'front', 'user') { (Get-Item publish\MeowCast_v*.exe).FullName } else { (Get-Item publish\MeowCast_v*.exe).FullName }) $d\MeowCast.exe
 [IO.File]::WriteAllText("$m\updates\run.txt", ('used=600000','minutes=0','elapsed=590000','casts=9','bites=5','caught=4','failed=1','reels=5','rows=0',"game=$($g.ToInt64())",'x=200','y=420',"left=$left",'top=0','back=1' -join "`n") + "`n")
 if ($Case -eq 'reopen') { Set-Content $d\cr.on 1 }
 $p = Start-Process $d\MeowCast.exe -PassThru
@@ -33,7 +33,8 @@ switch ($Case) {
     Click 372 200; Click 237 521; Shot 'improve'; Click 160 360; Start-Sleep 4
     $z = Get-ChildItem ([Environment]::GetFolderPath('Desktop')) -Filter 'MeowCast report*' | select -First 1; Check ($null -ne $z) "report saved ($($z.Name))"
     Add-Type -AssemblyName System.IO.Compression.FileSystem; $a = [IO.Compression.ZipFile]::OpenRead($z.FullName); $r = New-Object IO.StreamReader ($a.Entries | ? Name -eq 'report.txt').Open(); $t = $r.ReadToEnd(); $a.Dispose()
-    $i = $t.IndexOf('PC started'); Check ($i -ge 0) 'has a PC started line'; if ($i -ge 0) { $t.Substring($i, [Math]::Min(1500, $t.Length - $i)) -split "`n" | select -First 14 | % { Say $_.TrimEnd() } }; Check (-not ($t -match 'not readable')) 'Windows log was readable' }
+    $i = $t.IndexOf('PC started'); Check ($i -ge 0) 'has a PC started line'; if ($i -ge 0) { $t.Substring($i, [Math]::Min(1500, $t.Length - $i)) -split "`n" | select -First 14 | % { Say $_.TrimEnd() } }; Check (-not ($t -match 'not readable')) 'Windows log was readable' 
+    $e = @(Get-WinEvent -FilterHashtable @{LogName='System'; Id=41,42,107,1001,1074,4101,6005,6006,6008; StartTime=(Get-Date).AddHours(-24)} -EA 0); Say "Windows itself has $($e.Count) such entries"; $e | select -First 12 | % { Say "  $($_.TimeCreated.ToString('yyyy-MM-dd HH:mm:ss')) $($_.Id) $($_.ProviderName)" } }
   'front' {
     Start-Sleep 15; $w = Popup 'Some popup'; [Windows.Forms.Cursor]::Position = New-Object Drawing.Point 150, 650
     Until 'waiting: .* is in front of Roblox, nobody at the PC' 20 'notices the window in front'

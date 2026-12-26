@@ -28,7 +28,7 @@ Click 143 276; Still 's-mint'; Click 217 319; Still 's-calico'; Click 217 276; S
 Click 65 200; Still 's-session'; Click 160 200; Still 's-fishing'; Click 372 200; Click 347 302; Still 's-live'; Click 70 249; Click 65 200
 Click 349 546 2500
 function Screen($n) { [Rec]::Start(0, 0, 1920, 700, 500); Start-Sleep -Milliseconds 200; [Rec]::Stop($n) }
-Screen 's-book'
+Screen 's-book'; $L = 0; Click 1270 84; Screen 's-filter'; Click 1098 127; Screen 's-rare'; $L = 1470
 $p.CloseMainWindow() | Out-Null; Start-Sleep 3; Get-Process MeowCast -EA 0 | Stop-Process -Force; Start-Sleep 1
 Game; Run; $p = Start-Process $d\MeowCast.exe -PassThru; Start-Sleep 14; Set-Content $d\meter.on 1; Start-Sleep 1
 [Rec]::Start($L, 0, 436, 642, 80); Start-Sleep 8; [Rec]::Stop('reel')
