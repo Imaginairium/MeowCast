@@ -1,0 +1,6 @@
+MeowCast 12.25 beta 4
+**Fishing goals:** pick a material, a fish or a rarity, and how many you want. MeowCast counts them, shows how far along you are, and stops fishing when every goal is met. You can also let it keep fishing, or skip fish that no goal needs.
+
+Find it under **Catch book > Goals**. The numbers in the picture are made up.
+
+This is a test version: turn on **Options > Updates > Beta updates**, then press the update button. You can go back to the normal version on the same page.
