@@ -1,0 +1,17 @@
+name: Extra Discord posts
+# Sends the posts named in discord/posts/now.txt when that file changes on main. Never starts a release.
+on:
+  push:
+    branches: [main]
+    paths: ['discord/posts/now.txt']
+permissions:
+  contents: read
+jobs:
+  posts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I discord/announce.py posts
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
