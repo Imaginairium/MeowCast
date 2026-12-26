@@ -18,6 +18,10 @@ public class FakeGame : Form
 		if (t > turn) { zv = (dice.NextDouble() - 0.5) * 0.16; turn = t + 0.6 + dice.NextDouble() * 1.2; }
 		zone += zv * dt; if (zone < 0.36) { zone = 0.36; zv = -zv; } if (zone > 0.49) { zone = 0.49; zv = -zv; }
 	}
+	// Every key that goes down or up, with the time, for the walking test
+	void Wrote(string what) { try { File.AppendAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "keys.txt"), clock.ElapsedMilliseconds + " " + what + "\r\n"); } catch (Exception) { } }
+	protected override void OnKeyDown(KeyEventArgs e) { Wrote("+" + e.KeyValue); }
+	protected override void OnKeyUp(KeyEventArgs e) { Wrote("-" + e.KeyValue); }
 	protected override void OnMouseDown(MouseEventArgs e) { held = true; }
 	protected override void OnMouseUp(MouseEventArgs e) { held = false; }
 	public static void Paint(Graphics g, int w, int h, bool meter)

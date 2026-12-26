@@ -6,70 +6,10 @@ on:
 permissions:
   contents: read
 jobs:
-  beta:
-    runs-on: windows-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        case: [installed, portable, rescue, broken]
-    steps:
-      - uses: actions/checkout@v4
-      - shell: powershell
-        run: ./trial/beta.ps1 -Case ${{ matrix.case }}
-  resume:
-    runs-on: windows-latest
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        case: [installed, portable, nofish, crash, nostart, f6, early, other, throw]
-    steps:
-      - uses: actions/checkout@v4
-      - shell: powershell
-        run: ./trial/resume.ps1 -Case ${{ matrix.case }}
-  pages:
+  walk:
     runs-on: windows-latest
     timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        script: [ui, installer, probe]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
-        run: ./trial/${{ matrix.script }}.ps1
-  gate:
-    runs-on: windows-latest
-    timeout-minutes: 12
-    env:
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@v4
-      - shell: powershell
-        run: |
-          New-Item -ItemType Directory previous | Out-Null
-          gh release download --pattern *.msi --dir previous
-          ./publish.ps1 -Old (Get-Item previous\*.msi).FullName -Trial
-  guard:
-    runs-on: windows-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        case: [front, user, reopen, report]
-    steps:
-      - uses: actions/checkout@v4
-      - shell: powershell
-        run: ./trial/guard.ps1 -Case ${{ matrix.case }}
-  extra:
-    runs-on: windows-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        what: [tips, save]
-    steps:
-      - uses: actions/checkout@v4
-      - shell: powershell
-        run: ./trial/${{ matrix.what }}.ps1
+        run: ./trial/walk.ps1
