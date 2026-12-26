@@ -1,3 +1,2 @@
-Waits for a Mythic card that is still glowing, instead of casting over it
-Crates are no longer counted as fish
-Corrects more misread fish names
+Beta updates: a switch on the Updates page to try new features early
+Your settings are saved before the first beta, and come back when you go back
