@@ -38,7 +38,7 @@ $mine = "433|288|True|0|3|huge|304"
 [IO.File]::WriteAllText("$d\catches.csv", $old); [IO.File]::WriteAllText("$d\filters.ini", $mine); [IO.File]::WriteAllText("$d\runs.txt", "2026-12-25 11:00:00|2026-12-25 13:00:00|9|1|0|0|0||ok|The timer finished||0|0`n")
 AsUser 'begin' ('$env:MEOWCAST_FEED = "http://127.0.0.1:8099/"; $m = "$env:LOCALAPPDATA\MeowCast"; New-Item -ItemType Directory $m -Force | Out-Null; Copy-Item C:\probe\catches.csv, C:\probe\filters.ini, C:\probe\runs.txt $m; ' + $(if (-not $portable) { '$p = Start-Process msiexec "/i C:\probe\old.msi /qn" -Wait -PassThru; "install code $($p.ExitCode)"; ' }) + "Start-Process '$exe'")
 Page; Click @button 4000; Snap 'normal'
-$asked = Get-Content $d\asked.txt -Raw; Check ($asked -match 'latest/download/update.txt' -and $asked -notmatch 'beta') 'with the switch off, it never even asks for a beta'
+$asked = Get-Content $d\asked.txt -Raw; Write-Host "INFO  beta-$Case  asked so far: [$($asked -replace '\s+', ' ')]"; Check ($asked -match 'latest/download/update.txt' -and $asked -notmatch 'beta') 'with the switch off, it never even asks for a beta'
 Check ((Version) -eq '12.24.0' -and -not (Test-Path "$m\beta-backup")) 'the normal version stays'
 
 if ($Case -eq 'broken') { Set-Content $d\nostart.on 1 }
