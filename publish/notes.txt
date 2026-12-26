@@ -1,6 +1,2 @@
-History: a photo and the exact time of every catch, behind the small "i"
-Runs: how each run went, every pause, and why it stopped
-Bag: your rarest and longest fish, to keep before you sell
-Checks that each fish raises your bag number
-12-hour times, and catch photos in their own folder that you can clear
-Materials are no longer counted as Epic fish
+Beta updates: a switch on the Updates page to try new features early
+Your settings are saved before the first beta, and come back when you go back
