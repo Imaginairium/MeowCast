@@ -10,9 +10,9 @@ function Go($x, $y) { [T]::mouse_event(1, 1, 0, 0, [UIntPtr]::Zero); [Windows.Fo
 function Press { [T]::mouse_event(2,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 70; [T]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 700 }
 function Ok($b, $what) { Write-Host "$(if ($b) { 'PASS' } else { 'FAIL' })  $what" }
 function Up { [T]::Tip() -ne [IntPtr]::Zero }
-function Snap($n) { $b = New-Object Drawing.Bitmap 800, 740; ([Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size, [Drawing.CopyPixelOperation]([int][Drawing.CopyPixelOperation]::SourceCopy -bor [int][Drawing.CopyPixelOperation]::CaptureBlt)); $m = New-Object IO.MemoryStream; $b.Save($m, [Drawing.Imaging.ImageFormat]::Png); $t = [Convert]::ToBase64String($m.ToArray()); for ($q = 0; $q -lt $t.Length; $q += 4000) { Write-Host ("IMG $n " + $t.Substring($q, [Math]::Min(4000, $t.Length - $q))) } }
+function Snap($n) { $b = New-Object Drawing.Bitmap 800, 740; ([Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size); $m = New-Object IO.MemoryStream; $b.Save($m, [Drawing.Imaging.ImageFormat]::Png); $t = [Convert]::ToBase64String($m.ToArray()); for ($q = 0; $q -lt $t.Length; $q += 4000) { Write-Host ("IMG $n " + $t.Substring($q, [Math]::Min(4000, $t.Length - $q))) } }
 $front = [T]::GetForegroundWindow()
-Go 150 200; Start-Sleep -Milliseconds 200; Ok (-not (Up)) 'nothing right away'; Start-Sleep 1; Ok (Up) 'opens after resting on Fishing'; Snap 't1-tab'
+Go 150 200; Start-Sleep -Milliseconds 200; Ok (-not (Up)) 'nothing right away'; Start-Sleep 1; Ok (Up) 'opens after resting on Fishing'; Snap 't1-tab'; Get-Content "$data\meowcast.log" -EA 0 | % { "LOG $_" }; $w = New-Object 'int[]' 4; [T]::GetWindowRect($h, $w) | Out-Null; Write-Host "      0 window $r now $w scale $k mouse $([Windows.Forms.Cursor]::Position)"
 Ok ($front -eq [T]::GetForegroundWindow()) 'the window in front did not change'
 Press; Ok (-not (Up)) 'closes on a click'; Go 90 305; Start-Sleep 1; Ok (Up) 'opens on Release lead'; Snap 't2-lead'
 Go 330 352; Start-Sleep -Milliseconds 700; Ok (Up) 'follows to Reel prediction'; Snap 't3-reel'
