@@ -42,7 +42,7 @@ $names = 'Rail', 'Card', 'Strip'
 foreach ($st in 0, 1, 2) { [IO.File]::WriteAllText("$m\overlay.ini", "$st|True|True|True|True|True"); Run; Comes 12 "$($names[$st]) comes"; Watch $names[$st]; Until 'overlay: left out of screenshots' 8 "$($names[$st]): left out of screenshots"
   [O]::ShowWindow((Main), 6) | Out-Null; Start-Sleep 2; Say "main window visible: $([O]::IsWindowVisible((Main $false)))"; if ([W]::Front() -ne 'Fake game') { Press 200 420; Start-Sleep 4 }; Watch "$($names[$st]), MeowCast in the tray"
   if ($st -eq 0) { Start-Process notepad; Start-Sleep 3; Say "front $([W]::Front())"; Gone 3 'another window in front: it goes away'; Get-Process notepad -EA 0 | Stop-Process; Press 200 420; Comes 25 'and comes back with the game' }
-  Tap 117; Until 'F6 off' 5 'F6 stops'; Gone 3 "$($names[$st]): gone after F6"; (Log) -split "`n" | % { Write-Host "LOG $($names[$st]) $_" }; Check ((Log) -notmatch 'overlay: [A-Z]|crash|tick:') 'no overlay errors'; $p.Kill(); $p.WaitForExit() }
+  Tap 117; Until 'F6 off' 5 'F6 stops'; Gone 3 "$($names[$st]): gone after F6"; (Log) -split "`n" | % { Write-Host "LOG $($names[$st]) $_" }; Check ((Log) -notmatch 'overlay: (?!left out)|crash|tick:') 'no overlay errors'; $p.Kill(); $p.WaitForExit() }
 # The normal version with these files
 Copy-Item $d\MeowCast.exe $d\beta.exe; Copy-Item trial\pull.exe $d\MeowCast.exe -Force; Open; At 372 200; Shot 'normal'; Check (-not $p.HasExited -and (Log) -notmatch 'crash|Exception') 'the normal version opens with these files'; $p.Kill(); $p.WaitForExit()
 # Pictures, with a build that does show in screenshots
