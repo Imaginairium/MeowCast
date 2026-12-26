@@ -1,3 +1,3 @@
-Auto-sell practice: see what would be sold, and practice the walk to the stall. It can't sell yet
-Record a trip: sell by hand once while MeowCast watches
-Find both under Catch book > Bag > Auto-sell
+Has all fixes up to 12.24.2: fish names on snow, crates, glowing Mythic cards
+Auto-sell practice: record how you sell, then practice the walk. It can't sell yet
+Find it under Catch book > Bag > Auto-sell
