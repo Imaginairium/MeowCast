@@ -1,3 +1,3 @@
-F6 works again: with Training mode on it started a practice walk instead of fishing, and moving the mouse cancelled it
-F6 now only turns fishing on and off. Training mode practices while your bag is full, or when you press Practice now
-Everything else from beta 6. Still can't sell anything
+New overlay on the game in three styles. It stays while MeowCast is minimized, and you choose what it shows
+See your run on your phone: pair MeowCast with your own phone server under Options > Phone
+F6 only turns fishing on and off, as fixed in beta 7. Still can't sell anything
