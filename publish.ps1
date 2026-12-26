@@ -6,6 +6,7 @@ $msi = Get-Item "$publish/MeowCast_Setup_v*.msi"
 $exe = Get-Item "$publish/MeowCast_v*.exe"
 if (@($msi).Count -ne 1 -or @($exe).Count -ne 1) { throw 'publish/ must hold exactly one installer and one MeowCast_v*.exe' }
 $version = [Reflection.AssemblyName]::GetAssemblyName($exe.FullName).Version
+if ($version.Build -ge 900) { throw "$version is a beta. Betas go in publish-beta/, so that only people who asked for them get them" }
 $label = "$($version.Major).$($version.Minor)" + $(if ($version.Build -gt 0) { ".$($version.Build)" })
 $installer = New-Object -ComObject WindowsInstaller.Installer
 $db = $installer.OpenDatabase($msi.FullName, 0)

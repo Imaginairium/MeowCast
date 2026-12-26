@@ -1,0 +1,29 @@
+# Betas are one pre-release named "beta". MeowCast only looks there when Beta updates is on, and GitHub never calls it the latest.
+name: Beta
+on:
+  push:
+    branches: [main]
+    paths: ['publish-beta/**']
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  beta:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the beta on Windows
+        id: test
+        shell: powershell
+        run: ./publish-beta.ps1
+      - name: Publish
+        shell: bash
+        run: |
+          gh release view beta >/dev/null 2>&1 || gh release create beta --prerelease --latest=false --title "MeowCast beta" --notes "Being prepared" --target "$GITHUB_SHA"
+          gh release upload beta publish-beta/*.exe publish-beta/*.zip --clobber
+          # last, so nobody is sent to a file that isn't there yet
+          gh release upload beta publish-beta/update.txt --clobber
+          gh release edit beta --prerelease --latest=false --title "MeowCast ${{ steps.test.outputs.name }}" --notes-file notes.md
