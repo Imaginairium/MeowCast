@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        what: [tips]
+        what: [tipshow]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
