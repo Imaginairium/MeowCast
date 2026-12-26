@@ -6,14 +6,14 @@ on:
 permissions:
   contents: read
 jobs:
-  roam:
+  phone:
     runs-on: windows-latest
     timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        part: [travel]
+        n: [1]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
-        run: ./trial/roam.ps1 -Part ${{ matrix.part }}
+        run: ./trial/phone.ps1
