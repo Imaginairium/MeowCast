@@ -1,2 +1,4 @@
-Corrects washed-out colors, such as on HDR screens, even when the toolbar can still be read
-Reads fish names and rarities on those screens too
+See your fishing right on the game: a new overlay in three styles, also while MeowCast is minimized
+Follow your run from your phone, with your own small server (Options > Phone)
+Set fishing goals: pick a fish, a material or a rarity, and how many you want
+Auto-sell practice: finds the stall and walks there and back. It can't sell anything yet
