@@ -20,7 +20,7 @@ $x1 = Find 305 100 175; Ok ($x1 -gt 0) "opens on the i of Release lead, at $x1";
 Go 600 400; Start-Sleep 1; Ok (-not (Up)) 'closes on leaving'
 $x2 = Find 351 110 185; Ok ($x2 -gt 0) "opens on the i of Reel prediction, at $x2"
 $x3 = Find 507 100 165; Ok ($x3 -gt 0) "opens on the i of Adaptive cast, at $x3"; $before = Get-Content "$data\rods.ini" -EA 0; Press; Ok (Up) 'a press on the i keeps it open'; Ok ("$before" -eq "$(Get-Content "$data\rods.ini" -EA 0)") 'and leaves the switch alone'; Snap 't3-adaptive'
-Go 372 200; Press; Start-Sleep 1; $x4 = Find 441 190 290; Ok ($x4 -gt 0) "opens on the i of Precision cast, at $x4"; Snap 't4-precision'
-$p.Refresh(); $g0 = $p.HandleCount; for ($i = 0; $i -lt 40; $i++) { Go $x4 (441 - 39 * ($i % 2)); Start-Sleep -Milliseconds 400 }; $p.Refresh(); Write-Host "      0 handles $g0 then $($p.HandleCount), memory $([int]($p.PrivateMemorySize64 / 1MB)) MB"
+Go 372 200; Press; Start-Sleep 1; $x4 = Find 457 190 290; Ok ($x4 -gt 0) "opens on the i of Precision cast, at $x4"; Snap 't4-precision'
+$p.Refresh(); $g0 = $p.HandleCount; for ($i = 0; $i -lt 40; $i++) { Go $x4 (457 - 33 * ($i % 2)); Start-Sleep -Milliseconds 400 }; $p.Refresh(); Write-Host "      0 handles $g0 then $($p.HandleCount), memory $([int]($p.PrivateMemorySize64 / 1MB)) MB"
 Ok (-not $p.HasExited) 'still running'; $l = @(Get-Content "$data\meowcast.log" -EA 0 | ? { $_ -match 'tip|tick:|unhandled' }); Ok ($l.Count -eq 0) "no errors in the log $l"
 $p.Kill()
