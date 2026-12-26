@@ -20,7 +20,7 @@ Click 65 200; Snap 'j-session'; Click 372 200 100; Click 65 200 100; Click 268 2
 $r[0] = 0; $r[1] = 0; $r[2] = 1024; $r[3] = 768; Snap 'k-book'
 function Saved($want, $what) { $got = [IO.File]::ReadAllText("$data\filters.ini"); if ($got -eq $want) { Write-Host "PASS  $what ($got)" } else { Write-Host "FAIL  $what ($got)" } }
 [W]::SetWindowPos($h, [IntPtr](-1), 800, 0, 0, 0, 1) | Out-Null; $k = 1
-Click 509 83; Snap 'k-bag'; Click 589 83; Snap 'k-runs'; Click 749 83; Snap 'k-tools'; Click 669 83; Snap 'l-filter'; Click 546 442; Snap 'l-huge'; Saved '433|288|True|0|3|huge|304' 'filters from 12.23 are kept, huge only is saved'
+Click 559 83; Snap 'k-bag'; Click 620 83; Snap 'k-runs'; Click 753 83; Snap 'k-tools'; Click 685 83; Snap 'l-filter'; Click 546 442; Snap 'l-huge'; Saved '433|288|True|0|3|huge|304' 'filters from 12.23 are kept, huge only is saved'
 Click 539 360; Snap 'l-wonder'; Saved '433|288|True|0|3|huge|48' 'Wonder can be switched in huge only'
 Click 343 442; Saved '433|288|True|0|3|all|48' 'back to the list'
 Write-Host "PASS  every page opens, still running: $(-not $p.HasExited)"
