@@ -1,0 +1,2 @@
+Sneak peek: goals that travel
+MeowCast is learning to teleport to where each goal is found and fish there, then move on to the next one. It's also learning to find the stall by the coin sign above it. Both are still being built, so they aren't in the beta yet. The numbers in the picture are made up.

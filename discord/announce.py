@@ -142,10 +142,12 @@ def main():
 
 
 def send(address, body, kind):
-    request = urllib.request.Request(address, body, {"Content-Type": kind, "User-Agent": AGENT})
+    # wait=true makes Discord answer with the post's number, which is needed to replace or remove it later
+    request = urllib.request.Request(address + "?wait=true", body, {"Content-Type": kind, "User-Agent": AGENT})
     try:
         with urllib.request.urlopen(request, timeout=20) as reply:
-            print("Discord: posted (%d)." % reply.status)
+            number = re.search(rb'"id"\s*:\s*"(\d+)"', reply.read(4000))
+            print("Discord: posted (%d), number %s." % (reply.status, number.group(1).decode() if number else "unknown"))
     except urllib.error.HTTPError as error:
         warn("refused the post (%d). %s" % (error.code, "The webhook was probably deleted." if error.code in (401, 404) else "It can be sent again from the Actions tab."))
     except Exception as error:
