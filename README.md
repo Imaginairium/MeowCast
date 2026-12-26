@@ -28,6 +28,12 @@ You start and stop it with one key, **F6**.
 | :---: | :---: |
 | <img src="images/book.png" alt="The catch book, with a choice for each rarity"> | <img src="images/live.png" alt="Choosing what the live view shows"> |
 
+## Not sure what a setting does?
+
+Rest the mouse on the small **i** beside its name.
+
+<p align="center"><img src="images/explanations.gif" alt="Resting the mouse on the i beside a setting opens a short explanation" width="480"></p>
+
 ## Get started
 
 1. Download `MeowCast_Setup` from the [newest release](https://github.com/Imaginairium/MeowCast/releases/latest) and open it. If Windows says it doesn't know the app, choose **More info**, then **Run anyway**.
