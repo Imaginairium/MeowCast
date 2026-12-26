@@ -4,6 +4,7 @@
 posts/<name>.txt has a title line and the text, posts/<name>.png is the picture.
 
 The channel address comes only from the DISCORD_WEBHOOK secret and is never printed.
+Versions named in quiet.txt are published without a post, for small fixes that share the next one.
 Whatever goes wrong here, the release itself stays published, so this always ends normally.
 """
 import json
@@ -81,6 +82,14 @@ def picture(*path):
     return "meowcast-" + re.sub(r"[^\w-]", "-", path[-1][:-4]) + ".png", data
 
 
+def quiet(version):
+    try:
+        with open(os.path.join(HERE, "quiet.txt"), encoding="utf-8") as f:
+            return version in f.read().split()
+    except OSError:
+        return False
+
+
 def pack(post, image):
     """The request body and its type. A picture goes along as a file that the embed points to."""
     if not image:
@@ -134,6 +143,9 @@ def main():
         return
     try:
         release = latest()
+        if quiet(release["tag_name"].lstrip("v")):
+            print("Discord: %s is in quiet.txt, so there's no post." % release["tag_name"])
+            return
         body = pack(message(release), picture("pictures", release["tag_name"].lstrip("v") + ".png"))
     except Exception as error:
         warn("could not read the release (%s)." % type(error).__name__)
