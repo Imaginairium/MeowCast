@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [installed]
+        case: [installed, portable, nofish, crash, nostart, f6, early, other, throw]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
@@ -34,11 +34,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        script: [ui, walk]
+        script: [ui, installer, probe]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
         run: ./trial/${{ matrix.script }}.ps1
+  gate:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: |
+          New-Item -ItemType Directory previous | Out-Null
+          gh release download --pattern *.msi --dir previous
+          ./publish.ps1 -Old (Get-Item previous\*.msi).FullName -Trial
   guard:
     runs-on: windows-latest
     timeout-minutes: 40
