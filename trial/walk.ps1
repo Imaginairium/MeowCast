@@ -43,7 +43,7 @@ Check ((Log) -notmatch 'recording: sent') 'nothing was sent'
 # Practice: the same keys, E once, one click on the X, cursor back
 function Practiced($what) { $did = Keys; Get-Content $d\keys.txt | % { Say "did $_" }
   Check ((& $only $did) -eq (& $only $taught)) "${what}: the same keys in the same order, E once ($(& $only $did))"
-  $c = Clicks; $ok = $false; if ($c.Count -eq 1) { $xy = $c[0].Split(' ')[2].Split(','); $ok = [Math]::Abs($xy[0] - 849) -lt 12 -and [Math]::Abs($xy[1] - 177) -lt 12 }; Check $ok "${what}: one click, on the X of the stall ($c)"
+  $c = @(Clicks); $ok = $false; if ($c.Count -eq 1) { $xy = $c[0].Split(' ')[2].Split(','); $ok = [Math]::Abs($xy[0] - 849) -lt 12 -and [Math]::Abs($xy[1] - 177) -lt 12 }; Check $ok "${what}: one click, on the X of the stall ($c)"
   Check ([bool](Select-String -Path $d\keys.txt -Pattern ' shut$')) "${what}: the stall is closed"; Check ((Held) -eq 0) "${what}: every key is up"
   $worst = 0; if ($did.Count -eq $taught.Count) { for ($i = 1; $i -lt 4; $i++) { $worst = [Math]::Max($worst, [Math]::Abs((($did[$i].Split(' ')[0]) - ($did[0].Split(' ')[0])) - (($taught[$i].Split(' ')[0]) - ($taught[0].Split(' ')[0])))) }; Check ($worst -lt 60) "${what}: timing on the way there is within $worst ms" } }
 Remove-Item $d\keys.txt; Press 279 537; Book $away; $at = [Windows.Forms.Cursor]::Position; Until 'walk: There and back' 40 'practice ends on the same spot'; Practiced 'practice'
