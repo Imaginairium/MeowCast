@@ -1,0 +1,8 @@
+MeowCast 12.25 beta 3
+A test version for anyone who wants to try new things early. Turn on **Options > Updates > Beta updates**, then press the update button. You can go back to the normal version on the same page.
+
+**Fishing spots:** save up to 6, and show MeowCast the way to the stall once for each.
+**Training mode:** it practices that walk by itself, opens the stall and closes it again.
+**Travel menu:** show it the way from the travel menu to your spot, so it can learn to travel.
+
+It can't sell anything yet. Find it under **Catch book > Bag > Auto-sell**.
