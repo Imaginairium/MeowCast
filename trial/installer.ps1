@@ -29,8 +29,8 @@ foreach ($old in '12_14') {
     Walk $new "over-$old"
     if ($open) { Is "$old was closed by setup" ($p.HasExited) }
     $e = @(Entries)
-    Is "$old replaced, one entry: $($e.DisplayVersion)" ($e.Count -eq 1 -and $e[0].DisplayVersion -eq '12.15.0')
-    Is "$old exe is new" ([Reflection.AssemblyName]::GetAssemblyName($app).Version -eq [version]'12.15.0.0')
+    Is "$old replaced, one entry: $($e.DisplayVersion)" ($e.Count -eq 1 -and $e[0].DisplayVersion -eq '12.16.0')
+    Is "$old exe is new" ([Reflection.AssemblyName]::GetAssemblyName($app).Version -eq [version]'12.16.0.0')
     Is "$old no leftover files" (@(Get-ChildItem (Split-Path $app) -Recurse).Count -eq 1)
     Is "$old shortcuts kept" ((Test-Path $desk) -and (Test-Path $menu))
     Is "$old catches kept" ((Get-Content "$data\catches.csv" -Raw) -match "keep $old")
@@ -39,9 +39,9 @@ foreach ($old in '12_14') {
 }
 Walk $new 'fresh'
 Is 'fresh install, no desktop icon unless ticked' (@(Entries).Count -eq 1 -and -not (Test-Path $desk))
-Is 'newer installs' ((Quiet "/i `"$pwd\trial\newer.msi`"") -eq 0 -and @(Entries)[0].DisplayVersion -eq '12.16.0')
+Is 'newer installs' ((Quiet "/i `"$pwd\trial\newer.msi`"") -eq 0 -and @(Entries)[0].DisplayVersion -eq '12.17.0')
 $p = Start-Process msiexec "/i `"$new`"" -PassThru; $h = Window 20; Snap 'older' $h; Key $h '{ESC}'; $p.WaitForExit(15000) | Out-Null; if (-not $p.HasExited) { $p.Kill() }
-Is 'older one refuses' ((Quiet "/i `"$new`"") -ne 0 -and @(Entries).Count -eq 1 -and @(Entries)[0].DisplayVersion -eq '12.16.0')
+Is 'older one refuses' ((Quiet "/i `"$new`"") -ne 0 -and @(Entries).Count -eq 1 -and @(Entries)[0].DisplayVersion -eq '12.17.0')
 Quiet "/x $(@(Entries)[0].PSChildName)" | Out-Null
 Remove-Item $data -Recurse -Force -EA 0
 if ($bad) { exit 1 }

@@ -1,2 +1,2 @@
-Far fewer hover explanations, only where they tell you something new
-They open more slowly, on the name of a setting, and leave buttons and coats alone
+Never takes the level bar or event timer for a bite, which wasted casts and could stop a run
+Reports show the code of a blue screen
