@@ -22,7 +22,7 @@ function Tap($k) { Down $k; Start-Sleep -Milliseconds 80; Up $k }
 function Count($pattern) { [regex]::Matches((Log), $pattern).Count }
 Copy-Item trial\shop.png $d; Set-Content $d\shop.on 1
 function Open { $script:p = Start-Process $d\MeowCast.exe -PassThru; for ($i = 0; $i -lt 60 -and ($script:h = [W]::Find('MeowCast')) -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 500 }; Start-Sleep 5
-  [W]::SetWindowPos($h, [IntPtr](-1), 580, 0, 0, 0, 1) | Out-Null; Start-Sleep 1; Press (580 + 349) 546; Start-Sleep 2; $script:b = [W]::Find('MeowCast  /  Catch book'); Check ($b -ne [IntPtr]::Zero) 'the Catch book opens'; [W]::SetWindowPos($h, [IntPtr](-1), 1000, 0, 0, 0, 1) | Out-Null; Book 0; Press 297 83; Press 333 130 }
+  [W]::SetWindowPos($h, [IntPtr](-1), 580, 0, 0, 0, 1) | Out-Null; Start-Sleep 1; Press (580 + 349) 546; Start-Sleep 2; $script:b = [W]::Find('MeowCast  /  Catch book'); Check ($b -ne [IntPtr]::Zero) 'the Catch book opens'; [W]::SetWindowPos($h, [IntPtr](-1), 1000, 0, 0, 0, 1) | Out-Null; Book 0; Press 347 83; Press 333 130 }
 # The windows of MeowCast wait at the right edge, so the game is free. The book comes back to be clicked.
 function Book($x) { [W]::SetWindowPos($b, [IntPtr](-1), $x, 0, 0, 0, 1) | Out-Null; Start-Sleep -Milliseconds 500 }
 $away = 1000; $only = { param($l) ($l | % { $_.Split(' ')[1] }) -join ' ' }
