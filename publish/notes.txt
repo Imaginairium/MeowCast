@@ -1,2 +1,3 @@
-Beta updates: a switch on the Updates page to try new features early
-Your settings are saved before the first beta, and come back when you go back
+Casts properly at the frozen creek, instead of waiting on casts that never went out
+Reads catch cards at sunset and beside snow
+Keeps a fish's name and length when F6 is pressed while its card is opening

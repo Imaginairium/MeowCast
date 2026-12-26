@@ -20,7 +20,7 @@ function Walk($msi, $n) {
     if (-not $p.HasExited) { Is "$n setup finishes" $false; Get-Content $log -Tail 30; $p.Kill() }
 }
 New-Item -ItemType Directory -Force $data | Out-Null
-foreach ($old in '12_24_1') {
+foreach ($old in '12_24_2') {
     Is "$old installs" ((Quiet "/i `"$pwd\trial\old_$old.msi`" DESKTOPLINK=1") -eq 0)
     $p = Start-Process $app -PassThru; Start-Sleep 5; $open = -not $p.HasExited; Write-Host "      $old open before setup: $open"
     if ($open) { $p.Kill(); $p.WaitForExit() }
@@ -29,8 +29,8 @@ foreach ($old in '12_24_1') {
     Walk $new "over-$old"
     if ($open) { Is "$old was closed by setup" ($p.HasExited) }
     $e = @(Entries)
-    Is "$old replaced, one entry: $($e.DisplayVersion)" ($e.Count -eq 1 -and $e[0].DisplayVersion -eq '12.24.2')
-    Is "$old exe is new" ([Reflection.AssemblyName]::GetAssemblyName($app).Version -eq [version]'12.24.2.0')
+    Is "$old replaced, one entry: $($e.DisplayVersion)" ($e.Count -eq 1 -and $e[0].DisplayVersion -eq '12.24.3')
+    Is "$old exe is new" ([Reflection.AssemblyName]::GetAssemblyName($app).Version -eq [version]'12.24.3.0')
     Is "$old no leftover files" (@(Get-ChildItem (Split-Path $app) -Recurse).Count -eq 1)
     Is "$old shortcuts kept" ((Test-Path $desk) -and (Test-Path $menu))
     Is "$old catches kept" ((Get-Content "$data\catches.csv" -Raw) -match "keep $old")
