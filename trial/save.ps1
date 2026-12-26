@@ -17,7 +17,7 @@ foreach ($c in @('installed', "$env:LOCALAPPDATA\Programs\MeowCast\MeowCast.exe"
   $p = Start-Process $c[1] -PassThru; Start-Sleep 9; $p.Refresh(); [W]::SetWindowPos($p.MainWindowHandle, [IntPtr](-1), 100, 0, 0, 0, 1) | Out-Null; Start-Sleep 1
   $b = New-Object Drawing.Bitmap 1, 1; ([Drawing.Graphics]::FromImage($b)).CopyFromScreen(330, 630, 0, 0, $b.Size); $v = $b.GetPixel(0, 0); Check ($v.R -lt 90) "$($c[0]): still dark after a sudden stop ($v)"; $p.Kill(); $p.WaitForExit()
 }
-[IO.File]::WriteAllText('C:\a.ps1', 'Add-Type -Path C:\portable\MeowCast.exe; [Disk]::Append("C:\t.csv", "a`n"); [Disk]::Append("C:\t.csv", "b`n"); [Disk]::Write("C:\u.txt", "long text"); [Disk]::Write("C:\u.txt", "x")')
+[IO.File]::WriteAllText('C:\a.ps1', '[Reflection.Assembly]::LoadFrom("C:\portable\MeowCast.exe") | Out-Null; [Disk]::Append("C:\t.csv", "a`n"); [Disk]::Append("C:\t.csv", "b`n"); [Disk]::Write("C:\u.txt", "long text"); [Disk]::Write("C:\u.txt", "x")')
 & C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File C:\a.ps1
 Check ([IO.File]::ReadAllText('C:\t.csv') -eq "a`nb`n") 'adding a line keeps the ones before'; Check ([IO.File]::ReadAllText('C:\u.txt') -eq 'x') 'writing again replaces the old text'
 if ($bad) { exit 1 }
