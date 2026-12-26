@@ -1,0 +1,11 @@
+MeowCast 12.25 beta 6
+**Sell or Keep:** choose for each rarity, and see how many fish in your bag would be sold. "Something huge" fish always stay.
+**Finds the stall:** press **Practice now** where you fish. MeowCast looks for the coin sign, walks to the stall and walks back.
+
+**Please try:** one **Practice now** at your usual spot, and stay nearby, because the new walking hasn't been tried in the live game yet. F6 stops it.
+
+It can't sell anything yet. Real selling comes next. Find it under **Catch book > Bag > Auto-sell**. The numbers in the picture are made up.
+
+It also has the fix from **12.24.4**, which is out for everyone: washed-out colors, such as on HDR screens, are corrected.
+
+This is a test version: turn on **Options > Updates > Beta updates**, then press the update button.
