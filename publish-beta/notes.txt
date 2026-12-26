@@ -1,3 +1,2 @@
-Fishing goals: pick a material, a fish or a rarity and how many you want. Find it under Catch book > Goals.
-Stops when every goal is met, or keeps fishing. It can also skip fish that no goal needs.
-F6 now stops a practice walk more reliably.
+Has all fixes from 12.24.3: casts at the frozen creek, catch cards at sunset and beside snow
+A fish whose card opens as you press F6 keeps its name, and counts for your goals
