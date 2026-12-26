@@ -12,6 +12,6 @@ function Glide($tx, $ty, $ms = 500) { $x0 = $script:cx; $y0 = $script:cy; $n = [
 function Press($wait = 900) { [W]::mouse_event(2,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 70; [W]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds $wait }
 Glide 268 200; Press; Glide 294 377; Press 1500; Glide 217 276; Press; Glide 372 200; Press 4000; Glide 160 200; Press; Glide 300 618 300; Start-Sleep 1
 [Rec]::Start(100, 0, 436, 642, 80); Start-Sleep -Milliseconds 500
-Glide 80 306 700; Start-Sleep -Milliseconds 2600; Glide 90 352 300; Start-Sleep -Milliseconds 2600
-Glide 372 200 600; Press 700; Glide 100 424 600; Start-Sleep -Milliseconds 2600; Glide 300 618 500; Start-Sleep -Milliseconds 500
+Glide 126 306 700; Start-Sleep -Milliseconds 2600; Glide 200 330 250; Glide 142 352 300; Start-Sleep -Milliseconds 2600
+Glide 200 420 300; Glide 128 444 300; Start-Sleep -Milliseconds 2600; Glide 300 618 500; Start-Sleep -Milliseconds 500
 [Rec]::Stop('tips'); $p.Kill()

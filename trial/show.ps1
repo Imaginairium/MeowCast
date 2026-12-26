@@ -15,7 +15,7 @@ Copy-Item (Get-Item publish\MeowCast_v*.exe).FullName $d\MeowCast.exe
 $L = 1470; function Run { [IO.File]::WriteAllText("$m\updates\run.txt", ('used=600000','minutes=0','elapsed=1984000','casts=74','bites=70','caught=66','failed=4','reels=70','rows=0',"game=$($g.ToInt64())",'x=200','y=420',"left=$L",'top=0','back=1' -join "`n") + "`n") }
 function Point($x, $y) { [Windows.Forms.Cursor]::Position = New-Object Drawing.Point $x, $y }
 function Click($x, $y, $wait = 1200) { Point ($L + $x) $y; Start-Sleep -Milliseconds 150; [W]::mouse_event(2,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 70; [W]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds $wait }
-function Still($n) { [Rec]::Start($L, 0, 436, 642, 500); Start-Sleep -Milliseconds 200; [Rec]::Stop($n) }
+function Still($n) { [Rec]::Start($L, 0, 436, 642, 250); Start-Sleep -Milliseconds 700; [Rec]::Stop($n) }
 function Game { Point 200 420; Start-Sleep -Milliseconds 200; [W]::mouse_event(2,0,0,0,[UIntPtr]::Zero); [W]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Start-Sleep 1 }
 Game; Run; $p = Start-Process $d\MeowCast.exe -PassThru; Start-Sleep 9
 # F6 off, so the window can be clicked in peace
@@ -27,7 +27,7 @@ foreach ($c in @(143,276), @(217,276), @(291,276), @(365,276), @(69,319), @(143,
 Click 143 276; Still 's-mint'; Click 217 319; Still 's-calico'; Click 217 276; Still 's-lilac'; Click 217 276
 Click 65 200; Still 's-session'; Click 160 200; Still 's-fishing'; Click 372 200; Click 347 302; Still 's-live'; Click 70 249; Click 65 200
 Click 349 546 2500
-function Screen($n) { [Rec]::Start(0, 0, 1920, 700, 500); Start-Sleep -Milliseconds 200; [Rec]::Stop($n) }
+function Screen($n) { [Rec]::Start(0, 0, 1920, 700, 250); Start-Sleep -Milliseconds 700; [Rec]::Stop($n) }
 Screen 's-book'; $L = 0; Click 1270 84; Screen 's-filter'; Click 1098 127; Screen 's-rare'; $L = 1470
 $p.CloseMainWindow() | Out-Null; Start-Sleep 3; Get-Process MeowCast -EA 0 | Stop-Process -Force; Start-Sleep 1
 Game; Run; $p = Start-Process $d\MeowCast.exe -PassThru; Start-Sleep 14; Set-Content $d\meter.on 1; Start-Sleep 1
