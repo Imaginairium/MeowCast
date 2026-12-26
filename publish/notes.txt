@@ -1,4 +1,3 @@
-Rest the mouse on anything to see what it does, in the colors of your coat
-Explains the buttons, settings and numbers in the main window and Catch book
-Small drawings for the settings that are hard to picture
-Turn it off under Options with Explain on hover
+Never takes the level bar or event timer for a bite, which wasted casts and could stop a run
+Explanations open only from a small "i" beside a setting, instead of on everything
+Reads catch cards next to bright snow, and reports show the code of a blue screen
