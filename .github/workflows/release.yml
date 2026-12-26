@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [keep, trip1, trip2, trip3, trip4, stop1, stop2, train, travel]
+        part: [travel]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
