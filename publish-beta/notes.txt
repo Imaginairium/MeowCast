@@ -1,3 +1,3 @@
-Has all fixes up to 12.24.2: fish names on snow, crates, glowing Mythic cards
-Auto-sell practice: record how you sell, then practice the walk. It can't sell yet
-Find it under Catch book > Bag > Auto-sell
+Set up to 6 fishing spots. Show MeowCast the way to the stall once for each.
+Training mode practices the walk by itself, opens the stall and closes it again. It can't sell anything yet.
+Show the way from the travel menu to your spot, so MeowCast can learn to travel.
