@@ -12,8 +12,30 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [installed, portable, rescue, broken]
+        case: [installed]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
         run: ./trial/beta.ps1 -Case ${{ matrix.case }}
+  resume:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [installed, portable, nofish, crash, nostart, f6, early, other, throw]
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: ./trial/resume.ps1 -Case ${{ matrix.case }}
+  pages:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        script: [installer, probe]
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: ./trial/${{ matrix.script }}.ps1

@@ -66,7 +66,7 @@ if ($Case -eq 'broken') {
     Click @switch 4000; Click @button 9000; Wait '12.23.902'; [IO.File]::WriteAllText("$m\filters.ini", '433|288|True|0|3|all|48')
     Offer 'v12.24' @{ msi = 'new.msi'; exe = 'new.exe' } '12.24'; Page; Click @button 4000; Snap 'final'; Click @button 9000; Wait '12.24.0'
     Check ((Text 'filters.ini') -eq '433|288|True|0|3|all|48' -and -not (Test-Path "$m\beta-backup\beta.txt")) 'the finished version keeps the settings from the beta'
-    AsUser 'list' '@(Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* -EA 0 | ? DisplayName -eq "MeowCast") | % { "listed $($_.DisplayVersion)" }'; $l = @(Get-Content $d\list.txt | ? { $_ -match 'listed' }); Check ($l.Count -eq 1 -and "$l" -match '12\.24') "Windows lists one MeowCast ($l)"
+    AsUser 'list' '@(Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*, HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* -EA 0 | ? DisplayName -eq "MeowCast") | % { "listed $($_.DisplayVersion)" }'; $l = @(Get-Content $d\list.txt | ? { $_ -match 'listed' }); Check ($l.Count -eq 1 -and "$l" -match '12\.24') "Windows lists one MeowCast ($l)"
   }
 }
 foreach ($f in 'meowcast.log', 'updates\updater.log') { Get-Content "$m\$f" -EA 0 | % { Write-Host "LOG $_" } }
