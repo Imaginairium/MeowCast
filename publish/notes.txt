@@ -1,1 +1,2 @@
-Fixes short pauses with "Check rod in slot 1" while a catch card was still open
+Notices a full bag: stops trying to cast, tells you, and fishes on by itself once there is room
+Warns you when the bag is almost full
