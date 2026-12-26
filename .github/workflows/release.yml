@@ -57,7 +57,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        what: [tips, tiptime, save]
+        what: [tips, click, save]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
