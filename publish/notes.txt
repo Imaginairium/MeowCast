@@ -1,2 +1,2 @@
-Casts again sooner after skipping a fish, tuned on a real run
-Reads more catch cards on the first try
+Mythic catches are saved as Mythic, and Moonbacks already saved as Rare are corrected
+Charms are recognized and counted as charms
