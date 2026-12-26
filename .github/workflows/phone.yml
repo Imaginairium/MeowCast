@@ -1,0 +1,44 @@
+name: Phone server
+on:
+  push:
+    branches: [main]
+    paths: ['phone/Dockerfile', 'phone/compose.yaml', 'phone/*.tar.gz', '.github/workflows/phone.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+concurrency: phone
+env:
+  IMAGE: ghcr.io/imaginairium/meowcast-phone
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Try it the way Dockge runs it
+        working-directory: phone
+        run: |
+          docker build -t "$IMAGE:latest" .
+          key() { docker compose logs --no-log-prefix | sed -n 's/.*Pairing key: *//p' | tail -1; }
+          healthy() { for i in $(seq 40); do [ "$(docker inspect -f '{{.State.Health.Status}}' meowcast-phone)" = healthy ] && return; sleep 1; done; echo "never became healthy"; exit 1; }
+          docker compose up -d --pull never; healthy; one=$(key)
+          # The key is this test's own. It is never shown, and its server is gone in a moment.
+          [ ${#one} = 14 ] || { echo "no pairing key in the log"; exit 1; }
+          pair() { curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' -d "{\"key\":\"$1\",\"name\":\"test\",\"kind\":\"phone\"}" localhost:8420/api/pair; }
+          [ "$(pair AAAA-AAAA-AAAA)" = 401 ] || { echo "a wrong key was accepted"; exit 1; }
+          [ "$(pair "$one")" = 200 ] || { echo "the right key was refused"; exit 1; }
+          docker compose down; docker compose up -d --pull never; healthy
+          [ "$(key)" = "$one" ] || { echo "the key changed after a restart"; exit 1; }
+          docker compose down -v
+      - name: Publish for both kinds of processor
+        working-directory: phone
+        run: |
+          version=$(tar -xzOf phone-linux-amd64.tar.gz phone > /tmp/phone && chmod +x /tmp/phone && /tmp/phone version)
+          echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker buildx create --use
+          docker buildx build --platform linux/amd64,linux/arm64 --provenance=false \
+            --label org.opencontainers.image.source=https://github.com/${{ github.repository }} \
+            -t "$IMAGE:latest" -t "$IMAGE:$version" --push .
+          docker logout ghcr.io
+          docker manifest inspect "$IMAGE:latest" > /dev/null 2>&1 && echo "Anyone can download it." || echo "::warning::Published, but still private. Make the package public in its settings."

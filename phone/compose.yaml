@@ -1,0 +1,20 @@
+services:
+  meowcast:
+    image: ghcr.io/imaginairium/meowcast-phone:latest
+    container_name: meowcast-phone
+    restart: unless-stopped
+    ports:
+      - "8420:8420"
+    volumes:
+      - data:/data
+    environment:
+      # The https address that phones open, if you have one, such as https://meowcast.example.com
+      MEOWCAST_ADDRESS: ""
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  data:
