@@ -1,0 +1,51 @@
+# The overlay on the game: left out of screenshots, clicks go through, the front stays with the game, minimized, in the tray, all styles.
+$ErrorActionPreference = 'Stop'; $Case = 'overlay'
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+Add-Type 'using System;using System.Text;using System.Runtime.InteropServices;public class W{[DllImport("user32.dll")]public static extern bool SetWindowPos(IntPtr h,IntPtr a,int x,int y,int w,int g,uint f);public delegate bool E(IntPtr h,IntPtr l);[DllImport("user32.dll")]public static extern bool EnumWindows(E e,IntPtr l);[DllImport("user32.dll")]public static extern bool IsWindowVisible(IntPtr h);[DllImport("user32.dll",CharSet=CharSet.Unicode)]public static extern int GetWindowText(IntPtr h,StringBuilder s,int n);public static IntPtr Find(string t){IntPtr f=IntPtr.Zero;EnumWindows((h,l)=>{var s=new StringBuilder(99);GetWindowText(h,s,99);if(IsWindowVisible(h)&&s.ToString().Contains(t)){f=h;return false;}return true;},IntPtr.Zero);return f;}[DllImport("user32.dll")]public static extern IntPtr GetForegroundWindow();[DllImport("user32.dll")]public static extern bool SetForegroundWindow(IntPtr h);[DllImport("user32.dll")]static extern int GetWindowThreadProcessId(IntPtr h,IntPtr p);[DllImport("user32.dll")]static extern bool AttachThreadInput(int a,int b,bool on);[DllImport("kernel32.dll")]static extern int GetCurrentThreadId();public static void Force(IntPtr h){int f=GetWindowThreadProcessId(GetForegroundWindow(),IntPtr.Zero),m=GetCurrentThreadId();AttachThreadInput(m,f,true);SetForegroundWindow(h);AttachThreadInput(m,f,false);}[DllImport("user32.dll")]public static extern void mouse_event(uint f,uint x,uint y,uint d,UIntPtr e);[DllImport("user32.dll")]public static extern void keybd_event(byte k,byte s,uint f,UIntPtr e);[DllImport("user32.dll")]public static extern int GetGuiResources(IntPtr p,int k);[DllImport("user32.dll")]public static extern bool SetProcessDPIAware();public static string Front(){var s=new StringBuilder(99);GetWindowText(GetForegroundWindow(),s,99);return s.ToString();}}'
+[W]::SetProcessDPIAware() | Out-Null
+$bad = 0; function Check($ok, $what) { if ($ok) { Write-Host "PASS  $Case  $what" } else { Write-Host "FAIL  $Case  $what"; $script:bad++ } }
+function Say($t) { Write-Host "INFO  $Case  $t" }
+function Shot($n) { $s = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object Drawing.Bitmap $s.Width, $s.Height; ([Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size); $q0 = New-Object IO.MemoryStream; $b.Save($q0, [Drawing.Imaging.ImageFormat]::Jpeg); $t = [Convert]::ToBase64String($q0.ToArray()); for ($q = 0; $q -lt $t.Length; $q += 4000) { Write-Host ("IMG g-$Case-$n " + $t.Substring($q, [Math]::Min(4000, $t.Length - $q))) } }
+$d = 'C:\probe'; New-Item -ItemType Directory $d -Force | Out-Null; $m = "$env:LOCALAPPDATA\MeowCast"; New-Item -ItemType Directory "$m\updates" -Force | Out-Null
+& C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe -nologo -target:winexe -platform:x86 -out:$d\RobloxPlayerBeta.exe trial\FakeGame.cs
+(New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 1
+Copy-Item $(if (Test-Path trial\overlay.exe) { 'trial\overlay.exe' } else { (Get-Item publish\MeowCast_v*.exe).FullName }) $d\MeowCast.exe
+function Log { [string](Get-Content "$m\meowcast.log" -Raw -EA 0) }
+function Until($pattern, $secs, $what) { for ($i = 0; $i -lt $secs * 10; $i++) { if ((Log) -match $pattern) { Check $true "$what (after $([int]($i / 10)) s)"; return }; Start-Sleep -Milliseconds 100 }; Check $false "$what, waited $secs s" }
+function Down($k) { [W]::keybd_event($k,0,0,[UIntPtr]::Zero) }
+function Up($k) { [W]::keybd_event($k,0,2,[UIntPtr]::Zero) }
+function Press($x, $y) { [Windows.Forms.Cursor]::Position = New-Object Drawing.Point $x, $y; Start-Sleep -Milliseconds 200; [W]::mouse_event(2,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 70; [W]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 1200 }
+function Keys { @(Get-Content $d\keys.txt -EA 0 | ? { $_ -match ' [+-]\d+$' -and $_ -notmatch ' [+-]117$' }) }
+function Clicks { @(Get-Content $d\keys.txt -EA 0 | ? { $_ -match ' click ' }) }
+function Held { $h = @{}; foreach ($l in Keys) { $c = $l.Split(' ')[1]; if ($c[0] -eq '+') { $h[$c.Substring(1)] = 1 } else { $h.Remove($c.Substring(1)) } }; $h.Count }
+function Tap($k) { Down $k; Start-Sleep -Milliseconds 80; Up $k }
+function Count($pattern) { [regex]::Matches((Log), $pattern).Count }
+
+Add-Type 'using System;using System.Text;using System.Runtime.InteropServices;public class O{public delegate bool E(IntPtr h,IntPtr l);[DllImport("user32.dll")]static extern bool EnumWindows(E e,IntPtr l);[DllImport("user32.dll",CharSet=CharSet.Unicode)]static extern int GetWindowText(IntPtr h,StringBuilder s,int n);[DllImport("user32.dll")]public static extern bool IsWindowVisible(IntPtr h);[DllImport("user32.dll")]static extern bool GetWindowRect(IntPtr h,int[] r);[DllImport("user32.dll")]static extern IntPtr WindowFromPoint(long p);[DllImport("user32.dll")]public static extern bool ShowWindow(IntPtr h,int n);[DllImport("user32.dll")]public static extern bool GetWindowDisplayAffinity(IntPtr h,out uint a);public static IntPtr Exact(string t,bool shown){IntPtr f=IntPtr.Zero;EnumWindows((h,l)=>{var s=new StringBuilder(99);GetWindowText(h,s,99);if((!shown||IsWindowVisible(h))&&s.ToString()==t){f=h;return false;}return true;},IntPtr.Zero);return f;}public static int[] Rect(IntPtr h){var r=new int[4];GetWindowRect(h,r);return r;}public static IntPtr At(int x,int y){return WindowFromPoint((long)(uint)x|((long)y<<32));}}'
+function Main($shown = $true) { [O]::Exact('MeowCast', $shown) }
+function Over { [O]::Exact('MeowCast overlay', $true) }
+function Gone($secs, $what) { for ($i = 0; $i -lt $secs * 10 -and (Over) -ne [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 100 }; Check ((Over) -eq [IntPtr]::Zero) "$what (after $($i / 10) s)" }
+function Comes($secs, $what) { for ($i = 0; $i -lt $secs * 10 -and (Over) -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 100 }; Check ((Over) -ne [IntPtr]::Zero) "$what (after $($i / 10) s)" }
+function Shut { if (-not $p.HasExited) { $p.CloseMainWindow() | Out-Null; if (-not $p.WaitForExit(9000)) { $p.Kill(); $p.WaitForExit() } } }
+function Open { Remove-Item "$m\meowcast.log" -EA 0; $script:p = Start-Process $d\MeowCast.exe -PassThru; for ($i = 0; $i -lt 60 -and (Main) -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 500 }; Start-Sleep 4; [W]::SetWindowPos((Main), [IntPtr](-1), 580, 0, 0, 0, 1) | Out-Null; Start-Sleep 1 }
+function At($x, $y) { Press (580 + $x) $y }
+# The Options page: every button, the timer list, the overlay's own row
+Open; At 372 200; Shot 'options'; $n = 0; foreach ($x in 65, 128, 193, 264, 351) { $n++; At $x 525; Shot "button$n"; At 70 249 }; At 347 302; Shot 'live'; At 70 249; At 300 255; Shot 'timer'; [Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1
+At 357 400; Shot 'tray'; Shut; Say "settings $((Get-ChildItem $m -File | % Name) -join ' ')"
+Start-Process $d\RobloxPlayerBeta.exe '570 700'; for ($i = 0; $i -lt 40 -and ($g = [O]::Exact('Fake game', $true)) -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 250 }
+function Run { Remove-Item "$m\meowcast.log" -EA 0; [IO.File]::WriteAllText("$m\updates\run.txt", ('used=600000','minutes=0','elapsed=590000','casts=9','bites=5','caught=4','failed=1','reels=5','rows=0',"game=$($g.ToInt64())",'x=200','y=420','left=580','top=0','back=1' -join "`n") + "`n"); Set-Content $d\meter.on 1; Press 200 420; $script:p = Start-Process $d\MeowCast.exe -PassThru; Until 'fishing on after' 30 'a run is going' }
+# For three seconds: where it is, what is under the cursor there, and who has the front
+function Watch($what) { $o = Over; if ($o -eq [IntPtr]::Zero) { Check $false "${what}: it shows"; return }; $miss = 0; $front = 0; $n = 0; $box = ''
+  for ($i = 0; $i -lt 30; $i++) { $o = Over; if ($o -ne [IntPtr]::Zero) { $r = [O]::Rect($o); $box = "$r"; $n++; foreach ($fx in 0.1, 0.5, 0.9) { foreach ($fy in 0.1, 0.5, 0.9) { if ([O]::At([int]($r[0] + ($r[2] - $r[0]) * $fx), [int]($r[1] + ($r[3] - $r[1]) * $fy)) -ne $g) { $miss++ } } } }; if ([W]::Front() -ne 'Fake game') { $front++ }; Start-Sleep -Milliseconds 100 }
+  $a = 0; [O]::GetWindowDisplayAffinity($o, [ref]$a) | Out-Null; Check ($n -ge 25) "${what}: it shows ($n of 30 looks, at $box, affinity $a)"; Check ($miss -eq 0) "${what}: clicks go through to the game ($miss misses)"; Check ($front -eq 0) "${what}: the game keeps the front" }
+$names = 'Rail', 'Card', 'Strip'
+foreach ($st in 0, 1, 2) { [IO.File]::WriteAllText("$m\overlay.ini", "$st|True|True|True|True|True"); Run; Comes 12 "$($names[$st]) comes"; Watch $names[$st]; Until 'overlay: left out of screenshots' 8 "$($names[$st]): left out of screenshots"
+  [O]::ShowWindow((Main), 6) | Out-Null; Start-Sleep 2; Say "main window visible: $([O]::IsWindowVisible((Main $false)))"; if ([W]::Front() -ne 'Fake game') { Press 200 420; Start-Sleep 4 }; Watch "$($names[$st]), MeowCast in the tray"
+  if ($st -eq 0) { Start-Process notepad; Start-Sleep 3; Say "front $([W]::Front())"; Gone 3 'another window in front: it goes away'; Get-Process notepad -EA 0 | Stop-Process; Press 200 420; Comes 25 'and comes back with the game' }
+  Tap 117; Until 'F6 off' 5 'F6 stops'; Gone 3 "$($names[$st]): gone after F6"; (Log) -split "`n" | % { Write-Host "LOG $($names[$st]) $_" }; Check ((Log) -notmatch 'overlay: [A-Z]|crash|tick:') 'no overlay errors'; $p.Kill(); $p.WaitForExit() }
+# The normal version with these files
+Copy-Item $d\MeowCast.exe $d\beta.exe; Copy-Item trial\pull.exe $d\MeowCast.exe -Force; Open; At 372 200; Shot 'normal'; Check (-not $p.HasExited -and (Log) -notmatch 'crash|Exception') 'the normal version opens with these files'; $p.Kill(); $p.WaitForExit()
+# Pictures, with a build that does show in screenshots
+Copy-Item trial\overlayshown.exe $d\MeowCast.exe -Force
+foreach ($st in 0, 1, 2) { [IO.File]::WriteAllText("$m\overlay.ini", "$st|True|True|True|True|True"); Run; Comes 12 "picture $($names[$st])"; Start-Sleep 2; Shot "see-$($names[$st])"; Remove-Item $d\meter.on; Start-Sleep 5; Shot "wait-$($names[$st])"; $p.Kill(); $p.WaitForExit() }
+if ($bad) { exit 1 }
