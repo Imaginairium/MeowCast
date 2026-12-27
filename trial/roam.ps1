@@ -48,17 +48,17 @@ foreach ($r in 'Common', 'Uncommon', 'Rare', 'Epic', 'Legend', 'Mythic', 'Wonder
 Start-Process $d\RobloxPlayerBeta.exe '1000 640'; Start-Sleep 3
 Open; Press 552 130; Shot 'keep'
 if ($Part -eq 'sale') {
-function Main($x) { [W]::SetWindowPos($h, [IntPtr](-1), $x, 0, 0, 0, 1) | Out-Null; Start-Sleep -Milliseconds 500 }
-function Button { $b0 = New-Object Drawing.Bitmap 1, 1; ([Drawing.Graphics]::FromImage($b0)).CopyFromScreen((580 + 300), 106, 0, 0, $b0.Size); $b0.GetPixel(0, 0).GetBrightness() -gt 0.93 }
+function Main($x, $y = 0) { $script:mx = $x; $script:my = $y; [W]::SetWindowPos($h, [IntPtr](-1), $x, $y, 0, 0, 1) | Out-Null; Start-Sleep -Milliseconds 500 }
+function Button { $b0 = New-Object Drawing.Bitmap 1, 1; ([Drawing.Graphics]::FromImage($b0)).CopyFromScreen(($mx + 300), ($my + 106), 0, 0, $b0.Size); $b0.GetPixel(0, 0).GetBrightness() -gt 0.93 }
 function Seen($want, $secs) { for ($i = 0; $i -lt $secs * 10; $i++) { if ((Button) -eq $want) { return [int]($i / 10) }; Start-Sleep -Milliseconds 100 }; -1 }
 function Sales { "$(Get-Content "$m\sales.txt" -Raw -EA 0)".Trim() }
 Shot 'off'; Check ((Sales) -ne '1') 'selling is off on fresh settings'; Press 497 482; Check ((Sales) -ne '1') "one click leaves it off"; Press 497 482; Check ((Sales) -eq '1') 'the second click turns it on'; Shot 'on'; Press 497 482; Check ((Sales) -ne '1') 'one click turns it off'
 Set-World '30 4 0 1 31 2'; Press 358 130; Shot 'here'; Fresh; Press 497 482; Shot 'sure'; Check (@(Clicks).Count -eq 0 -and (Log) -notmatch 'sell: plan') 'one press only asks'; Press 497 482; Start-Sleep 5; Shot 'closed'; Trace; Check (@(Clicks).Count -eq 0) 'with the stall closed it clicks nothing'
-Book $away; Main 580; Press 420 300; Check (-not (Button)) 'no button with the stall closed'; Tap 69; $t = Seen $true 6; Check ($t -ge 0) "Sell here shows in the main window after $t s"; Shot 'button'
-Main 1000; Press 849 177; Main 580; $t = Seen $false 6; Check ($t -ge 0) "and goes after the stall closes ($t s)"; Press 420 300; Tap 69; $null = Seen $true 6
+Main 580; Press (580 + 258) 39; Shot 'pinned'; Book $away; Main 0 530; Press 420 300; Check (-not (Button)) 'no button with the stall closed'; Tap 69; $t = Seen $true 6; Check ($t -ge 0) "Sell here shows in the main window after $t s"; Shot 'button'
+Press 849 177; $t = Seen $false 6; Check ($t -ge 0) "and goes after the stall closes ($t s)"; Press 420 300; Tap 69; $null = Seen $true 6
 $n0 = (Log).Length; Fresh; Tap 117; Start-Sleep 2; Check (-not (Button)) 'not while fishing'; Tap 117; Start-Sleep 1; Check ((Log).Substring($n0) -match 'F6 on' -and (Log).Substring($n0) -match 'F6 off') 'F6 fishes and stops as usual'
-Press 420 300; $null = Seen $true 6; Press (580 + 342) 117; Main 1000; Book 0; Shot 'page'
-foreach ($how in 'runs', 'F6', 'mouse') { Fresh; $n0 = (Log).Length; Book 0; Press 497 482; Press 497 482; Book $away; if ($how -eq 'F6') { Tap 117 } elseif ($how -eq 'mouse') { Start-Sleep -Milliseconds 200; for ($i = 0; $i -lt 12; $i++) { [W]::mouse_event(1, 9, 5, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 40 } }; Start-Sleep 14; Shot "run-$how"; $l = (Log).Substring($n0); $l -split "`n" | select -First 20 | % { Say "$how $($_.TrimEnd())" }; Say "$how clicks $(@(Clicks) -join ', ')"; Check ($l -notmatch 'F6 on') "$how`: fishing stays off"; Check ($l -notmatch 'pressed Sell|sell: sold') "$how`: nothing sold"; Check ([K]::Down() -eq '') "$how`: every key and button is up" }
+Press 420 300; $null = Seen $true 6; Press 342 647; Main 1000; Book 0; Shot 'page'
+foreach ($how in 'runs', 'F6', 'mouse') { Fresh; $n0 = (Log).Length; Book 0; Press 497 482; Press 497 482; if ($how -eq 'F6') { Tap 117 } elseif ($how -eq 'mouse') { Start-Sleep -Milliseconds 1500; for ($i = 0; $i -lt 12; $i++) { [W]::mouse_event(1, 9, 5, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 40 } }; Start-Sleep 1; Shot "mid-$how"; Start-Sleep 12; Shot "run-$how"; $l = (Log).Substring($n0); $l -split "`n" | select -First 20 | % { Say "$how $($_.TrimEnd())" }; Say "$how clicks $(@(Clicks) -join ', ')"; Check ($l -match 'to sell here|F6' -or $how -eq 'mouse') "$how`: it began"; Check ($l -notmatch 'Open the stall first') "$how`: the stall is seen behind the Catch book"; Check ($l -notmatch 'F6 on') "$how`: fishing stays off"; Check ($l -notmatch 'pressed Sell|sell: sold') "$how`: nothing sold"; Check ([K]::Down() -eq '') "$how`: every key and button is up" }
 Book 0; Shot 'end'; $p.Refresh(); Check (-not $p.HasExited) 'still open'; Check (-not ((Log) -match 'unhandled|tick:|Exception')) 'no errors'; $p.Kill(); if ($bad) { exit 1 }; exit 0
 }
 if ($Part -eq 'keep') {
