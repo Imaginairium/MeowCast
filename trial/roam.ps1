@@ -75,13 +75,13 @@ Press 507 366; Press 507 396; Press 540 558; Press 540 588; Press 443 620; Check
 Press 421 130; Book $away; Set-World '11 8 0 1 31 2'; Press 300 300; Fresh; Tap 117; $t = Fishes 10; Check ($t -ge 0 -and $t -lt 5) "training off, nothing set up: F6 fishes after $t s"; Start-Sleep 3; Tap 117; Until 'F6 off' 5 'and F6 stops it'; Start-Sleep 1; Check (@(Keys | ? { $_ -match '[+-](87|65|83|68|69|84|37|39)$' }).Count -eq 0 -and (Count 'walk: ') -eq 0) 'no walking, no turning'
 }
 if ($Part -match '^trip') { Press 421 130; Book $away; $good = 0
- foreach ($n in 1..4) { $sx = 11 + 3 * $n; $w = "$sx 8 $(25 * $n) 1 31 2"; Set-World $w; $o = Count $ends; Fresh; Book 0; Press 279 537; Book $away; [Windows.Forms.Cursor]::Position = New-Object Drawing.Point 420, 300; $e = Ends $o 100; $f = Off $sx 8; $q = Pos
+ foreach ($n in 1..4) { $sx = 11 + 3 * $n; $w = "$sx 8 $(25 * $n) 1 31 2"; Set-World $w; $o = Count $ends; Fresh; Book 0; Press 279 593; Book $away; [Windows.Forms.Cursor]::Position = New-Object Drawing.Point 420, 300; $e = Ends $o 100; $f = Off $sx 8; $q = Pos
   $safe = $e -match 'There and back' -or $e -match 'recognize'; if ($e -match 'There and back') { $good++ }; Check ($safe -and ($e -notmatch 'There and back' -or $f -lt 2.4) -and [K]::Down() -eq '') "from $w : $e, off by $f, camera off by $([Math]::Round([double]$q[2] - 25 * $n, 1))"; if ($e -notmatch 'There and back') { Trace } }
  Say "$good of 4 came back right" }
 if ($Part -eq 'train') {
 Press 421 130; Book $away
 # From any place to the stall by its coin sign
-Set-World '11 8 0 1 31 2'; $o = Count $ends; Fresh; Book 0; Press 279 537; Book $away; [Windows.Forms.Cursor]::Position = New-Object Drawing.Point 420, 300; Start-Sleep -Milliseconds 100; $at = [Windows.Forms.Cursor]::Position
+Set-World '11 8 0 1 31 2'; $o = Count $ends; Fresh; Book 0; Press 279 593; Book $away; [Windows.Forms.Cursor]::Position = New-Object Drawing.Point 420, 300; Start-Sleep -Milliseconds 100; $at = [Windows.Forms.Cursor]::Position
 Start-Sleep 6; Shot 'looking'; $e = Ends $o 170; Say "ended: $e, now $(Pos)"; Trace; Shot 'back'
 Check ($e -match 'There and back' -and $e -notmatch 'But') 'no spot set: to the stall by the coin sign and back'; $f = Off 11 8; Check ($f -lt 1.5) "back at the same place, off by $f (the cat is about 1.6 wide)"
 Check (@(Keys | ? { $_ -match '\+39$' }).Count -gt 0) 'the arrow keys reach the game'; $rd = @(Get-Content $d\keys.txt | ? { $_ -match 'right down' }).Count; $ru = @(Get-Content $d\keys.txt | ? { $_ -match 'right up' }).Count; Check ($rd -gt 0 -and $rd -eq $ru) "the right button reaches it, $rd down and $ru up"
@@ -97,7 +97,7 @@ Book 0; Press 466 182; Shot 'nostall'
 if ($Part -match 'stop') {
 Press 421 130; Book $away
 # What must stop it, first while the camera turns, then while the cat walks
-function Begin($key) { Set-World '11 8 0 1 31 2'; $script:o = Count $ends; Fresh; Book 0; Press 279 537; Book $away; for ($i = 0; $i -lt 2400 -and -not (@(Keys | select -Last 1) -match "\+$key$"); $i++) { Start-Sleep -Milliseconds 25 }; Check ($i -lt 2400) "key $key is held" }
+function Begin($key) { Set-World '11 8 0 1 31 2'; $script:o = Count $ends; Fresh; Book 0; Press 279 593; Book $away; for ($i = 0; $i -lt 2400 -and -not (@(Keys | select -Last 1) -match "\+$key$"); $i++) { Start-Sleep -Milliseconds 25 }; Check ($i -lt 2400) "key $key is held" }
 function Stopped($what) { Start-Sleep 2; $e = Ends $o 10; $dn = [K]::Down(); Check ($dn -eq '') "${what}: every key and button is up ($dn)"; $n = @(Get-Content $d\keys.txt).Count; $a = "$(Pos)"; Start-Sleep 5; Check (@(Get-Content $d\keys.txt).Count -eq $n -and "$(Pos)" -eq $a) "${what}: nothing goes on ($e)"; Check ((Fishes 0.2) -lt 0) "${what}: no fishing" }
 foreach ($key in $(if ($Part -eq 'stop1') { 39 } else { 87 })) {
   Begin $key; Tap 117; Stopped "F6 at key $key"
@@ -106,10 +106,34 @@ foreach ($key in $(if ($Part -eq 'stop1') { 39 } else { 87 })) {
 }
 if ($Part -eq 'travel') {
 # A spot, and the way there from the travel menu
-Press 421 130; Book $away; Set-World '11 8 0 1 11 21'; Book 0; Press 122 537; Book $away; Start-Sleep 5; Down 87; Start-Sleep -Milliseconds 700; Up 87; Start-Sleep 2; Tap 69; Start-Sleep 3; Press 849 177; Start-Sleep 2; Down 83; Start-Sleep -Milliseconds 700; Up 83; Until 'walk: Spot saved' 15 'a spot is set'; Start-Sleep 2; $q = Pos; $hx = [double]$q[0]; $hy = [double]$q[1]; Say "home $q"
-Book 0; Press 102 302; Press 102 302; Shot 'spot'; Press 487 130; Shot 'travel'; Set-World '40 30 0 3 11 21'; Press 122 537; Book $away; Start-Sleep 4; Tap 84; Start-Sleep 2; Shot 'menu'; Press 650 281; Start-Sleep 9; Down 87; Start-Sleep -Milliseconds 750; Up 87; Start-Sleep 3; $f = Off $hx $hy; Say "shown to $(Pos), off by $f"; if ((Log) -notmatch 'Way saved') { Tap 117 }; Until 'walk: Way saved' 40 'the way there is saved'; Start-Sleep 3; Book 0; Shot 'shown'; Say "spot: $(Get-ChildItem "$m\walk" -Recurse | % { $_.Name })"
+Press 421 130; Book $away; Set-World '11 8 0 1 11 21'; Book 0; Press 122 593; Book $away; Start-Sleep 5; Down 87; Start-Sleep -Milliseconds 700; Up 87; Start-Sleep 2; Tap 69; Start-Sleep 3; Press 849 177; Start-Sleep 2; Down 83; Start-Sleep -Milliseconds 700; Up 83; Until 'walk: Spot saved' 15 'a spot is set'; Start-Sleep 2; $q = Pos; $hx = [double]$q[0]; $hy = [double]$q[1]; Say "home $q"
+Book 0; Press 102 356; Press 102 356; Shot 'spot'; Press 487 130; Shot 'travel'; Set-World '40 30 0 3 11 21'; Press 122 537; Book $away; Start-Sleep 4; Tap 84; Start-Sleep 2; Shot 'menu'; Press 650 281; Start-Sleep 9; Down 87; Start-Sleep -Milliseconds 750; Up 87; Start-Sleep 3; $f = Off $hx $hy; Say "shown to $(Pos), off by $f"; if ((Log) -notmatch 'Way saved') { Tap 117 }; Until 'walk: Way saved' 40 'the way there is saved'; Start-Sleep 3; Book 0; Shot 'shown'; Say "spot: $(Get-ChildItem "$m\walk" -Recurse | % { $_.Name })"
 [regex]::Matches((Log), 'walk: .*') | select -Last 8 | % { Say $_.Value.Trim() }
 Set-World '40 30 0 3 11 21'; Fresh; $o = Count $ends; Press 507 252; Book $away; $e = Ends $o 120; Trace; Shot 'arrived'; $q = Pos; $f = Off $hx $hy; Say "ended: $e, now $q"; [regex]::Matches((Log), '(walk|travel): .*') | select -Last 12 | % { Say $_.Value.Trim() }; Check (@(Keys | ? { $_ -match '\+84$' }).Count -ge 1 -and [bool](Select-String -Path $d\keys.txt -Pattern ' go 1$')) 'T opens the travel menu and the click on Go arrives'; Check ($f -lt 1.5 -and $q[3] -eq '1') "it walked to the spot, off by $f"; Check ([K]::Down() -eq '') 'every key and button is up'
+}
+if ($Part -eq 'learn') {
+Press 421 130; Shot 'page'; Book $away
+function Learned { "$(Get-Content "$m\learned.txt" -Raw -EA 0)".Trim() }
+function Run { Press 300 300; Fresh; Tap 117; $t = Fishes 10; Start-Sleep 3; Tap 117; Start-Sleep 1; $t }
+function Go-Stall { Start-Sleep 5; Fresh; Down 87; Start-Sleep -Milliseconds 700; Up 87; Start-Sleep 2; Tap 69; Start-Sleep 3; Press 849 177; Start-Sleep 2; Down 83; Start-Sleep -Milliseconds 700; Up 83; Start-Sleep 8 }
+function Cpu { $p.Refresh(); $a = $p.TotalProcessorTime.TotalMilliseconds; Start-Sleep 15; $p.Refresh(); [Math]::Round(($p.TotalProcessorTime.TotalMilliseconds - $a) / 150, 1) }
+$mine = '+87 -87 +69 -69 +83 -83'
+function Did { (Keys | % { $_.Split(' ')[1] }) -join ' ' }
+# Off
+Set-World '11 8 0 1 11 21'; $t = Run; Check ($t -ge 0 -and $t -lt 5) "off: F6 fishes after $t s"; Go-Stall; Check (-not (Test-Path "$m\learned.txt") -and (Count 'learning: ') -eq 0) 'off: it learns nothing from a walk'; Check ((Did) -eq $mine) "off: no key of its own ($(Did))"; Say "off: processor $(Cpu)% of one core"
+# On: F6 while it watches
+Book 0; Press 470 186; Check ((Get-Content "$m\training.txt" -EA 0) -eq '1') 'training is on'; Shot 'on'; Book $away
+Set-World '11 8 0 1 11 21'; $t = Run; Start-Sleep 4; $t = Run; Check ($t -ge 0 -and $t -lt 5) "on: F6 while it watches fishes after $t s"; Check ((Count 'F6 on') -eq (Count 'F6 off')) 'and F6 stops it'
+Start-Sleep 3; Fresh; Say "on, watching: processor $(Cpu)% of one core"; Check (@(Keys).Count -eq 0) 'watching presses nothing'
+# A walk to the stall and back
+Go-Stall; Until 'learning: a walk to' 25 'on: it learns the walk'; Check ((Did) -eq $mine) "on: no key of its own ($(Did))"; Check ((Learned) -eq '1|0|0') "counted ($(Learned))"; $q = Pos; $hx = [double]$q[0]; $hy = [double]$q[1]; Check ([K]::Down() -eq '') 'every key and button is up'
+Book 0; Start-Sleep 1; Shot 'learned'; Press 102 356; Press 102 356; Shot 'area'; Book $away
+# T in a chat
+Set-Content $d\chat.on 1; Press 420 300; Fresh; $n0 = (Log).Length; Tap 84; Start-Sleep 7; Check ((Did) -eq '+84 -84') "T in a chat: nothing pressed ($(Did))"; Check ((Learned) -eq '1|0|0') 'T in a chat: nothing learned'; $t = Run; Check ($t -ge 0 -and $t -lt 5) "after T in a chat F6 fishes after $t s"; Remove-Item $d\chat.on
+# The way after the travel menu
+Set-World '40 30 0 3 11 21'; Press 420 300; Start-Sleep 2; Fresh; Tap 84; Start-Sleep 3; Shot 'menu'; Press 650 281; Start-Sleep 9; Down 87; Start-Sleep -Milliseconds 750; Up 87; Start-Sleep 3; Say "walked to $(Pos), home $hx $hy"; Tap 117; Start-Sleep 6; Tap 117; Start-Sleep 2; Check ((Learned) -eq '1|1|0') "it learns the way after the travel menu ($(Learned))"; Check (@(Keys | ? { $_ -match '\+(65|68|37|39|83)$' }).Count -eq 0) 'no steps of its own'
+Shut; Open; Shot 'again'; Check ((Learned) -match '^1\|') 'it is remembered after a restart'; Press 470 186; Check ((Get-Content "$m\training.txt" -EA 0) -ne '1') 'and training turns off'; Book $away
+Say "off again: processor $(Cpu)% of one core"; Check (-not ((Log) -match 'unhandled|tick:|Exception')) 'no errors'
 }
 Book 0; Shot 'end'; $p.Refresh(); Check (-not $p.HasExited) 'still open'; (Log) -split "`n" | % { Write-Host "LOG $_" }
 if ($bad) { exit 1 }
