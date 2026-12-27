@@ -8,7 +8,7 @@ $bad = 0; function Check($ok, $what) { if ($ok) { Write-Host "PASS  $Case  $what
 function Say($t) { Write-Host "INFO  $Case  $t" }
 
 Add-Type 'using System;using System.Runtime.InteropServices;public class Z{[DllImport("user32.dll")]public static extern bool GetWindowRect(IntPtr h,int[] r);[DllImport("user32.dll")]public static extern bool SetWindowPos(IntPtr h,IntPtr a,int x,int y,int w,int g,uint f);[DllImport("user32.dll")]public static extern void mouse_event(uint f,uint x,uint y,uint d,UIntPtr e);}'
-function R { $q = New-Object 'int[]' 4; [Z]::GetWindowRect($script:h, $q) | Out-Null; $q }
+function Sz { $q = New-Object 'int[]' 4; [Z]::GetWindowRect($script:h, $q) | Out-Null; $q }
 function To($x, $y) { [Windows.Forms.Cursor]::Position = New-Object Drawing.Point ([int]$x), ([int]$y); [Z]::mouse_event(1, 0, 0, 0, [UIntPtr]::Zero) }
 function Dn { [Z]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero) }
 function Up { [Z]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero) }
@@ -21,21 +21,21 @@ $work = [Windows.Forms.Screen]::PrimaryScreen.WorkingArea; Say "desktop $work"
 $t = "$env:TEMP\rz"; New-Item -ItemType Directory $t -Force | Out-Null; $m0 = "$env:LOCALAPPDATA\MeowCast"
 Copy-Item (Get-Item publish\MeowCast_v*.exe).FullName $t\MeowCast.exe; Open $t\MeowCast.exe
 [Z]::SetWindowPos($h, [IntPtr]::Zero, 20, 10, 0, 0, 5) | Out-Null; Start-Sleep 1
-$a = R; $w0 = $a[2] - $a[0]; $h0 = $a[3] - $a[1]; Say "first size $w0 x $h0"
-Drag ($a[2] - 2) 300 440 0; $b = R; Check (Near ($b[2] - $b[0]) ($w0 + 440)) "right edge: $w0 to $($b[2] - $b[0]) wide"; Check ($b[3] - $b[1] -eq $h0) 'height stays'; Pic 'wide'
+$a = Sz; $w0 = $a[2] - $a[0]; $h0 = $a[3] - $a[1]; Say "first size $w0 x $h0"
+Drag ($a[2] - 2) 300 440 0; $b = Sz; Check (Near ($b[2] - $b[0]) ($w0 + 440)) "right edge: $w0 to $($b[2] - $b[0]) wide"; Check ($b[3] - $b[1] -eq $h0) 'height stays'; Pic 'wide'
 foreach ($tab in @(243, 'fishing'), @(342, 'looks'), @(440, 'options')) { Press ($b[0] + $tab[0]) ($b[1] + 35); Pic $tab[1] }; Press ($b[0] + 9 + 198) ($b[1] + 35)
-Drag ($b[2] - 5) ($b[3] - 5) (-700) (-500); $c = R; Check (($c[2] - $c[0]) -ge 310 -and ($c[2] - $c[0]) -le 345 -and ($c[3] - $c[1]) -ge 205 -and ($c[3] - $c[1]) -le 240) "corner stops at the smallest size: $($c[2] - $c[0]) x $($c[3] - $c[1])"; Pic 'small'
-Drag ($c[2] - 5) ($c[3] - 5) 480 400; $e = R; Say "corner out: $($e[2] - $e[0]) x $($e[3] - $e[1])"; Pic 'out'
+Drag ($b[2] - 5) ($b[3] - 5) (-700) (-500); $c = Sz; Check (($c[2] - $c[0]) -ge 310 -and ($c[2] - $c[0]) -le 345 -and ($c[3] - $c[1]) -ge 205 -and ($c[3] - $c[1]) -le 240) "corner stops at the smallest size: $($c[2] - $c[0]) x $($c[3] - $c[1])"; Pic 'small'
+Drag ($c[2] - 5) ($c[3] - 5) 480 400; $e = Sz; Say "corner out: $($e[2] - $e[0]) x $($e[3] - $e[1])"; Pic 'out'
 [Z]::SetWindowPos($h, [IntPtr]::Zero, 150, 10, 0, 0, 5) | Out-Null; Start-Sleep 1; $e = R
-Drag ($e[0] + 2) 300 (-100) 0; $f = R; Check ((Near ($e[0] - $f[0]) 100) -and $f[2] -eq $e[2]) "left edge moves, right edge stays ($($e[0]) to $($f[0]), $($e[2]) to $($f[2]))"
-Drag ($f[0] + 300) ($f[1] + 8) 40 20; $g1 = R; Check (($g1[2] - $g1[0]) -eq ($f[2] - $f[0]) -and (Near ($g1[0] - $f[0]) 40)) "the title still moves the window ($($f[0]) to $($g1[0]))"
+Drag ($e[0] + 2) 300 (-100) 0; $f = Sz; Check ((Near ($e[0] - $f[0]) 100) -and $f[2] -eq $e[2]) "left edge moves, right edge stays ($($e[0]) to $($f[0]), $($e[2]) to $($f[2]))"
+Drag ($f[0] + 300) ($f[1] + 8) 40 20; $g1 = Sz; Check (($g1[2] - $g1[0]) -eq ($f[2] - $f[0]) -and (Near ($g1[0] - $f[0]) 40)) "the title still moves the window ($($f[0]) to $($g1[0]))"
 function Twice($x, $y) { To $x $y; Start-Sleep -Milliseconds 200; Dn; Up; Start-Sleep -Milliseconds 90; Dn; Up; Start-Sleep -Milliseconds 1100 }
-Twice ($g1[0] + 170) ($g1[1] + 10); $j = R; Check ((Near $j[0] $work.Left 2) -and (Near $j[2] $work.Right 2) -and (Near $j[1] $work.Top 2) -and (Near $j[3] $work.Bottom 2)) "two clicks on the title: full size ($j)"; Pic 'full'
-Twice ($j[0] + 170) ($j[1] + 10); $l = R; Check (-not (Compare-Object $l $g1)) "two clicks again: back to where it was ($l)"
-$n = R; Press ($n[2] - 20 - 50) ($n[1] + 35); $o = R; Check (Near ($o[2] - $o[0]) $work.Width 2) 'the full size button works'; Press ($o[2] - 20 - 50) ($o[1] + 35); $q = R; Check (-not (Compare-Object $q $n)) 'and goes back'
+Twice ($g1[0] + 170) ($g1[1] + 10); $j = Sz; Check ((Near $j[0] $work.Left 2) -and (Near $j[2] $work.Right 2) -and (Near $j[1] $work.Top 2) -and (Near $j[3] $work.Bottom 2)) "two clicks on the title: full size ($j)"; Pic 'full'
+Twice ($j[0] + 170) ($j[1] + 10); $l = Sz; Check (-not (Compare-Object $l $g1)) "two clicks again: back to where it was ($l)"
+$n = Sz; Press ($n[2] - 20 - 50) ($n[1] + 35); $o = Sz; Check (Near ($o[2] - $o[0]) $work.Width 2) 'the full size button works'; Press ($o[2] - 20 - 50) ($o[1] + 35); $q = Sz; Check (-not (Compare-Object $q $n)) 'and goes back'
 $v = [string](Get-Content "$m0\window.ini" -EA 0); Say "window.ini $v"; $p.CloseMainWindow() | Out-Null; Start-Sleep 3; if (-not $p.HasExited) { $p.Kill() }; $p.WaitForExit()
-Open $t\MeowCast.exe; $s = R; Check (($s[2] - $s[0]) -eq ($q[2] - $q[0]) -and ($s[3] - $s[1]) -eq ($q[3] - $q[1])) "same size after a restart ($($s[2] - $s[0]) x $($s[3] - $s[1]))"; $p.Kill(); $p.WaitForExit()
-Copy-Item trial\before.exe $t\MeowCast.exe -Force; Open $t\MeowCast.exe; $u = R; Check (-not $p.HasExited -and ($u[2] - $u[0]) -eq $w0) "the normal version opens at its own size ($($u[2] - $u[0]))"; $p.Kill(); $p.WaitForExit()
+Open $t\MeowCast.exe; $s = Sz; Check (($s[2] - $s[0]) -eq ($q[2] - $q[0]) -and ($s[3] - $s[1]) -eq ($q[3] - $q[1])) "same size after a restart ($($s[2] - $s[0]) x $($s[3] - $s[1]))"; $p.Kill(); $p.WaitForExit()
+Copy-Item trial\before.exe $t\MeowCast.exe -Force; Open $t\MeowCast.exe; $u = Sz; Check (-not $p.HasExited -and ($u[2] - $u[0]) -eq $w0) "the normal version opens at its own size ($($u[2] - $u[0]))"; $p.Kill(); $p.WaitForExit()
 Check (-not ((Get-Content "$m0\meowcast.log" -Raw -EA 0) -match 'unhandled|tick:|window size:')) 'no errors in the log'; Get-Content "$m0\meowcast.log" -EA 0 | select -Last 8 | % { Say $_ }
 Set-Content "$m0\window.ini" "436|642|False" -NoNewline
 # ---- the same while it fishes
@@ -59,12 +59,12 @@ Set-Content $d\Popup.cs 'using System.Windows.Forms;using System.Drawing;class P
 function Popup($title) { $f = Start-Process $d\Popup.exe "`"$title`"" -PassThru; for ($i = 0; $i -lt 80 -and ($h = [W]::Find($title)) -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 250 }; if ([W]::Front() -ne $title) { Give $h }; Check ([W]::Front() -eq $title) "the popup is in front ($([W]::Front()))"; $f }
 function Shot($n) { $s = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object Drawing.Bitmap $s.Width, $s.Height; ([Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size); $q0 = New-Object IO.MemoryStream; $b.Save($q0, [Drawing.Imaging.ImageFormat]::Jpeg); $t = [Convert]::ToBase64String($q0.ToArray()); for ($q = 0; $q -lt $t.Length; $q += 4000) { Write-Host ("IMG g-$Case-$n " + $t.Substring($q, [Math]::Min(4000, $t.Length - $q))) } }
 Until 'fishing on after' 30 'the run is going'
-$p.Refresh(); $h = $p.MainWindowHandle; $a = R; Start-Sleep 12
+$p.Refresh(); $h = $p.MainWindowHandle; $a = Sz; Start-Sleep 12
 function Casts { $x = [regex]::Match([string](Get-Content "$m\running.txt" -Raw -EA 0) + [string](Get-Content "$m\updates\run.txt" -Raw -EA 0), 'casts=(\d+)'); if ($x.Success) { [int]$x.Groups[1].Value } else { -1 } }
 $n0 = (Log).Length; $k0 = Casts; Say "casts $k0"; $start = Get-Date
 To ($a[2] - 2) 300; Start-Sleep -Milliseconds 250; Dn; $far = $false
 while (((Get-Date) - $start).TotalSeconds -lt 20) { for ($i = 0; $i -lt 40; $i++) { To ($a[2] - 2 - 110 * [Math]::Sin([Math]::PI * $i / 40)) 300; Start-Sleep -Milliseconds 25 } }
-Up; Start-Sleep 1; Pic 'run-drag'; $z = R; Say "size after dragging for 20 s: $($z[2] - $z[0]) x $($z[3] - $z[1])"; $p.Refresh(); Check ($p.Responding) 'still answering'
+Up; Start-Sleep 1; Pic 'run-drag'; $z = Sz; Say "size after dragging for 20 s: $($z[2] - $z[0]) x $($z[3] - $z[1])"; $p.Refresh(); Check ($p.Responding) 'still answering'
 $to = $spot; To $to.X $to.Y; Start-Sleep -Milliseconds 200; Dn; Up; Start-Sleep 40; Pic 'run-after'; Say "casts $(Casts)"
 (Log).Substring($n0) -split "`n" | select -First 40 | % { Say $_.TrimEnd() }
 Check (-not ((Log).Substring($n0) -match 'fishing off|unhandled|tick:|No progress')) 'the run goes on after it'

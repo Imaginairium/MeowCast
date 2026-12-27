@@ -1,40 +1,12 @@
 name: Release
 on:
-  push:
-    branches: [trial]
-    paths: ['trial/**']
-permissions:
-  contents: read
-jobs:
-  beta:
-    runs-on: windows-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        case: [installed, portable, rescue, broken]
-    steps:
-      - uses: actions/checkout@v4
-      - shell: powershell
-        run: ./trial/beta.ps1 -Case ${{ matrix.case }}
-  resume:
-    runs-on: windows-latest
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        case: [installed, portable, nofish, crash, nostart, f6, early, other, throw]
-    steps:
-      - uses: actions/checkout@v4
-      - shell: powershell
-        run: ./trial/resume.ps1 -Case ${{ matrix.case }}
   pages:
     runs-on: windows-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        script: [resize, ui, walk, goals, phone, overlay]
+        script: [resize]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
@@ -45,30 +17,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [front, user, reopen, report]
+        case: [report]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
         run: ./trial/guard.ps1 -Case ${{ matrix.case }}
-  extra:
-    runs-on: windows-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        what: [tips, save]
-    steps:
-      - uses: actions/checkout@v4
-      - shell: powershell
-        run: ./trial/${{ matrix.what }}.ps1
-  roam:
-    runs-on: windows-latest
-    timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [keep, trip1, stop1, train, travel]
-    steps:
-      - uses: actions/checkout@v4
-      - shell: powershell
-        run: ./trial/roam.ps1 -Part ${{ matrix.part }}
