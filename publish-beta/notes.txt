@@ -1,7 +1,6 @@
-The Catch book is now a tab in MeowCast. Pop it out into its own window whenever you like, and put it back with one button
-In a large window, your catch photo shows beside the list
-Pick any earlier version or beta from a menu under Options, Updates. Your settings and catches come along
-Fixes missed bites on slower PCs, a fault in beta 2
-Counts catches made while the colors of a new level cover the screen, and reads more Mythic cards
-Updating during a run no longer takes the keyboard from another window
-Tested in simulated fishing, not yet in the live game
+Sell here: open a stall, choose Sell or Keep for each rarity, and MeowCast sells those fish for you. F6 or moving the mouse stops it before the sale
+Selling by itself when the bag is full is off until you turn it on under Catch book, Bag, Auto-sell
+Mythic and Wonder start on Keep. Hearted and "Something huge" fish always stay, and so does any fish it can't read for sure
+Press Move to drag notifications anywhere, and each monitor remembers its spot
+Options is now one clear list, and Precision cast and Auto-equip rod are under Fishing
+Selling has never run in the live game. For the first try, put only Common on Sell and watch it
