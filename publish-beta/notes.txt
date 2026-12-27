@@ -1,6 +1,7 @@
-Wider windows now show session goals, recent catches, longest fish by species and a chart of the last 20 measured fish.
-See fish per hour, average reel time and the longest catch in the wide status bar.
-Fishing, Appearance and Options use spare room for session stats and scale up on larger displays.
-Smoother resizing, corrected tab highlights with reduced motion, and better click targets during layout changes.
-Improve can send reports to the Claude, ChatGPT or shared GitHub inbox. Automatic reports still go to Claude.
-Updated charm recognition and rarity filtering. This beta was tested with recordings, not live gameplay.
+The Catch book is now a tab in MeowCast. Pop it out into its own window whenever you like, and put it back with one button
+In a large window, your catch photo shows beside the list
+Pick any earlier version or beta from a menu under Options, Updates. Your settings and catches come along
+Fixes missed bites on slower PCs, a fault in beta 2
+Counts catches made while the colors of a new level cover the screen, and reads more Mythic cards
+Updating during a run no longer takes the keyboard from another window
+Tested in simulated fishing, not yet in the live game
