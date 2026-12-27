@@ -1,0 +1,8 @@
+MeowCast 12.26 beta 14
+**One Training mode switch:** turn it on in **Catch book > Bag > Auto-sell > Spots**, then just play. After fishing, walk to a stall and back, and it learns the walk. It also learns the way from the travel menu to your spot, and the sales you make by hand. It never presses anything while it watches, and F6 still only starts and stops fishing.
+
+**Fishing in the background:** press **MeowCast** in the cat menu to open its own window. Check your catches or change settings while the run goes on.
+
+**Good to know:** keep the camera still while you walk, or it can't learn that walk. Training mode hasn't been tried in the live game yet, and selling by itself stays off until you turn it on.
+
+This is a test version: turn on **Options > Updates > Beta updates**, then press the update button.
