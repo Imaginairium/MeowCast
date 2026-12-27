@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        script: [notify, resize, book, ui, walk, goals, phone, overlay]
+        script: [tray, notify, resize, book, ui, walk, goals, phone, overlay]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
