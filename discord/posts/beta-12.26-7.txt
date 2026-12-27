@@ -1,0 +1,8 @@
+MeowCast 12.26 beta 7
+**Fish in the background:** Roblox and MeowCast run in their own window with their own mouse, so you can use your PC while it fishes. Press **Hide** and it's out of the way. The cat by the clock brings it back.
+
+**To try it:** close Roblox, then open **Options > Fish in the background** and press **Open**. Windows asks for permission once. If it asks you to sign in, use your password, not your PIN. Join Meow Fishing in the new window, then press F6.
+
+**Good to know:** this is an early test. It has caught real fish, but it may not work on Windows Home. For about two and a half minutes after opening, MeowCast closes other programs inside that window. Your own desktop isn't touched. **Undo** on the same page puts the Windows setting back.
+
+This is a test version: turn on **Options > Updates > Beta updates**, then press the update button.
