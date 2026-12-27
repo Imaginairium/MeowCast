@@ -1,5 +1,5 @@
-Fish in the background now has a virtual PC, a small separate Windows with its own mouse. It is experimental and off until you open it under Options, Fish in the background
-It needs Windows Pro, permission from you and one restart. You sign in to Roblox each time, because everything in there is wiped when it closes
-It may not work: the real Roblox closed right after opening on a virtual test machine, and Windows' own virtual PC has not been tried yet
-"Turn off" on that page removes the virtual PC from Windows. Do that before going back to an older version. Going back also starts the removal, after asking you
-The second desktop from beta 5 is still there
+Fishing in the background can now be hidden completely: press Hide, and fishing goes on. The cat by the clock brings it back
+Your startup programs don't stay open in there anymore. For about two and a half minutes after opening, MeowCast closes any program on the second desktop that isn't Roblox, MeowCast or part of Windows. Your main desktop isn't touched
+A small bar shows while it opens, and Roblox fills the window
+The virtual PC is gone, because Roblox closes itself in there. If you added it, press Remove under Options, Fish in the background
+Still experimental, and off until you open it
