@@ -29,9 +29,7 @@ for ($i = 0; $i -lt 40 -and ($g = [W]::Find('Fake game')) -eq [IntPtr]::Zero; $i
 $spot = New-Object Drawing.Point 200, 420; [Windows.Forms.Cursor]::Position = $spot; Start-Sleep -Milliseconds 200; [W]::mouse_event(2,0,0,0,[UIntPtr]::Zero); [W]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Start-Sleep 1
 $left = if ($size) { 1470 } else { 580 }
 Copy-Item $(if ($Case -eq 'reopen') { 'trial\cr.exe' } elseif ($Case -in 'front', 'user') { (Get-Item publish\MeowCast_v*.exe).FullName } else { (Get-Item publish\MeowCast_v*.exe).FullName }) $d\MeowCast.exe
-$p = Start-Process $d\MeowCast.exe -PassThru; Start-Sleep 6; $p.CloseMainWindow() | Out-Null; Start-Sleep 3; if (-not $p.HasExited) { $p.Kill() }; $p.WaitForExit()
-$cf = @(Get-ChildItem $m -File | ? { (Get-Content $_.FullName -Raw) -match '(?m)^\d+\|(True|False)\|(True|False)\|(True|False)\|(True|False)\r?$' })[0].FullName
-[IO.File]::WriteAllText($cf, ([IO.File]::ReadAllText($cf) -replace '(?m)^(\d+)\|(True|False)\|((True|False)\|(True|False)\|(True|False))', '$1|True|$3')); Say "settings in $(Split-Path $cf -Leaf)"
+$rod = '|12|102|750|45|True|True|True|True|0|0|0'; [IO.File]::WriteAllText("$m\rods.ini", ('0', "Auto$rod", "Rod 1$rod", "Rod 2$rod", "Rod 3$rod", 'False', '580', '0', 'False|2|1|False', '0|True|True|True|True', '0|True|1', '|8|700', 'False' -join "`r`n") + "`r`n")
 [IO.File]::WriteAllText("$m\updates\run.txt", ('used=600000','minutes=0','elapsed=590000','casts=9','bites=5','caught=4','failed=1','reels=5','rows=0',"game=$($g.ToInt64())",'x=200','y=420',"left=$left",'top=0','back=1' -join "`n") + "`n")
 if ($Case -eq 'reopen') { Set-Content $d\cr.on 1 }
 $p = Start-Process $d\MeowCast.exe -PassThru
