@@ -1,5 +1,5 @@
-Right-click the cat by the clock for a compact dashboard with six fishing stats and quick controls
-Select the circled i beside your latest catch to see its saved picture
-Choose Customize for catch alerts, milestones, stops, inactivity reminders and a 30-minute snooze
-The tray matches your theme and respects reduced motion. Run statistics refresh as MeowCast saves them
-Tray alerts are separate from other notifications and work while the tray icon is available
+MeowCast no longer closes Better Roblox Launcher or BetterBLOX during background startup
+The loading strip stays centered while Roblox starts. If no player or launcher starts, MeowCast retries once
+Windows is asked to open MeowCast directly. Hold Shift while opening the fishing desktop for the previous startup method
+If Windows loads the full desktop, cleanup can still close other programs there for the first two and a half minutes
+The tray has steadier transitions, grouped settings and safer end-session controls
