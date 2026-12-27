@@ -1,0 +1,29 @@
+# Keeps versions.txt, the list behind the version menu in MeowCast, up to date.
+# It runs after every release or beta, whoever publishes it, and can't hold one back.
+name: Version list
+on:
+  workflow_run:
+    workflows: [Release, Beta]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['versions.py', '.github/workflows/versions.yml']
+permissions:
+  contents: write
+concurrency: versions
+jobs:
+  list:
+    if: github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+      - run: python3 -I versions.py versions.txt
+      - run: gh release upload beta versions.txt --clobber
