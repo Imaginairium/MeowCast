@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'; $Case = "roam-$Part"
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type 'using System;using System.Text;using System.Runtime.InteropServices;public class W{[DllImport("user32.dll")]public static extern bool SetWindowPos(IntPtr h,IntPtr a,int x,int y,int w,int g,uint f);public delegate bool E(IntPtr h,IntPtr l);[DllImport("user32.dll")]public static extern bool EnumWindows(E e,IntPtr l);[DllImport("user32.dll")]public static extern bool IsWindowVisible(IntPtr h);[DllImport("user32.dll",CharSet=CharSet.Unicode)]public static extern int GetWindowText(IntPtr h,StringBuilder s,int n);public static IntPtr Find(string t){IntPtr f=IntPtr.Zero;EnumWindows((h,l)=>{var s=new StringBuilder(99);GetWindowText(h,s,99);if(IsWindowVisible(h)&&s.ToString().Contains(t)){f=h;return false;}return true;},IntPtr.Zero);return f;}[DllImport("user32.dll")]public static extern IntPtr GetForegroundWindow();[DllImport("user32.dll")]public static extern bool SetForegroundWindow(IntPtr h);[DllImport("user32.dll")]static extern int GetWindowThreadProcessId(IntPtr h,IntPtr p);[DllImport("user32.dll")]static extern bool AttachThreadInput(int a,int b,bool on);[DllImport("kernel32.dll")]static extern int GetCurrentThreadId();public static void Force(IntPtr h){int f=GetWindowThreadProcessId(GetForegroundWindow(),IntPtr.Zero),m=GetCurrentThreadId();AttachThreadInput(m,f,true);SetForegroundWindow(h);AttachThreadInput(m,f,false);}[DllImport("user32.dll")]public static extern void mouse_event(uint f,uint x,uint y,uint d,UIntPtr e);[DllImport("user32.dll")]public static extern void keybd_event(byte k,byte s,uint f,UIntPtr e);[DllImport("user32.dll")]public static extern int GetGuiResources(IntPtr p,int k);[DllImport("user32.dll")]public static extern bool SetProcessDPIAware();public static string Front(){var s=new StringBuilder(99);GetWindowText(GetForegroundWindow(),s,99);return s.ToString();}}'
 [W]::SetProcessDPIAware() | Out-Null
-New-Item -ItemType Directory "$env:LOCALAPPDATA\MeowCast" -Force | Out-Null; [IO.File]::WriteAllText("$env:LOCALAPPDATA\MeowCast\book.ini", "True|0|0|600|612")
+New-Item -ItemType Directory "$env:LOCALAPPDATA\MeowCast" -Force | Out-Null; [IO.File]::WriteAllText("$env:LOCALAPPDATA\MeowCast\book.ini", "True|0|0|600|720")
 $bad = 0; function Check($ok, $what) { if ($ok) { Write-Host "PASS  $Case  $what" } else { Write-Host "FAIL  $Case  $what"; $script:bad++ } }
 function Say($t) { Write-Host "INFO  $Case  $t" }
 function Shot($n) { $s = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object Drawing.Bitmap $s.Width, $s.Height; ([Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size); $q0 = New-Object IO.MemoryStream; $b.Save($q0, [Drawing.Imaging.ImageFormat]::Jpeg); $t = [Convert]::ToBase64String($q0.ToArray()); for ($q = 0; $q -lt $t.Length; $q += 4000) { Write-Host ("IMG g-$Case-$n " + $t.Substring($q, [Math]::Min(4000, $t.Length - $q))) } }
@@ -39,7 +39,7 @@ function Trace { Get-Content $d\keys.txt -EA 0 | % { Say "key $_" } }
 function Fresh { Remove-Item $d\keys.txt -EA 0 }
 function Kept { "$(Get-Content "$m\keep.ini" -Raw -EA 0)".Trim() }
 # The numbers of one row of the Keep page, as a picture
-function Row($i) { Start-Sleep -Milliseconds 500; $b0 = New-Object Drawing.Bitmap 180, 22; ([Drawing.Graphics]::FromImage($b0)).CopyFromScreen(260, (192 + 25 * $i), 0, 0, $b0.Size); $q0 = New-Object IO.MemoryStream; $b0.Save($q0, [Drawing.Imaging.ImageFormat]::Bmp); [Convert]::ToBase64String($q0.ToArray()) }
+function Row($i) { Start-Sleep -Milliseconds 500; $b0 = New-Object Drawing.Bitmap 180, 22; ([Drawing.Graphics]::FromImage($b0)).CopyFromScreen(260, (205 + 30 * $i), 0, 0, $b0.Size); $q0 = New-Object IO.MemoryStream; $b0.Save($q0, [Drawing.Imaging.ImageFormat]::Bmp); [Convert]::ToBase64String($q0.ToArray()) }
 function Shut { $p.CloseMainWindow() | Out-Null; if (-not $p.WaitForExit(8000)) { $p.Kill(); $p.WaitForExit() } }
 # Ten of each rarity, all of kinds caught often
 $t = "time,result,tier,name,size,cm,personal_best,big_bite,wait_ms,reel_ms,rod,kind,tag`n"; $n = 0
@@ -47,16 +47,30 @@ foreach ($r in 'Common', 'Uncommon', 'Rare', 'Epic', 'Legend', 'Mythic', 'Wonder
 [IO.File]::WriteAllText("$m\catches.csv", $t)
 Start-Process $d\RobloxPlayerBeta.exe '1000 640'; Start-Sleep 3
 Open; Press 552 130; Shot 'keep'
+if ($Part -eq 'sale') {
+function Main($x) { [W]::SetWindowPos($h, [IntPtr](-1), $x, 0, 0, 0, 1) | Out-Null; Start-Sleep -Milliseconds 500 }
+function Button { $b0 = New-Object Drawing.Bitmap 1, 1; ([Drawing.Graphics]::FromImage($b0)).CopyFromScreen((580 + 300), 106, 0, 0, $b0.Size); $b0.GetPixel(0, 0).GetBrightness() -gt 0.93 }
+function Seen($want, $secs) { for ($i = 0; $i -lt $secs * 10; $i++) { if ((Button) -eq $want) { return [int]($i / 10) }; Start-Sleep -Milliseconds 100 }; -1 }
+function Sales { "$(Get-Content "$m\sales.txt" -Raw -EA 0)".Trim() }
+Shot 'off'; Check ((Sales) -ne '1') 'selling is off on fresh settings'; Press 497 482; Check ((Sales) -ne '1') "one click leaves it off"; Press 497 482; Check ((Sales) -eq '1') 'the second click turns it on'; Shot 'on'; Press 497 482; Check ((Sales) -ne '1') 'one click turns it off'
+Set-World '30 4 0 1 31 2'; Press 358 130; Shot 'here'; Fresh; Press 497 482; Shot 'sure'; Check (@(Clicks).Count -eq 0 -and (Log) -notmatch 'sell: plan') 'one press only asks'; Press 497 482; Start-Sleep 5; Shot 'closed'; Trace; Check (@(Clicks).Count -eq 0) 'with the stall closed it clicks nothing'
+Book $away; Main 580; Press 420 300; Check (-not (Button)) 'no button with the stall closed'; Tap 69; $t = Seen $true 6; Check ($t -ge 0) "Sell here shows in the main window after $t s"; Shot 'button'
+Main 1000; Press 849 177; Main 580; $t = Seen $false 6; Check ($t -ge 0) "and goes after the stall closes ($t s)"; Press 420 300; Tap 69; $null = Seen $true 6
+$n0 = (Log).Length; Fresh; Tap 117; Start-Sleep 2; Check (-not (Button)) 'not while fishing'; Tap 117; Start-Sleep 1; Check ((Log).Substring($n0) -match 'F6 on' -and (Log).Substring($n0) -match 'F6 off') 'F6 fishes and stops as usual'
+Press 420 300; $null = Seen $true 6; Press (580 + 342) 117; Main 1000; Book 0; Shot 'page'
+foreach ($how in 'runs', 'F6', 'mouse') { Fresh; $n0 = (Log).Length; Book 0; Press 497 482; Press 497 482; Book $away; if ($how -eq 'F6') { Tap 117 } elseif ($how -eq 'mouse') { Start-Sleep -Milliseconds 200; for ($i = 0; $i -lt 12; $i++) { [W]::mouse_event(1, 9, 5, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 40 } }; Start-Sleep 14; Shot "run-$how"; $l = (Log).Substring($n0); $l -split "`n" | select -First 20 | % { Say "$how $($_.TrimEnd())" }; Say "$how clicks $(@(Clicks) -join ', ')"; Check ($l -notmatch 'F6 on') "$how`: fishing stays off"; Check ($l -notmatch 'pressed Sell|sell: sold') "$how`: nothing sold"; Check ([K]::Down() -eq '') "$how`: every key and button is up" }
+Book 0; Shot 'end'; $p.Refresh(); Check (-not $p.HasExited) 'still open'; Check (-not ((Log) -match 'unhandled|tick:|Exception')) 'no errors'; $p.Kill(); if ($bad) { exit 1 }; exit 0
+}
 if ($Part -eq 'keep') {
 # Sell or Keep
 $letters = '1', '7', '2', '3', '4', '5', '8', '6'; $names = 'Common', 'Uncommon', 'Rare', 'Epic', 'Legend', 'Mythic', 'Wonder', 'Event'
-foreach ($i in 0, 1, 2, 3, 4, 7) { $was = Row $i; Press 507 (203 + 25 * $i); $k = Kept; Check ($k.Split('|')[1].Contains($letters[$i])) "$($names[$i]) to Keep is saved ($k)"; Check ((Row $i) -ne $was) "$($names[$i]): the count changes" }
+foreach ($i in 0, 1, 2, 3, 4, 7) { $was = Row $i; Press 507 (216 + 30 * $i); $k = Kept; Check ($k.Split('|')[1].Contains($letters[$i])) "$($names[$i]) to Keep is saved ($k)"; Check ((Row $i) -ne $was) "$($names[$i]): the count changes" }
 Shot 'keepall'; $k = Kept; Check ($k -eq '1|12345678|200|1|1') "all eight are kept ($k)"
-foreach ($i in 5, 6) { $was = Row $i; $k = Kept; Press 507 (203 + 25 * $i); Check ((Kept) -eq $k) "$($names[$i]): one click changes nothing"; Press 507 (203 + 25 * $i); Check (-not (Kept).Split('|')[1].Contains($letters[$i])) "$($names[$i]): the second click does ($(Kept))"; Check ((Row $i) -ne $was) "$($names[$i]): the count changes" }
-Press 466 454; Press 466 479; Press 363 504; Shot 'keepset'; $k = Kept; Check ($k -eq '1|123467|150|0|0') "the other rules are saved ($k)"; $r5 = Row 5; $r0 = Row 0
+foreach ($i in 5, 6) { $was = Row $i; $k = Kept; Press 507 (216 + 30 * $i); Check ((Kept) -eq $k) "$($names[$i]): one click changes nothing"; Press 507 (216 + 30 * $i); Check (-not (Kept).Split('|')[1].Contains($letters[$i])) "$($names[$i]): the second click does ($(Kept))"; Check ((Row $i) -ne $was) "$($names[$i]): the count changes" }
+Press 540 558; Press 540 588; Press 363 620; Shot 'keepset'; $k = Kept; Check ($k -eq '1|123467|150|0|0') "the other rules are saved ($k)"; $r5 = Row 5; $r0 = Row 0
 Shut; Open; Press 552 130; Shot 'keepagain'; Check ((Kept) -eq $k -and (Row 5) -eq $r5 -and (Row 0) -eq $r0) 'all of it is the same after a restart'
-foreach ($i in 0, 1, 2, 3, 4, 7) { $was = Row $i; Press 507 (203 + 25 * $i); Check ((Row $i) -ne $was -and -not (Kept).Split('|')[1].Contains($letters[$i])) "$($names[$i]) back to Sell" }
-Press 507 328; Press 507 353; Press 466 454; Press 466 479; Press 443 504; Check ((Kept) -eq '1|58|200|1|1') "as it began ($(Kept))"
+foreach ($i in 0, 1, 2, 3, 4, 7) { $was = Row $i; Press 507 (216 + 30 * $i); Check ((Row $i) -ne $was -and -not (Kept).Split('|')[1].Contains($letters[$i])) "$($names[$i]) back to Sell" }
+Press 507 366; Press 507 396; Press 540 558; Press 540 588; Press 443 620; Check ((Kept) -eq '1|58|200|1|1') "as it began ($(Kept))"
 # Training off, nothing set up: F6 fishes as before
 Press 421 130; Book $away; Set-World '11 8 0 1 31 2'; Press 300 300; Fresh; Tap 117; $t = Fishes 10; Check ($t -ge 0 -and $t -lt 5) "training off, nothing set up: F6 fishes after $t s"; Start-Sleep 3; Tap 117; Until 'F6 off' 5 'and F6 stops it'; Start-Sleep 1; Check (@(Keys | ? { $_ -match '[+-](87|65|83|68|69|84|37|39)$' }).Count -eq 0 -and (Count 'walk: ') -eq 0) 'no walking, no turning'
 }
