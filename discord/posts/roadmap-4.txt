@@ -1,0 +1,6 @@
+MeowCast roadmap, updated
+**In the 12.26 betas now:** the Catch book tab, the version menu, Sell here, notifications you can drag, a tidier Options page, background fishing you can hide completely, and a right-click menu on the cat by the clock.
+
+**Being worked on:** beta 11, with the "Check rod in slot 1" fix. The repeated casts after a level-up get fixed there or in the next beta.
+
+Everything planned is in the picture, in order. The ideas at the bottom aren't promised. React with 1️⃣ to 8️⃣ on this post for the ones you'd use most.
