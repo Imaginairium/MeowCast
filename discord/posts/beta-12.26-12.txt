@@ -1,0 +1,11 @@
+MeowCast 12.26 beta 12
+**A bigger menu on the cat by the clock:** right-click it and press **Customize**. Set the timer, pick what to keep, see your goal, and choose a pop-up, a sound or a phone alert for each event.
+
+**Fishing in the background:**
+- A controller you use in another game no longer reaches Roblox in there. Windows asks for permission once for a plugged-in controller.
+- Your own startup programs are paused while it signs in, and switched back on after.
+- The mouse goes back to the water when you leave its picture.
+
+**Good to know:** the controller fix has only been tested with a PlayStation-style controller. Please try yours and say if Roblox still reacts.
+
+This is a test version: turn on **Options > Updates > Beta updates**, then press the update button.
