@@ -1,6 +1,5 @@
-Sell here: open a stall, choose Sell or Keep for each rarity, and MeowCast sells those fish for you. F6 or moving the mouse stops it before the sale
-Selling by itself when the bag is full is off until you turn it on under Catch book, Bag, Auto-sell
-Mythic and Wonder start on Keep. Hearted and "Something huge" fish always stay, and so does any fish it can't read for sure
-Press Move to drag notifications anywhere, and each monitor remembers its spot
-Options is now one clear list, and Precision cast and Auto-equip rod are under Fishing
-Selling has never run in the live game. For the first try, put only Common on Sell and watch it
+Fish in the background, an early test: Roblox and MeowCast run on a second Windows desktop with its own mouse, so yours stays free
+It is off until you open it under Options, Fish in the background. It has not run with the real Roblox yet, and it may not work on Windows Home
+Close Roblox first, then sign in to Windows and to Roblox there once. End closes it and brings MeowCast back
+It turns on one Windows setting, after asking you. "Turn off in Windows" on its first page undoes it, and so does going back to an older version from the Updates page
+Updates wait while it is open
