@@ -11,7 +11,7 @@ foreach ($c in @('installed', "$env:LOCALAPPDATA\Programs\MeowCast\MeowCast.exe"
   Get-Process MeowCast -EA 0 | Stop-Process -Force; Start-Sleep 1; Remove-Item $data -Recurse -Force -EA 0
   (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 1
   $p = Start-Process $c[1] -PassThru; for ($i = 0; $i -lt 90 -and $p.MainWindowHandle -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 500; $p.Refresh() }; Start-Sleep 5; $p.Refresh(); [W]::SetWindowPos($p.MainWindowHandle, [IntPtr](-1), 100, 0, 0, 0, 1) | Out-Null; Start-Sleep 1
-  $n = "sv$env:N-$($c[0])"; Snap "$n-0"; $before = Get-Date; Click 368 200; Snap "$n-1"; Click 394 377 2500; Snap "$n-2"; $p.Kill(); $p.WaitForExit()
+  $n = "sv$env:N-$($c[0])"; Snap "$n-0"; $before = Get-Date; Click 368 200; Snap "$n-1"; Click 364 288 2500; Snap "$n-2"; $p.Kill(); $p.WaitForExit()
   $new = @(Get-ChildItem $data -File | ? { $_.LastWriteTime -ge $before -and $_.Name -ne 'meowcast.log' }); $new | % { Write-Host "INFO  save  $($c[0]) wrote $($_.Name), $($_.Length) bytes" }
   $ok = $new.Count -gt 0; foreach ($f in $new) { $b = [IO.File]::ReadAllBytes($f.FullName); if ($b.Length -eq 0 -or $b -contains 0) { $ok = $false } }; Check $ok "$($c[0]): dark mode is on the disk right after the click"
   $keep = @{}; $new | % { $keep[$_.Name] = [IO.File]::ReadAllText($_.FullName) }

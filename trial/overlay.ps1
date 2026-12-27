@@ -30,8 +30,8 @@ function Shut { if (-not $p.HasExited) { $p.CloseMainWindow() | Out-Null; if (-n
 function Open { Remove-Item "$m\meowcast.log" -EA 0; $script:p = Start-Process $d\MeowCast.exe -PassThru; for ($i = 0; $i -lt 60 -and (Main) -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 500 }; Start-Sleep 4; [W]::SetWindowPos((Main), [IntPtr](-1), 580, 0, 0, 0, 1) | Out-Null; Start-Sleep 1 }
 function At($x, $y) { Press (580 + $x) $y }
 # The Options page: every button, the timer list, the overlay's own row
-Open; At 372 200; Shot 'options'; $n = 0; foreach ($x in 65, 128, 193, 264, 351) { $n++; At $x 525; Shot "button$n"; At 70 249 }; At 347 302; Shot 'live'; At 70 249; At 300 255; Shot 'timer'; [Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1
-At 357 400; Shot 'tray'; Shut; Say "settings $((Get-ChildItem $m -File | % Name) -join ' ')"
+Open; At 372 200; Shot 'options'; $n = 0; foreach ($y in 333, 365, 397, 429, 461, 493, 525) { $n++; At 100 $y; Shot "button$n"; At 70 249 }; At 100 397; Shot 'live'; At 70 249; At 340 252; Shot 'timer'; [Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep 1
+At 364 288; Shot 'tray'; Shut; Say "settings $((Get-ChildItem $m -File | % Name) -join ' ')"
 Start-Process $d\RobloxPlayerBeta.exe '570 700'; for ($i = 0; $i -lt 40 -and ($g = [O]::Exact('Fake game', $true)) -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 250 }
 function Run { Remove-Item "$m\meowcast.log" -EA 0; [IO.File]::WriteAllText("$m\updates\run.txt", ('used=600000','minutes=0','elapsed=590000','casts=9','bites=5','caught=4','failed=1','reels=5','rows=0',"game=$($g.ToInt64())",'x=200','y=420','left=580','top=0','back=1' -join "`n") + "`n"); Set-Content $d\meter.on 1; Press 200 420; $script:p = Start-Process $d\MeowCast.exe -PassThru; Until 'fishing on after' 30 'a run is going' }
 # For three seconds: where it is, what is under the cursor there, and who has the front

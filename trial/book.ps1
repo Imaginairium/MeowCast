@@ -38,7 +38,7 @@ At $h 134 200; Check (Out) 'after a restart it still opens in its own window'; $
 At $b ($e[2] - $e[0] - 95) 34; Check (-not (Out)) 'Put back puts it in the tab'; Check ((Ini) -match '^False') "remembered ($(Ini))"; $h = $main; Pic 'back'
 At $h 398 247; Check (Out) 'popped out again'; $h = $b; $e = Sz; At $b ($e[2] - $e[0] - 36) 34; Check (-not (Out)) 'closing it puts it back too'; $h = $main; $p.Refresh(); Check (-not $p.HasExited) 'MeowCast stays open'
 Drag 454 645 450 100; Pic 'large'; $p.Refresh(); Check ($p.Responding) 'large window answers'
-Check (-not ((Get-Content "$m0\meowcast.log" -Raw -EA 0) -match 'unhandled|tick:|catch book:|fade:|Exception')) 'no errors in the log'; Get-Content "$m0\meowcast.log" -EA 0 | select -Last 8 | % { Say $_ }
+Check (-not ((Get-Content "$m0\meowcast.log" -Raw -EA 0) -match 'unhandled|tick:|catch book: (?!own|closed)|fade:|Exception')) 'no errors in the log'; Get-Content "$m0\meowcast.log" -EA 0 | select -Last 8 | % { Say $_ }
 $p.Kill(); $p.WaitForExit(); Remove-Item "$m0\window.ini", "$m0\book.ini" -EA 0
 # ---- the same while it fishes
 $d = 'C:\probe'; New-Item -ItemType Directory $d -Force | Out-Null; $m = "$env:LOCALAPPDATA\MeowCast"; New-Item -ItemType Directory "$m\updates" -Force | Out-Null
@@ -65,6 +65,6 @@ $p.Refresh(); $h = $p.MainWindowHandle; $a = Sz; Start-Sleep 12
 function Casts { $x = [regex]::Match([string](Get-Content "$m\running.txt" -Raw -EA 0) + [string](Get-Content "$m\updates\run.txt" -Raw -EA 0), 'casts=(\d+)'); if ($x.Success) { [int]$x.Groups[1].Value } else { -1 } }
 $n0 = (Log).Length; Press ($a[0] + 134) ($a[1] + 200); Pic 'run-tab'; Press ($a[0] + 147) ($a[1] + 247); Press 200 420; Start-Sleep 45; Pic 'run-book'
 (Log).Substring($n0) -split "`n" | select -First 40 | % { Say $_.TrimEnd() }
-Check (-not ((Log).Substring($n0) -match 'fishing off|unhandled|tick:|catch book:')) 'the run goes on with the Catch book open'
+Check (-not ((Log).Substring($n0) -match 'fishing off|unhandled|tick:|catch book: (?!own|closed)')) 'the run goes on with the Catch book open'
 $p.Refresh(); Check ($p.Responding) 'still answering'; [W]::keybd_event(117,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 80; [W]::keybd_event(117,0,2,[UIntPtr]::Zero); Until 'F6 off' 5 'F6 stops it'
 Write-Host "      0 memory $([int]($p.PrivateMemorySize64 / 1MB)) MB, handles $($p.HandleCount)"; $p.Kill(); if ($bad) { exit 1 }

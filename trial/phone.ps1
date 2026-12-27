@@ -28,7 +28,7 @@ function Shut { if (-not $p.HasExited) { $p.CloseMainWindow() | Out-Null; if (-n
 function Win($x) { for ($i = 0; $i -lt 60 -and ($script:h = [W]::Find('MeowCast')) -eq [IntPtr]::Zero; $i++) { Start-Sleep -Milliseconds 500 }; Start-Sleep 4; [W]::SetWindowPos($h, [IntPtr](-1), $x, 0, 0, 0, 1) | Out-Null; Start-Sleep 1 }
 function Open { Remove-Item "$m\meowcast.log" -EA 0; $script:p = Start-Process $d\MeowCast.exe -PassThru; Win 580 }
 function At($x, $y) { Press (580 + $x) $y }
-function Page { At 372 200; At 128 521 }
+function Page { At 372 200; At 100 429 }
 function Typed($k) { At 155 431; Start-Sleep 1; $script:w0 = [W]::Find('Pair with your phone server'); if ($w0 -eq [IntPtr]::Zero) { Check $false 'the box opens'; return }; $r = New-Object 'int[]' 4; [G]::GetWindowRect($w0, $r) | Out-Null
   Press ($r[0] + 120) ($r[1] + 31 + 50); [Windows.Forms.SendKeys]::SendWait('^a{DEL}localhost:8420'); Start-Sleep -Milliseconds 300; if (-not $script:seen) { Shot 'box'; $script:seen = 1 }; [Windows.Forms.SendKeys]::SendWait('{TAB}'); [Windows.Forms.SendKeys]::SendWait($k); [Windows.Forms.SendKeys]::SendWait('{ENTER}'); Start-Sleep 4 }
 Add-Type 'using System;using System.Runtime.InteropServices;public class G{[DllImport("user32.dll")]public static extern bool GetWindowRect(IntPtr h,int[] r);[DllImport("user32.dll")]public static extern bool ShowWindow(IntPtr h,int n);}'

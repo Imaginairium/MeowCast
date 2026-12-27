@@ -15,12 +15,12 @@ function Snap($n) { $b = New-Object Drawing.Bitmap 800, 740; ([Drawing.Graphics]
 function Find($y, $from, $to) { for ($x = $from; $x -le $to; $x += 5) { Go $x $y; Start-Sleep -Milliseconds 420; if (Up) { return $x } }; return -1 }
 Go 268 200; Press; Go 90 280; Start-Sleep 1.5; Ok (-not (Up)) 'nothing over a coat'; Snap 't1-coats'
 Go 215 200; Start-Sleep 1.5; Ok (-not (Up)) 'nothing over a tab'; Press; Start-Sleep 1
-$front = [T]::GetForegroundWindow(); Go 60 305; Start-Sleep 1.5; Ok (-not (Up)) 'nothing over a name'; Go 330 305; Start-Sleep 1.5; Ok (-not (Up)) 'nothing over a button'
-$x1 = Find 305 100 175; Ok ($x1 -gt 0) "opens on the i of Release lead, at $x1"; Start-Sleep -Milliseconds 400; Snap 't2-lead'; Ok ($front -eq [T]::GetForegroundWindow()) 'the window in front did not change'
+$front = [T]::GetForegroundWindow(); Go 60 301; Start-Sleep 1.5; Ok (-not (Up)) 'nothing over a name'; Go 330 301; Start-Sleep 1.5; Ok (-not (Up)) 'nothing over a button'
+$x1 = Find 301 100 175; Ok ($x1 -gt 0) "opens on the i of Release lead, at $x1"; Start-Sleep -Milliseconds 400; Snap 't2-lead'; Ok ($front -eq [T]::GetForegroundWindow()) 'the window in front did not change'
 Go 600 400; Start-Sleep 1; Ok (-not (Up)) 'closes on leaving'
-$x2 = Find 351 110 185; Ok ($x2 -gt 0) "opens on the i of Reel prediction, at $x2"
-$x3 = Find 507 100 165; Ok ($x3 -gt 0) "opens on the i of Adaptive cast, at $x3"; $before = Get-Content "$data\rods.ini" -EA 0; Press; Ok (Up) 'a press on the i keeps it open'; Ok ("$before" -eq "$(Get-Content "$data\rods.ini" -EA 0)") 'and leaves the switch alone'; Snap 't3-adaptive'
-Go 372 200; Press; Start-Sleep 1; $x4 = Find 457 190 290; Ok ($x4 -gt 0) "opens on the i of Precision cast, at $x4"; Snap 't4-precision'
-$p.Refresh(); $g0 = $p.HandleCount; for ($i = 0; $i -lt 40; $i++) { Go $x4 (457 - 33 * ($i % 2)); Start-Sleep -Milliseconds 400 }; $p.Refresh(); Write-Host "      0 handles $g0 then $($p.HandleCount), memory $([int]($p.PrivateMemorySize64 / 1MB)) MB"
+$x2 = Find 343 110 185; Ok ($x2 -gt 0) "opens on the i of Reel prediction, at $x2"
+$x3 = Find 478 100 165; Ok ($x3 -gt 0) "opens on the i of Adaptive cast, at $x3"; $before = Get-Content "$data\rods.ini" -EA 0; Press; Ok (Up) 'a press on the i keeps it open'; Ok ("$before" -eq "$(Get-Content "$data\rods.ini" -EA 0)") 'and leaves the switch alone'; Snap 't3-adaptive'
+$x4 = Find 478 290 360; Ok ($x4 -gt 0) "opens on the i of Precision cast, at $x4"; Snap 't4-precision'
+$p.Refresh(); $g0 = $p.HandleCount; for ($i = 0; $i -lt 40; $i++) { Go $x4 (478 + 40 * ($i % 2)); Start-Sleep -Milliseconds 400 }; $p.Refresh(); Write-Host "      0 handles $g0 then $($p.HandleCount), memory $([int]($p.PrivateMemorySize64 / 1MB)) MB"
 Ok (-not $p.HasExited) 'still running'; $l = @(Get-Content "$data\meowcast.log" -EA 0 | ? { $_ -match 'tip|tick:|unhandled' }); Ok ($l.Count -eq 0) "no errors in the log $l"
 $p.Kill()
