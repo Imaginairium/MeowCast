@@ -14,7 +14,7 @@ function Snap($n) { $b = New-Object Drawing.Bitmap 800, 740; ([Drawing.Graphics]
 # the names are as wide as this PC's font makes them, so look for each "i" along its line
 function Find($y, $from, $to) { for ($x = $from; $x -le $to; $x += 5) { Go $x $y; Start-Sleep -Milliseconds 420; if (Up) { return $x } }; return -1 }
 Go 268 200; Press; Go 90 280; Start-Sleep 1.5; Ok (-not (Up)) 'nothing over a coat'; Snap 't1-coats'
-Go 150 200; Start-Sleep 1.5; Ok (-not (Up)) 'nothing over a tab'; Press; Start-Sleep 1
+Go 215 200; Start-Sleep 1.5; Ok (-not (Up)) 'nothing over a tab'; Press; Start-Sleep 1
 $front = [T]::GetForegroundWindow(); Go 60 305; Start-Sleep 1.5; Ok (-not (Up)) 'nothing over a name'; Go 330 305; Start-Sleep 1.5; Ok (-not (Up)) 'nothing over a button'
 $x1 = Find 305 100 175; Ok ($x1 -gt 0) "opens on the i of Release lead, at $x1"; Start-Sleep -Milliseconds 400; Snap 't2-lead'; Ok ($front -eq [T]::GetForegroundWindow()) 'the window in front did not change'
 Go 600 400; Start-Sleep 1; Ok (-not (Up)) 'closes on leaving'
