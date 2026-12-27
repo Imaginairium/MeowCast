@@ -1,0 +1,10 @@
+MeowCast 12.26 beta 11
+**A small menu on the cat by the clock:** when MeowCast is hidden there, right-click the cat to see your run, stop it, or choose your alerts without opening the window.
+
+**Fixed:**
+- MeowCast could stop with "Check rod in slot 1" while a catch card was still open.
+- After a level-up, good casts were thrown away and cast again.
+
+**Also:** background fishing leaves Better Roblox Launcher and BetterBLOX alone.
+
+This is a test version: turn on **Options > Updates > Beta updates**, then press the update button.
