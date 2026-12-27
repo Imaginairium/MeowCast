@@ -1,5 +1,5 @@
-Fishing in the background can now be hidden completely: press Hide, and fishing goes on. The cat by the clock brings it back
-Your startup programs don't stay open in there anymore. For about two and a half minutes after opening, MeowCast closes any program on the second desktop that isn't Roblox, MeowCast or part of Windows. Your main desktop isn't touched
-A small bar shows while it opens, and Roblox fills the window
-The virtual PC is gone, because Roblox closes itself in there. If you added it, press Remove under Options, Fish in the background
-Still experimental, and off until you open it
+Right-click the cat by the clock for a compact dashboard with six fishing stats and quick controls
+Select the circled i beside your latest catch to see its saved picture
+Choose Customize for catch alerts, milestones, stops, inactivity reminders and a 30-minute snooze
+The tray matches your theme and respects reduced motion. Run statistics refresh as MeowCast saves them
+Tray alerts are separate from other notifications and work while the tray icon is available
