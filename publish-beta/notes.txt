@@ -1,6 +1,4 @@
-A small cat menu by the clock: see the run, pause it and pick your alerts without opening the window
-Fixed: MeowCast could stop with "Check rod in slot 1" while a catch card was open
-Fixed: good casts were thrown away while the "Level up" strip covered the power bar
-Alerts can no longer get in the way of what MeowCast sees, and skipping fish no longer counts as "nothing caught"
-Background fishing opens MeowCast directly and leaves Better Roblox Launcher and BetterBLOX alone
-Lighter: nothing is drawn while the window is hidden
+Bigger cat menu by the clock: set the timer, pick what to keep, see your goal, and choose a pop-up, sound or phone alert for each event
+Background fishing no longer reacts to a controller you use in another game. Windows asks for permission once for a plugged-in controller
+Your own startup programs are paused while the background desktop signs in, and switched back on after
+The mouse goes back to the water in the background when you leave its picture
