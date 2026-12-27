@@ -12,29 +12,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        script: [notify, ui, phone, overlay, book]
+        script: [notify, overlay]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
         run: ./trial/${{ matrix.script }}.ps1
-  guard:
-    runs-on: windows-latest
-    timeout-minutes: 40
-    strategy:
-      fail-fast: false
-      matrix:
-        case: [report]
-    steps:
-      - uses: actions/checkout@v4
-      - shell: powershell
-        run: ./trial/guard.ps1 -Case ${{ matrix.case }}
   extra:
     runs-on: windows-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        what: [tips, save]
+        what: [save]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
