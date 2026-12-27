@@ -1,4 +1,1 @@
-Bigger cat menu by the clock: set the timer, pick what to keep, see your goal, and choose a pop-up, sound or phone alert for each event
-Background fishing no longer reacts to a controller you use in another game. Windows asks for permission once for a plugged-in controller
-Your own startup programs are paused while the background desktop signs in, and switched back on after
-The mouse goes back to the water in the background when you leave its picture
+Open MeowCast's own window while it fishes in the background: press MeowCast in the cat menu by the clock. The run goes on while you look around or change settings
