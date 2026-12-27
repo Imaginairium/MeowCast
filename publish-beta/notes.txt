@@ -1,3 +1,6 @@
-Drag any edge or corner to resize MeowCast
-Bigger windows show your latest catches, goals and settings side by side. Small ones keep just the live line and fish count
-Early test version: the resizing hasn't been tried on Windows yet
+Wider windows now show session goals, recent catches, longest fish by species and a chart of the last 20 measured fish.
+See fish per hour, average reel time and the longest catch in the wide status bar.
+Fishing, Appearance and Options use spare room for session stats and scale up on larger displays.
+Smoother resizing, corrected tab highlights with reduced motion, and better click targets during layout changes.
+Improve can send reports to the Claude, ChatGPT or shared GitHub inbox. Automatic reports still go to Claude.
+Updated charm recognition and rarity filtering. This beta was tested with recordings, not live gameplay.
