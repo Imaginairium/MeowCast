@@ -1,5 +1,5 @@
-Fish in the background, an early test: Roblox and MeowCast run on a second Windows desktop with its own mouse, so yours stays free
-It is off until you open it under Options, Fish in the background. It has not run with the real Roblox yet, and it may not work on Windows Home
-Close Roblox first, then sign in to Windows and to Roblox there once. End closes it and brings MeowCast back
-It turns on one Windows setting, after asking you. "Turn off in Windows" on its first page undoes it, and so does going back to an older version from the Updates page
-Updates wait while it is open
+Fish in the background now has a virtual PC, a small separate Windows with its own mouse. It is experimental and off until you open it under Options, Fish in the background
+It needs Windows Pro, permission from you and one restart. You sign in to Roblox each time, because everything in there is wiped when it closes
+It may not work: the real Roblox closed right after opening on a virtual test machine, and Windows' own virtual PC has not been tried yet
+"Turn off" on that page removes the virtual PC from Windows. Do that before going back to an older version. Going back also starts the removal, after asking you
+The second desktop from beta 5 is still there
