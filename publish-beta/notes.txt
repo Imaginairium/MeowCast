@@ -1,2 +1,3 @@
-One Training mode switch under Catch book > Bag > Auto-sell > Spots: just play, and it learns your walk to a stall, the way after the travel menu, and sales you make by hand
-It never presses anything while it watches, and F6 still only starts and stops fishing. It hasn't been tried in the live game yet
+Fixes for fishing in the background: MeowCast's own window answers much faster, and it comes back after you minimize it
+A minimized Roblox comes back by itself, and the new Windows button shows what else is open in there
+Finds BetterBLOX, Bloxstrap, Fishstrap or Roblox on your PC when Windows' Roblox link is missing
