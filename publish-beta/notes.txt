@@ -1,3 +1,4 @@
-Fixes for fishing in the background: MeowCast's own window answers much faster, and it comes back after you minimize it
-A minimized Roblox comes back by itself, and the new Windows button shows what else is open in there
-Finds BetterBLOX, Bloxstrap, Fishstrap or Roblox on your PC when Windows' Roblox link is missing
+The pop-out dashboard reuses the last frame for live banner updates during background fishing.
+Repeated missing-rod retries now pause longer until progress resumes.
+Catch history corrections use less work on long histories.
+Fixed rod profile clicks between buttons and an edge case in dashboard tooltips.
