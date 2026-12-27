@@ -31,7 +31,7 @@ switch ($Case) {
     Start-Sleep 11; Shot 'next'; $w = Popup 'Some popup'; Start-Sleep 7; Shot 'click'; $w.Kill(); Start-Sleep 1
     function Click($x, $y) { [Windows.Forms.Cursor]::Position = New-Object Drawing.Point (580 + $x), $y; Start-Sleep -Milliseconds 150; [W]::mouse_event(2,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 70; [W]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Start-Sleep -Milliseconds 1300 }
     Click 372 200; Click 264 521; Shot 'improve'; Click 90 360; Start-Sleep 4
-    $z = Get-ChildItem ([Environment]::GetFolderPath('Desktop')) -Filter 'MeowCast report*' | select -First 1; Check ($null -ne $z) "report saved ($($z.Name))"
+    $z = Get-ChildItem ([Environment]::GetFolderPath('Desktop')) -Filter 'MeowCast*.zip' | select -First 1; Check ($null -ne $z) "report saved ($($z.Name))"
     Add-Type -AssemblyName System.IO.Compression.FileSystem; $a = [IO.Compression.ZipFile]::OpenRead($z.FullName); $r = New-Object IO.StreamReader ($a.Entries | ? Name -eq 'report.txt').Open(); $t = $r.ReadToEnd(); $a.Dispose()
     $i = $t.IndexOf('PC started'); Check ($i -ge 0) 'has a PC started line'; if ($i -ge 0) { $t.Substring($i, [Math]::Min(1500, $t.Length - $i)) -split "`n" | select -First 14 | % { Say $_.TrimEnd() } }; Check (-not ($t -match 'not readable')) 'Windows log was readable' 
     $e = @(Get-WinEvent -FilterHashtable @{LogName='System'; Id=41,42,107,1001,1074,4101,6005,6006,6008; StartTime=(Get-Date).AddHours(-24)} -EA 0); Say "Windows itself has $($e.Count) such entries"; $e | select -First 12 | % { Say "  $($_.TimeCreated.ToString('yyyy-MM-dd HH:mm:ss')) $($_.Id) $($_.ProviderName)" } }

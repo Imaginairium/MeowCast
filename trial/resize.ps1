@@ -26,7 +26,7 @@ Drag ($a[2] - 2) 300 440 0; $b = Sz; Check (Near ($b[2] - $b[0]) ($w0 + 440)) "r
 foreach ($tab in @(243, 'fishing'), @(342, 'looks'), @(440, 'options')) { Press ($b[0] + $tab[0]) ($b[1] + 35); Pic $tab[1] }; Press ($b[0] + 9 + 198) ($b[1] + 35)
 Drag ($b[2] - 5) ($b[3] - 5) (-700) (-500); $c = Sz; Check (($c[2] - $c[0]) -ge 310 -and ($c[2] - $c[0]) -le 345 -and ($c[3] - $c[1]) -ge 205 -and ($c[3] - $c[1]) -le 240) "corner stops at the smallest size: $($c[2] - $c[0]) x $($c[3] - $c[1])"; Pic 'small'
 Drag ($c[2] - 5) ($c[3] - 5) 480 400; $e = Sz; Say "corner out: $($e[2] - $e[0]) x $($e[3] - $e[1])"; Pic 'out'
-[Z]::SetWindowPos($h, [IntPtr]::Zero, 150, 10, 0, 0, 5) | Out-Null; Start-Sleep 1; $e = R
+[Z]::SetWindowPos($h, [IntPtr]::Zero, 150, 10, 0, 0, 5) | Out-Null; Start-Sleep 1; $e = Sz
 Drag ($e[0] + 2) 300 (-100) 0; $f = Sz; Check ((Near ($e[0] - $f[0]) 100) -and $f[2] -eq $e[2]) "left edge moves, right edge stays ($($e[0]) to $($f[0]), $($e[2]) to $($f[2]))"
 Drag ($f[0] + 300) ($f[1] + 8) 40 20; $g1 = Sz; Check (($g1[2] - $g1[0]) -eq ($f[2] - $f[0]) -and (Near ($g1[0] - $f[0]) 40)) "the title still moves the window ($($f[0]) to $($g1[0]))"
 function Twice($x, $y) { To $x $y; Start-Sleep -Milliseconds 200; Dn; Up; Start-Sleep -Milliseconds 90; Dn; Up; Start-Sleep -Milliseconds 1100 }
