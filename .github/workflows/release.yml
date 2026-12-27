@@ -1,5 +1,11 @@
 name: Release
 on:
+  push:
+    branches: [trial]
+    paths: ['trial/**']
+permissions:
+  contents: read
+jobs:
   pages:
     runs-on: windows-latest
     timeout-minutes: 15
