@@ -1,0 +1,10 @@
+MeowCast 12.26 beta 3
+**Catch book tab:** your catches, goals, bag and filters are now a tab in the main window. Pop it out into its own window, resize it, and put it back with one button.
+**Version menu:** go back to any normal version since 12.24, or any beta since 12.25 beta 7, under **Options > Updates**. Your catches always stay.
+**Resizable window:** drag any edge or corner of MeowCast.
+
+**Fixed:** beta 2 could miss bites on slower PCs, so update if you have it.
+
+**Please try:** fish for a while with the Catch book open, then pop it out and put it back. This version hasn't fished in the live game yet. The catches in the picture are made up.
+
+This is a test version: turn on **Options > Updates > Beta updates**, then press the update button.
