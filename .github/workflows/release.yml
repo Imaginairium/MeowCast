@@ -12,8 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        script: [tray, notify, ui]
+        script: [real]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
-        run: ./trial/${{ matrix.script }}.ps1
+        run: ./trial/${{ matrix.script }}.ps1 -Case portable
