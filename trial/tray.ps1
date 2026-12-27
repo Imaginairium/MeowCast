@@ -55,9 +55,10 @@ Check (Right) 'a right click on the cat opens the menu'; Pic 'menu'
 [W]::keybd_event(27, 0, 0, [UIntPtr]::Zero); [W]::keybd_event(27, 0, 2, [UIntPtr]::Zero); Start-Sleep 1; Check (-not (Menu)) 'Esc closes it'
 Check (Right) 'and it opens again'; Press 1000 650; Check (-not (Menu)) 'a click elsewhere closes it'
 Check (Test-Path "$m\running.txt") 'looking at the menu never stops the run'
-$null = Right; Tap 283 29; Pic 'customize'; Tap 200 160; Check ((Prefs) -match '^1\|1\|0\|') "a switch is saved ($(Prefs))"; Tap 200 160; Check ((Prefs) -match '^1\|1\|1\|') "and back ($(Prefs))"
-Tap 176 380; $alert = [T]::Of($p.Id, 300, 320, 85, 100); Pic 'alert'; Check ($null -ne $alert) 'the preview alert shows'
-$null = [T]::Of($p.Id, 1, 2, 1, 2); if (-not (Menu)) { $null = Right } else { Tap 53 30 }; $k = (Log).Length; Tap 258 367; Start-Sleep 2; Check (-not (Test-Path "$m\running.txt")) 'Stop fishing in the menu stops the run'
+$null = Right; Tap 283 29; Pic 'customize'; Tap 200 134; Pic 'timer'; Tap 60 170; Start-Sleep 1; Check ((Log) -match 'menu: timer=60' -and [string](Get-Content "$m\rods.ini" -Raw) -match '(?m)^60\|True') 'the timer is set from the menu and saved'; Tap 200 134; Tap 60 82; Start-Sleep 1; Check ([string](Get-Content "$m\rods.ini" -Raw) -match '(?m)^0\|True\|') 'and off again'
+Press 1000 650; $null = Right; Tap 283 29; Tap 176 73; Pic 'alerts'; Tap 219 324; Check ((Prefs) -match '^1\|1\|1\|1\|') "a pop-up is switched on ($(Prefs))"; Tap 219 324; Check ((Prefs) -match '^1\|1\|1\|0\|') "and off ($(Prefs))"
+Tap 176 400; $alert = [T]::Of($p.Id, 348, 356, 80, 88); Pic 'alert'; Check ($null -ne $alert) 'the preview alert shows'
+Press 1000 650; $null = Right; $k = (Log).Length; Tap 258 367; Start-Sleep 2; Check (-not (Test-Path "$m\running.txt")) 'Stop fishing in the menu stops the run'
 Start-Sleep 3; Give $g; $front = [W]::Front(); Start-Sleep 4; Check ([W]::Front() -eq $front) "nothing takes the keyboard ($([W]::Front()))"; Pic 'stopped'
 Check (Right) 'the menu opens after the stop'; Pic 'menu-stopped'; Tap 92 367; Start-Sleep 1; $p.Refresh(); Check ([T]::IsWindowVisible($h)) 'Show app brings the window back'; $now = Count2 (Sz); Pic 'back'; Check ($now -gt $full * 0.6) "fully drawn ($now colors, $full before)"
 for ($i = 0; $i -lt 4; $i++) { [T]::ShowWindow($h, 6) | Out-Null; Start-Sleep 2; $null = [T]::Poke($p.Id, 0x203); Start-Sleep 2; if (-not [T]::IsWindowVisible($h)) { $null = Right; Tap 92 367 }; $c = Count2 (Sz); if ($c -lt $full * 0.6) { Check $false "round ${i}: only $c colors" } }; Check $true 'four more rounds of hiding and showing'
