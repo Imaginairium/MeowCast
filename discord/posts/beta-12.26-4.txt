@@ -1,0 +1,9 @@
+MeowCast 12.26 beta 4
+**Sell here:** open a stall, press **Sell here** in the main window, and pick Sell or Keep for each rarity. Press it again to start. F6 or moving the mouse stops it before anything is sold.
+**What stays:** Mythic and Wonder start on Keep. Hearted and "Something huge" fish always stay, and so does any fish it can't read for sure.
+**Notifications:** press **Move** to drag them anywhere.
+**Options** is now one clear list.
+
+**Please try:** selling has never run in the live game yet, so put only Common on Sell the first time and watch it. A sale can't be undone. Selling by itself stays off until you turn it on. The catches in the picture are made up.
+
+This is a test version: turn on **Options > Updates > Beta updates**, then press the update button.
