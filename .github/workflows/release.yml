@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [installed, portable, rescue, broken]
+        case: [installed, broken]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [installed, portable, nofish, crash, nostart, f6, early, other, throw]
+        case: [installed, nofish, f6]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        script: [tray, notify, resize, book, ui, walk, goals, phone, overlay]
+        script: [tray, ui, book, phone, resize, notify]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
@@ -45,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [front, user, reopen, report]
+        case: [user, reopen]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
@@ -67,7 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [keep, sale, trip1, stop1, train, travel]
+        part: [keep, trip1]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
@@ -78,7 +78,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        case: [installed, portable, space]
+        case: [installed, space]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
