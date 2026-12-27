@@ -1,4 +1,3 @@
-See your fishing right on the game: a new overlay in three styles, also while MeowCast is minimized
-Follow your run from your phone, with your own small server (Options > Phone)
-Set fishing goals: pick a fish, a material or a rarity, and how many you want
-Auto-sell practice: finds the stall and walks there and back. It can't sell anything yet
+Counts and reads catches made while the colors of a new level cover the screen
+Fills in fish lengths that were missed or misread
+Knows three fish from the marsh
