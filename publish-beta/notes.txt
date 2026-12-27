@@ -1,5 +1,6 @@
-MeowCast no longer closes Better Roblox Launcher or BetterBLOX during background startup
-The loading strip stays centered while Roblox starts. If no player or launcher starts, MeowCast retries once
-Windows is asked to open MeowCast directly. Hold Shift while opening the fishing desktop for the previous startup method
-If Windows loads the full desktop, cleanup can still close other programs there for the first two and a half minutes
-The tray has steadier transitions, grouped settings and safer end-session controls
+A small cat menu by the clock: see the run, pause it and pick your alerts without opening the window
+Fixed: MeowCast could stop with "Check rod in slot 1" while a catch card was open
+Fixed: good casts were thrown away while the "Level up" strip covered the power bar
+Alerts can no longer get in the way of what MeowCast sees, and skipping fish no longer counts as "nothing caught"
+Background fishing opens MeowCast directly and leaves Better Roblox Launcher and BetterBLOX alone
+Lighter: nothing is drawn while the window is hidden
