@@ -1,4 +1,6 @@
-The pop-out dashboard reuses the last frame for live banner updates during background fishing.
-Repeated missing-rod retries now pause longer until progress resumes.
-Catch history corrections use less work on long histories.
-Fixed rod profile clicks between buttons and an edge case in dashboard tooltips.
+The background dashboard shares hover positions in memory and transfers changed banner rows.
+The pop-out refreshes after skipped frames and polls less often while minimized.
+A busy tray command file is retried on the next tick without holding up the fishing loop.
+Long runs reuse catch totals. Late catch corrections still refresh the numbers.
+Phone sync retries live frames, keeps the newest alerts, and resumes in order after rapid toggles.
+Finished run history is reused while sending phone updates.
