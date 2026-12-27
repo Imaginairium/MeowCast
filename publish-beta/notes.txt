@@ -1,1 +1,2 @@
-Open MeowCast's own window while it fishes in the background: press MeowCast in the cat menu by the clock. The run goes on while you look around or change settings
+One Training mode switch under Catch book > Bag > Auto-sell > Spots: just play, and it learns your walk to a stall, the way after the travel menu, and sales you make by hand
+It never presses anything while it watches, and F6 still only starts and stops fishing. It hasn't been tried in the live game yet
