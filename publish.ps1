@@ -73,6 +73,17 @@ if ($Old) {
     $p = Start-Process $app -PassThru; Start-Sleep 6
     Is 'opens on Windows' (-not $p.HasExited)
 }
+# The setup window that people download, with the same installer inside
+$setup = Get-Item "$publish/MeowCast_Setup_v*.exe" -EA 0
+if ($setup) {
+    StopApp
+    Is 'the setup window holds this version' ($setup.VersionInfo.FileVersion -like "$($version.Major).$($version.Minor).$($version.Build)*")
+    if ($Old) { $r = Start-Process msiexec "/x `"$($msi.FullName)`" /qn /norestart" -Wait -PassThru; Is 'removed first' (-not (Test-Path $app)) }
+    $r = Start-Process $setup.FullName '/quiet' -PassThru; Is 'the setup finishes' ($r.WaitForExit(120000))
+    Is "it installs $version (code $($r.ExitCode))" ($r.ExitCode -eq 0 -and (AppVersion $app) -eq $version)
+    StopApp; $p = Start-Process $app -PassThru; Start-Sleep 6; Is 'and MeowCast opens' (-not $p.HasExited); StopApp
+    $w = Start-Process $setup.FullName -PassThru; Start-Sleep 6; Is 'its window opens' (-not $w.HasExited); $w.Kill()
+}
 if ($Trial) {
     Add-Type -AssemblyName System.Windows.Forms, System.Drawing
     $b = New-Object Drawing.Bitmap 1024, 768; ([Drawing.Graphics]::FromImage($b)).CopyFromScreen(0, 0, 0, 0, $b.Size); $b.Save("$PSScriptRoot\screen.png")

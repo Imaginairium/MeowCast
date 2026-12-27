@@ -44,7 +44,7 @@ def message(release):
     version = release["tag_name"].lstrip("v")
     notes = [line.lstrip("-* ").strip() for line in (release.get("body") or "").splitlines() if line.strip()]
     files = {a["name"]: a["browser_download_url"] for a in release["assets"]}
-    setup = next((url for name, url in files.items() if name.endswith(".msi")), release["html_url"])
+    setup = next((url for kind in (".exe", ".msi") for name, url in files.items() if name.startswith("MeowCast_Setup") and name.endswith(kind)), release["html_url"])
     portable = next((url for name, url in files.items() if name.endswith(".zip")), None)
     links = "[**Installer**](%s)" % setup + ("  \u2022  [Portable](%s)" % portable if portable else "")
     return {

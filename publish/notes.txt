@@ -1,3 +1,3 @@
-Counts and reads catches made while the colors of a new level cover the screen
-Fills in fish lengths that were missed or misread
-Knows three fish from the marsh
+Fixed: MeowCast could stop with "Check rod in slot 1" while a catch card was open
+Fixed: good casts were thrown away while the "Level up" strip covered the power bar
+New installer that matches MeowCast

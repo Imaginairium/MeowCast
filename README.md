@@ -36,7 +36,7 @@ Rest the mouse on the small **i** beside its name.
 
 ## Get started
 
-1. Download `MeowCast_Setup` from the [newest release](https://github.com/Imaginairium/MeowCast/releases/latest) and open it. If Windows says it doesn't know the app, choose **More info**, then **Run anyway**.
+1. Download the `MeowCast_Setup` file that ends in `.exe` from the [newest release](https://github.com/Imaginairium/MeowCast/releases/latest) and open it. If Windows says it doesn't know the app, choose **More info**, then **Run anyway**.
 2. Open Meow Fishing in Roblox, put your rod in slot 1 and point the cursor at the water.
 3. Press **F6** to start. Press it again to stop.
 
