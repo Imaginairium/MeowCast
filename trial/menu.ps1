@@ -10,7 +10,7 @@ New-LocalUser meowtest -Password $pw | Out-Null; Add-LocalGroupMember Users meow
 $cred = New-Object Management.Automation.PSCredential 'meowtest', $pw
 $d = 'C:\probe'; New-Item -ItemType Directory $d -Force | Out-Null; icacls $d /grant 'meowtest:(OI)(CI)F' | Out-Null
 function AsUser($n, $code, [switch]$NoWait) { Set-Content "$d\$n.ps1" $code; $p = Start-Process powershell "-NoProfile -ExecutionPolicy Bypass -Command `"C:\probe\$n.ps1 *> C:\probe\$n.txt`"" -Credential $cred -WorkingDirectory $d -LoadUserProfile -PassThru; if (-not $NoWait) { $null = $p.WaitForExit(90000); Get-Content "$d\$n.txt" -EA 0 | % { Write-Host "PROBE $_" } } }
-$m = 'C:\Users\meowtest\AppData\Local\MeowCast'; $feed = "$d\feed"; $portable = $Case -eq 'portable'
+$m = 'C:\Users\meowtest\AppData\Local\MeowCast'; if ($Case -eq 'space') { $m = "$env:LOCALAPPDATA\MeowCast"; function AsUser($n, $code, [switch]$NoWait) { Invoke-Expression $code } }; $feed = "$d\feed"; $portable = $Case -ne 'installed'
 $exe = if ($portable) { 'C:\probe\MeowCast.exe' } else { 'C:\Users\meowtest\AppData\Local\Programs\MeowCast\MeowCast.exe' }
 $bad = 0; function Check($ok, $what) { if ($ok) { Write-Host "PASS  menu-$Case  $what" } else { Write-Host "FAIL  menu-$Case  $what"; $script:bad++ } }
 function Offer($where, $files, $v) {
@@ -42,6 +42,20 @@ $old = "time,result,tier,name,size,cm,personal_best,big_bite,wait_ms,reel_ms,rod
 $mine = "433|288|True|0|3|huge|304"
 [IO.File]::WriteAllText("$d\catches.csv", $old); [IO.File]::WriteAllText("$d\filters.ini", $mine); [IO.File]::WriteAllText("$d\update.ini", 'True|')
 AsUser 'begin' ('$env:MEOWCAST_FEED = "http://127.0.0.1:8099/"; $m = "$env:LOCALAPPDATA\MeowCast"; New-Item -ItemType Directory $m -Force | Out-Null; Copy-Item C:\probe\catches.csv, C:\probe\filters.ini, C:\probe\update.ini $m; ' + $(if (-not $portable) { '$p = Start-Process msiexec "/i C:\probe\mid.msi /qn" -Wait -PassThru; "install code $($p.ExitCode)"; ' }) + "Start-Process '$exe'")
+if ($Case -eq 'space') {
+Add-Type 'using System;using System.Text;using System.Runtime.InteropServices;public class V{delegate bool E(IntPtr h,IntPtr l);[DllImport("user32.dll")]static extern bool EnumChildWindows(IntPtr p,E e,IntPtr l);[DllImport("user32.dll",CharSet=CharSet.Unicode)]static extern int GetWindowText(IntPtr h,StringBuilder s,int n);[DllImport("user32.dll")]static extern bool IsWindowVisible(IntPtr h);[DllImport("user32.dll")]static extern bool PostMessage(IntPtr h,int m,IntPtr a,IntPtr b);[DllImport("wtsapi32.dll")]public static extern bool WTSEnableChildSessions(bool b);[DllImport("wtsapi32.dll")]static extern bool WTSIsChildSessionsEnabled(out bool b);public static bool On(){bool b;WTSIsChildSessionsEnabled(out b);return b;}public static bool Press(IntPtr w,string t){IntPtr f=IntPtr.Zero;EnumChildWindows(w,(h,l)=>{var s=new StringBuilder(200);GetWindowText(h,s,200);if(IsWindowVisible(h)&&s.ToString()==t){f=h;return false;}return true;},IntPtr.Zero);return f!=IntPtr.Zero&&PostMessage(f,0xF5,IntPtr.Zero,IntPtr.Zero);}}'
+function Once { "$((Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\RunOnce -EA 0).MeowCastSpace)" }
+$bg = 'MeowCast in the background'; $mark = "$m\space-allowed.txt"
+Page; Snap 'before'; Check (-not [V]::On() -and -not (Test-Path $mark) -and (Once) -eq '') 'with the option unused nothing in Windows is changed'
+Click 372 200 1000; Click 70 249 800; Snap 'options'; Click 100 387 6000; Snap 'first'; Check ([W]::Find($bg) -ne [IntPtr]::Zero -and -not [V]::On()) 'the first page opens and changes nothing'
+Check ([V]::Press([W]::Find($bg), 'Back')) 'Back'; Start-Sleep 6; Check (@(Get-Process MeowCast -EA 0).Count -eq 1 -and -not [V]::On()) 'Back opens MeowCast again, nothing changed'
+Click 372 200 1000; Click 100 387 6000; Check ([V]::Press([W]::Find($bg), 'Allow it and open')) 'Allow'; Start-Sleep 8; Snap 'signin'; Check ([V]::On() -and (Test-Path $mark)) 'allowed after the click, and remembered'
+$null = [V]::Press([W]::Find($bg), 'End'); Start-Sleep 14; Snap 'end'; Check (@(Get-Process MeowCast -EA 0).Count -eq 1 -and (Once) -eq '') "End brings MeowCast back and leaves no start entry ($(Once))"
+Page; Row 2; Snap 'older'; Click @button 9000; Wait '12.24.0'; Check (-not [V]::On() -and -not (Test-Path $mark)) 'going back to an older version undoes the Windows setting'
+$null = [V]::WTSEnableChildSessions($true); Page; Row 1; Click @button 9000; Wait '12.24.5'; Check ([V]::On()) 'a setting that another program made stays'; $null = [V]::WTSEnableChildSessions($false)
+Get-Content "$m\meowcast.log" -EA 0 | ? { $_ -match 'background|Version menu|rror|xception' } | % { Write-Host "LOG $_" }
+if ($bad) { exit 1 }; exit 0
+}
 Page; Snap '1-page'; Click 300 341 1200; Snap '2-list'; Click 300 341 1200
 Row 2; Snap '3-older'; Click @button 9000; Wait '12.24.0'
 Check ((Text 'update.ini') -match '^False\|12.25\|') "automatic updates are off ($(Text 'update.ini'))"; Check ((Text 'filters.ini') -eq $mine -and (Text 'catches.csv') -eq $old.Trim()) 'settings and catches stay'

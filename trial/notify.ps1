@@ -26,7 +26,7 @@ function At($x, $y) { Press ($a[0] + $x) ($a[1] + $y) }
 function Note { To ($a[0] + 345) ($a[1] + 346); Start-Sleep -Milliseconds 300; Dn; Up; $script:shot = $null; $q = $null; for ($i = 0; $i -lt 40; $i++) { $n = [N]::Toast($p.Id); if ($n) { $q = $n; if ($i -gt 6 -and -not $shot) { $script:shot = 1; $b = New-Object Drawing.Bitmap 316, 54; ([Drawing.Graphics]::FromImage($b)).CopyFromScreen($n[0], $n[1], 0, 0, $b.Size); $script:light = $b.GetPixel(14, 27).GetBrightness() } }; Start-Sleep -Milliseconds 40 }; $q }
 function Sample { [W]::Find('MeowCast sample notification') }
 function Spot { $q = New-Object 'int[]' 4; [Z]::GetWindowRect((Sample), $q) | Out-Null; $q }
-function Notes { At 381 200; At 100 365 }
+function Notes { At 381 200; At 100 359 }
 Place; Notes; $n1 = Note; Say "first notification at $n1"; Check ($n1 -ne $null) 'Preview shows a notification'; Check ([N]::Hidden -eq 0x11) "it asks to be left out of screenshots ($([N]::Hidden))"
 At 345 305; Check ((Sample) -ne [IntPtr]::Zero) 'Move shows the sample'; $s = Spot; Drag ($s[0] + 100) ($s[1] + 27) (560 - $s[0]) (330 - $s[1]); $s2 = Spot; Pic 'moved'; Check ((Near $s2[0] 560) -and (Near $s2[1] 330)) "dragged with the mouse ($s to $s2)"
 Press ($s2[0] + 275) ($s2[1] + 27); Check ((Sample) -eq [IntPtr]::Zero) 'Done closes it'; $n = Note; Check ($n -and (Near $n[0] $s2[0] 2) -and (Near $n[1] $s2[1] 14)) "a notification shows there ($n)"; Pic 'page'
