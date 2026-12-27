@@ -1,6 +1,7 @@
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type 'using System;using System.Runtime.InteropServices;public class W{[DllImport("user32.dll")]public static extern bool GetWindowRect(IntPtr h,int[] r);[DllImport("user32.dll")]public static extern bool SetWindowPos(IntPtr h,IntPtr a,int x,int y,int w,int g,uint f);[DllImport("user32.dll")]public static extern void mouse_event(uint f,uint x,uint y,uint d,UIntPtr e);[DllImport("user32.dll")]public static extern bool SetProcessDPIAware();}'
 [W]::SetProcessDPIAware() | Out-Null; $data = "$env:LOCALAPPDATA\MeowCast"
+New-Item -ItemType Directory "$env:LOCALAPPDATA\MeowCast" -Force | Out-Null; [IO.File]::WriteAllText("$env:LOCALAPPDATA\MeowCast\book.ini", "True|212|0|600|612")
 $d = "$env:TEMP\ui"; New-Item -ItemType Directory -Force $d | Out-Null; Copy-Item publish\*.exe "$d\MeowCast.exe"
 New-Item -ItemType Directory -Force $data | Out-Null; [IO.File]::WriteAllText("$data\filters.ini", "433|288|True|0|3|all|304")   # as 12.23 saved it
 $p = Start-Process "$d\MeowCast.exe" -PassThru; for ($i = 0; $i -lt 60; $i++) { Start-Sleep -Milliseconds 500; $p.Refresh(); if ($p.HasExited -or $p.MainWindowHandle -ne [IntPtr]::Zero) { break } }; Write-Host "      0 window after $($i / 2 + 0.5) s, exited: $($p.HasExited)"; Start-Sleep 5; $p.Refresh(); $h = $p.MainWindowHandle
