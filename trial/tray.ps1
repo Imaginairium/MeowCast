@@ -29,7 +29,7 @@ for ($i = 0; $i -lt 40 -and ($g = [W]::Find('Fake game')) -eq [IntPtr]::Zero; $i
 $spot = New-Object Drawing.Point 200, 420; [Windows.Forms.Cursor]::Position = $spot; Start-Sleep -Milliseconds 200; [W]::mouse_event(2,0,0,0,[UIntPtr]::Zero); [W]::mouse_event(4,0,0,0,[UIntPtr]::Zero); Start-Sleep 1
 $left = if ($size) { 1470 } else { 580 }
 Copy-Item $(if ($Case -eq 'reopen') { 'trial\cr.exe' } elseif ($Case -in 'front', 'user') { (Get-Item publish\MeowCast_v*.exe).FullName } else { (Get-Item publish\MeowCast_v*.exe).FullName }) $d\MeowCast.exe
-$rod = '|12|102|750|45|True|True|True|True|0|0|0'; [IO.File]::WriteAllText("$m\rods.ini", ('0', "Auto$rod", "Rod 1$rod", "Rod 2$rod", "Rod 3$rod", 'False', '580', '0', 'False|2|1|False', '0|True|True|True|True', '0|True|1', '|8|700', 'False' -join "`r`n") + "`r`n")
+$rod = '|12|102|750|45|True|True|True|True|0|0|0'; [IO.File]::WriteAllText("$m\rods.ini", ('0', "Auto$rod", "Rod 1$rod", "Rod 2$rod", "Rod 3$rod", 'False', '580', '0', 'False|2|1|False', '0|True|False|True|True', '0|True|1', '|8|700', 'False' -join "`r`n") + "`r`n")
 [IO.File]::WriteAllText("$m\updates\run.txt", ('used=600000','minutes=0','elapsed=590000','casts=9','bites=5','caught=4','failed=1','reels=5','rows=0',"game=$($g.ToInt64())",'x=200','y=420',"left=$left",'top=0','back=1' -join "`n") + "`n")
 if ($Case -eq 'reopen') { Set-Content $d\cr.on 1 }
 $p = Start-Process $d\MeowCast.exe -PassThru
@@ -50,14 +50,14 @@ function Count2($a) { $s = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = Ne
 $a0 = Sz; $full = Count2 $a0; Say "colors in the open window: $full"
 $n0 = (Log).Length; [T]::ShowWindow($h, 6) | Out-Null; Start-Sleep 2
 Check (-not [T]::IsWindowVisible($h)) 'minimized, the window is hidden'; Give $g; Start-Sleep 25; Pic 'hidden'
-Check (-not ((Log).Substring($n0) -match 'fishing off|unhandled|tick:|stopped:')) 'the run goes on while hidden'
+Check (-not ((Log).Substring($n0) -match 'fishing off|unhandled|tick:') -and (Test-Path "$m\running.txt")) 'the run goes on while hidden'
 Check (Right) 'a right click on the cat opens the menu'; Pic 'menu'
 [W]::keybd_event(27, 0, 0, [UIntPtr]::Zero); [W]::keybd_event(27, 0, 2, [UIntPtr]::Zero); Start-Sleep 1; Check (-not (Menu)) 'Esc closes it'
 Check (Right) 'and it opens again'; Press 1000 650; Check (-not (Menu)) 'a click elsewhere closes it'
-Check (-not ((Log).Substring($n0) -match 'stopped:')) 'looking at the menu never stops the run'
+Check (Test-Path "$m\running.txt") 'looking at the menu never stops the run'
 $null = Right; Tap 283 29; Pic 'customize'; Tap 200 160; Check ((Prefs) -match '^1\|1\|0\|') "a switch is saved ($(Prefs))"; Tap 200 160; Check ((Prefs) -match '^1\|1\|1\|') "and back ($(Prefs))"
 Tap 176 380; $alert = [T]::Of($p.Id, 300, 320, 85, 100); Pic 'alert'; Check ($null -ne $alert) 'the preview alert shows'
-$null = [T]::Of($p.Id, 1, 2, 1, 2); if (-not (Menu)) { $null = Right } else { Tap 53 30 }; $k = (Log).Length; Tap 258 367; Start-Sleep 2; Check ((Log).Substring($k) -match 'stopped: Stopped') 'Stop fishing in the menu stops the run'
+$null = [T]::Of($p.Id, 1, 2, 1, 2); if (-not (Menu)) { $null = Right } else { Tap 53 30 }; $k = (Log).Length; Tap 258 367; Start-Sleep 2; Check (-not (Test-Path "$m\running.txt")) 'Stop fishing in the menu stops the run'
 Start-Sleep 3; Give $g; $front = [W]::Front(); Start-Sleep 4; Check ([W]::Front() -eq $front) "nothing takes the keyboard ($([W]::Front()))"; Pic 'stopped'
 Check (Right) 'the menu opens after the stop'; Pic 'menu-stopped'; Tap 92 367; Start-Sleep 1; $p.Refresh(); Check ([T]::IsWindowVisible($h)) 'Show app brings the window back'; $now = Count2 (Sz); Pic 'back'; Check ($now -gt $full * 0.6) "fully drawn ($now colors, $full before)"
 for ($i = 0; $i -lt 4; $i++) { [T]::ShowWindow($h, 6) | Out-Null; Start-Sleep 2; $null = [T]::Poke($p.Id, 0x203); Start-Sleep 2; if (-not [T]::IsWindowVisible($h)) { $null = Right; Tap 92 367 }; $c = Count2 (Sz); if ($c -lt $full * 0.6) { Check $false "round ${i}: only $c colors" } }; Check $true 'four more rounds of hiding and showing'
