@@ -1,4 +1,4 @@
-Auto-sell checks the selected fish and totals again before selling. A missed tap cancels the batch.
-Mythic and Wonder fish always stay in your bag, including with older settings.
-The stall reads cards faster and stops when you take over or the return walk fails.
-A disconnected game no longer triggers repeated rod recovery.
+Practice recognizes an open stall even when the shop and fishing controls use different scales.
+Pinned panels step aside during walks. If the stall disappears after E, MeowCast pauses to check before moving.
+Only a complete round trip counts. Auto-sell checks the stall name again before selling.
+Fish lengths with thousands separators now read correctly. Practice never sells fish.
