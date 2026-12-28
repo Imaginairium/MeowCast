@@ -1,5 +1,6 @@
-Open Timer from the tray to see the countdown and expected stop time.
-Add 15 or 30 minutes to this run without changing the next run's preset.
-Tray, overlay and phone share the same stop time through a portable update.
-Browse recent catch photos with Newer and Older or the left and right arrow keys.
-Your gallery stays in order while new catches arrive.
+One Training mode switch controls all rods, routes, sale learning and diagnostic pictures.
+Open Options > Training & reports for card readings, lost reels and review tips.
+Existing mixed preferences stay in place until you switch. Sharing stays separate.
+Find timing adjustments under Fishing and open training from the tray.
+Cleaner session, book, style and options screens.
+Read material cards such as Pipe Stub and Rusty Hinge without a length.
