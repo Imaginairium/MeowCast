@@ -1,4 +1,4 @@
-Background fishing now opens and closes with one compact status window.
-Ending from the tray asks once and keeps the hidden game out of view.
-The game preview waits for the same player window to settle before expanding.
-Closing stays responsive while Windows signs out of the fishing desktop.
+Auto-sell checks the selected fish and totals again before selling. A missed tap cancels the batch.
+Mythic and Wonder fish always stay in your bag, including with older settings.
+The stall reads cards faster and stops when you take over or the return walk fails.
+A disconnected game no longer triggers repeated rod recovery.
