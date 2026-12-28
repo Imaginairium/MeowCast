@@ -58,6 +58,7 @@ Then open **Alerts** on the phone and turn them on.
 
 ## Good to know
 
+- **Find a catch:** the **Catches** page has a search and filters, and swiping a photo opens the next one.
 - **Update:** press **Update** in Dockge. Pairings and photos are kept.
 - **Lost a phone?** Remove it on the **Alerts** page of another paired phone, then make a new pairing key under **Pair another phone**.
 - **Removing it all:** delete the stack and its `data` volume.
