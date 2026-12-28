@@ -1,4 +1,4 @@
-Alerts from the tray cat and from the window now share one look, sound, position and set of choices.
-Pick where alerts show in the tray menu: Quick options, Alerts, Position & look.
-Clicks go through every alert, so none can block the game.
-Pages, names and explanations match again, and Bog Amber is spelled right.
+Auto-sell retries a missed stall interaction and checks for a late-opening shop before pressing E again.
+Camera drags start in different parts of the game and retry when the view stays still.
+If the shop prompt disappears, the cat stops trying to open it instead of taking extra steps.
+Please supervise your first trip. Live stall and return behavior still needs testing.
