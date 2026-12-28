@@ -1,4 +1,4 @@
-Auto-sell retries a missed stall interaction and checks for a late-opening shop before pressing E again.
-Camera drags start in different parts of the game and retry when the view stays still.
-If the shop prompt disappears, the cat stops trying to open it instead of taking extra steps.
-Please supervise your first trip. Live stall and return behavior still needs testing.
+Background fishing now opens and closes with one compact status window.
+Ending from the tray asks once and keeps the hidden game out of view.
+The game preview waits for the same player window to settle before expanding.
+Closing stays responsive while Windows signs out of the fishing desktop.
