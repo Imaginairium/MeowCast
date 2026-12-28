@@ -1,4 +1,4 @@
-MeowCast checks every selected fish before selling, including cards below the visible rows.
-Partial and outdated scans show Scan again. Existing manual selections stay untouched.
-Brief delays cause less drift during camera turns. Long interruptions stop the walk.
-Switching windows during training no longer overwrites a saved return route.
+Background fishing keeps the game view tucked away while the window resizes at startup and shutdown.
+If startup stalls, choose View to inspect the desktop or End to close the session.
+Opening the dashboard from the hidden tray waits for its first paint. A still backdrop reduces redraws.
+Background startup leaves the Windows touch keyboard alone.
