@@ -1,6 +1,5 @@
-Background fishing now uses one full MeowCast dashboard inside the game window.
-Right-click the tray cat and choose Recent to see five catches, saved photos and your goal without pausing.
-Open MeowCast in the enlarged window to pause fishing. Choose To game or Hide to let it resume when ready.
-The tray shows run totals, and the background frame follows theme changes.
-Hidden dashboard animations stay idle. Tray Start and Stop ignore duplicate requests.
-Phone sync drops stale meter readings and late viewer counts after pausing.
+Open Timer from the tray to see the countdown and expected stop time.
+Add 15 or 30 minutes to this run without changing the next run's preset.
+Tray, overlay and phone share the same stop time through a portable update.
+Browse recent catch photos with Newer and Older or the left and right arrow keys.
+Your gallery stays in order while new catches arrive.
