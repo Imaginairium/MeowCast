@@ -1,4 +1,4 @@
-Stays connected while a run waits, for example with a full bag. Roblox used to disconnect after 20 idle minutes.
-Recognizes Roblox's Disconnected box and says so, instead of asking you to check the rod for hours.
-In background fishing, a dashboard left open for 5 minutes goes back to the game and fishing goes on.
-Good casts are no longer repeated after a level-up.
+Alerts from the tray cat and from the window now share one look, sound, position and set of choices.
+Pick where alerts show in the tray menu: Quick options, Alerts, Position & look.
+Clicks go through every alert, so none can block the game.
+Pages, names and explanations match again, and Bog Amber is spelled right.
