@@ -1,0 +1,13 @@
+MeowCast 12.26 beta 23
+Everything new since beta 14:
+**One Training mode switch:** timing, routes, sales and examples are now under **Options > Training & reports**. Selling by itself and sharing keep their own settings.
+**Cat menu:** see your recent catches with their photos, and add 15 or 30 minutes to the timer.
+**Background fishing:** one MeowCast window instead of two, and minimized windows come back.
+**Steadier:** phones reconnect better, and it reads cards like "You fished up a Rusty Hinge!".
+**New in beta 23:** while it waits, for example with a full bag, it should no longer be disconnected by Roblox for being idle. If Roblox does disconnect, it says so. A dashboard left open for 5 minutes goes back to the game, and good casts aren't repeated after a level-up.
+
+**Please try:** one long run, overnight if you can. The idle fix hasn't been tried in the live game yet.
+
+**What's next:** fixes and polish, until 12.26 is ready for everyone. The catches in the picture are made up.
+
+This is a test version: turn on **Options > Updates > Beta updates**, then press the update button.
