@@ -1,6 +1,6 @@
-The background dashboard shares hover positions in memory and transfers changed banner rows.
-The pop-out refreshes after skipped frames and polls less often while minimized.
-A busy tray command file is retried on the next tick without holding up the fishing loop.
-Long runs reuse catch totals. Late catch corrections still refresh the numbers.
-Phone sync retries live frames, keeps the newest alerts, and resumes in order after rapid toggles.
-Finished run history is reused while sending phone updates.
+Background fishing now uses one full MeowCast dashboard inside the game window.
+Right-click the tray cat and choose Recent to see five catches, saved photos and your goal without pausing.
+Open MeowCast in the enlarged window to pause fishing. Choose To game or Hide to let it resume when ready.
+The tray shows run totals, and the background frame follows theme changes.
+Hidden dashboard animations stay idle. Tray Start and Stop ignore duplicate requests.
+Phone sync drops stale meter readings and late viewer counts after pausing.
