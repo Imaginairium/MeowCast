@@ -1,4 +1,4 @@
-Practice recognizes an open stall even when the shop and fishing controls use different scales.
-Pinned panels step aside during walks. If the stall disappears after E, MeowCast pauses to check before moving.
-Only a complete round trip counts. Auto-sell checks the stall name again before selling.
-Fish lengths with thousands separators now read correctly. Practice never sells fish.
+Teach camera turns with right-drag or the left and right arrows while walking. Keep zoom fixed.
+Scan bag on the stall's Sell tab to check favorites and eligibility without selecting fish.
+Auto-sell skips detected favorites and protects matching duplicates. Unknown catches stay in the bag.
+Older walks still work. New camera routes require three successful practice trips.
