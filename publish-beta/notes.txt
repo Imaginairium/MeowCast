@@ -1,6 +1,4 @@
-One Training mode switch controls all rods, routes, sale learning and diagnostic pictures.
-Open Options > Training & reports for card readings, lost reels and review tips.
-Existing mixed preferences stay in place until you switch. Sharing stays separate.
-Find timing adjustments under Fishing and open training from the tray.
-Cleaner session, book, style and options screens.
-Read material cards such as Pipe Stub and Rusty Hinge without a length.
+Stays connected while a run waits, for example with a full bag. Roblox used to disconnect after 20 idle minutes.
+Recognizes Roblox's Disconnected box and says so, instead of asking you to check the rod for hours.
+In background fishing, a dashboard left open for 5 minutes goes back to the game and fishing goes on.
+Good casts are no longer repeated after a level-up.
