@@ -1,4 +1,4 @@
-Teach camera turns with right-drag or the left and right arrows while walking. Keep zoom fixed.
-Scan bag on the stall's Sell tab to check favorites and eligibility without selecting fish.
-Auto-sell skips detected favorites and protects matching duplicates. Unknown catches stay in the bag.
-Older walks still work. New camera routes require three successful practice trips.
+MeowCast checks every selected fish before selling, including cards below the visible rows.
+Partial and outdated scans show Scan again. Existing manual selections stay untouched.
+Brief delays cause less drift during camera turns. Long interruptions stop the walk.
+Switching windows during training no longer overwrites a saved return route.
