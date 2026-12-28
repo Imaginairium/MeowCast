@@ -6,36 +6,14 @@ on:
 permissions:
   contents: read
 jobs:
-  guard:
-    runs-on: windows-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        case: [front, user]
-    steps:
-      - uses: actions/checkout@v4
-      - shell: powershell
-        run: ./trial/guard.ps1 -Case ${{ matrix.case }}
-  resume:
-    runs-on: windows-latest
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        case: [installed, f6]
-    steps:
-      - uses: actions/checkout@v4
-      - shell: powershell
-        run: ./trial/resume.ps1 -Case ${{ matrix.case }}
-  pages:
+  roam:
     runs-on: windows-latest
     timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        script: [own, tray, notify]
+        part: [trip1, train, stop1, stop2]
     steps:
       - uses: actions/checkout@v4
       - shell: powershell
-        run: ./trial/${{ matrix.script }}.ps1
+        run: ./trial/roam.ps1 -Part ${{ matrix.part }}
