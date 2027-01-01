@@ -1,6 +1,5 @@
-The background dashboard pauses focus recovery while you use it.
-Saved walks check the stall before returning and confirm your fishing spot twice.
-Auto-sell scans for favorites on each trip. A full bag may take several minutes.
-Bag checks use fewer captures and faster matching. Changed selections stop the sale.
-A missed frame near the cast timeout gives the bite another chance to appear.
-End background fishing before updating. Practice with selling off first.
+Opening the full dashboard from the tray now waits for the requested page to paint. Repeated clicks and late replies are handled more reliably.
+Background tabs skip the old page fade and idle status checks run less often. The main desktop keeps its usual effects.
+Opening MeowCast again while the second desktop starts goes to the existing window.
+Practice stops if the fishing spot shifts before departure. F6 during a lost connection sends only a stop request.
+End background fishing before updating. Keep auto-sell off while testing a new route.
