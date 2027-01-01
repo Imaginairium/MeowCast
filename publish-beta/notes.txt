@@ -1,4 +1,6 @@
-Background fishing keeps the game view tucked away while the window resizes at startup and shutdown.
-If startup stalls, choose View to inspect the desktop or End to close the session.
-Opening the dashboard from the hidden tray waits for its first paint. A still backdrop reduces redraws.
-Background startup leaves the Windows touch keyboard alone.
+The background dashboard pauses focus recovery while you use it.
+Saved walks check the stall before returning and confirm your fishing spot twice.
+Auto-sell scans for favorites on each trip. A full bag may take several minutes.
+Bag checks use fewer captures and faster matching. Changed selections stop the sale.
+A missed frame near the cast timeout gives the bite another chance to appear.
+End background fishing before updating. Practice with selling off first.
